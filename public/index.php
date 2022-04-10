@@ -31,7 +31,7 @@ if ( file_exists( $maintenance = __DIR__ . '/../storage/framework/maintenance.ph
 |
  */
 
-require __DIR__ . '/../../vendor/autoload.php';
+require __DIR__ . '/../vendor/autoload.php';
 
 /*
 |--------------------------------------------------------------------------
@@ -45,7 +45,8 @@ require __DIR__ . '/../../vendor/autoload.php';
  */
 
 $app = require_once __DIR__ . '/../bootstrap/app.php';
-
+var_dump( Illuminate\Contracts\Http\Kernel );
+return;
 $kernel = $app->make( Kernel::class );
 
 $response = $kernel->handle(
