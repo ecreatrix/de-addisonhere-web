@@ -1,4 +1,6 @@
-const mix = require('laravel-mix');
+const mix = require( 'laravel-mix' );
+require( 'laravel-mix-stylelint' );
+require( 'laravel-mix-copy-watched' );
 
 /*
  |--------------------------------------------------------------------------
@@ -11,17 +13,31 @@ const mix = require('laravel-mix');
  |
  */
 
-mix.js('resources/js/site.js', 'public/js')
+mix.js('resources/scripts/app.js', 'public/scripts')
+   .js('resources/scripts/cp.js', 'public/scripts')
+  .copyWatched( 'node_modules/bootstrap/dist/js/bootstrap.min.js', '1stholly-theme/public/scripts/library' )
+  .copyWatched( 'node_modules/bootstrap/dist/js/bootstrap.bundle.min.js', '1stholly-theme/public/scripts/library' )
+  .copyWatched( 'node_modules/popper.js/dist/popper.min.js', '1stholly-theme/public/scripts/library' )
 
-mix.postCss('resources/css/tailwind.css', 'public/css', [
-    require('postcss-import'),
-    require('tailwindcss/nesting'),
-    require('tailwindcss'),
-])
+mix.stylelint( { context: 'addisonhere-theme', files: [ 'resources/styles/**/*.scss' ] } )
+  .sass( 'resources/styles/app.scss', 'public/styles' )
+  .sass( 'resources/styles/cp.scss', 'public/styles' )
+
+mix
+  .copyWatched( 'resources/images/**', 'public/images' )
 
 if (mix.inProduction()) {
    mix.version();
 }
+
+mix
+   .setPublicPath( './public/' )
+   .browserSync( {
+      open: 'external',
+      host: 'addisonhere.test',
+      proxy: 'addisonhere.test',
+      files: [ './**/*.php', './**/*.html', './**/*.scss', './**/*.js', './**/*.jsx' ],
+  })
 
 /*
  |--------------------------------------------------------------------------

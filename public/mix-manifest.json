@@ -1,3 +1,8 @@
 {
-    "/js/site.js": "/js/site.js"
+    "/scripts/app.js": "/scripts/app.js",
+    "/scripts/cp.js": "/scripts/cp.js",
+    "/styles/cp.css": "/styles/cp.css",
+    "/styles/app.css": "/styles/app.css",
+    "/1stholly-theme/public/scripts/library/bootstrap.min.js": "/1stholly-theme/public/scripts/library/bootstrap.min.js",
+    "/1stholly-theme/public/scripts/library/bootstrap.bundle.min.js": "/1stholly-theme/public/scripts/library/bootstrap.bundle.min.js"
 }

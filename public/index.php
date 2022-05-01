@@ -44,9 +44,7 @@ require __DIR__ . '/../vendor/autoload.php';
 |
  */
 
-$app = require_once __DIR__ . '/../bootstrap/app.php';
-var_dump( Illuminate\Contracts\Http\Kernel );
-return;
+$app    = require_once __DIR__ . '/../bootstrap/app.php';
 $kernel = $app->make( Kernel::class );
 
 $response = $kernel->handle(

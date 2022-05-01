@@ -1,0 +1,21 @@
+$primary: #DB0032; //red
+$secondary: #950526; //dark red
+$tertiary: #AFAFAF; //grey
+$quaternary: #F0F0F0; //light grey
+
+$theme-colors: (
+	"primary": $primary,
+	"secondary": $secondary,
+	"tertiary": $tertiary,
+	"quaternary": $quaternary,
+	"white": $white,
+	"black": $black,
+);
+
+$body-bg: $white;
+$body-color: $black;
+
+$font-family-base: 'Open Sans', $font-family-sans-serif;
+$headings-font-family: 'Montserrat', $font-family-base;
+
+$btn-font-family: $headings-font-family;
