@@ -2,7 +2,7 @@
 
 return [
 
-    'pro' => false,
+    'pro'    => false,
 
     'addons' => [
         //

@@ -1,6 +1,6 @@
 {
-    "name": "wa/addisonhere-code",
-    "description": "Addison Here website",
+    "name": "statamic/statamic",
+    "description": "Statamic",
     "keywords": [
         "statamic",
         "cms",
@@ -20,7 +20,6 @@
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.6",
         "fakerphp/faker": "^1.9.1",
-        "itsgoingd/clockwork": "^5.1",
         "laravel/sail": "^1.13",
         "mockery/mockery": "^1.4.4",
         "nunomaduro/collision": "^6.1",

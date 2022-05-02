@@ -1,8 +1,4 @@
 {
-    "/scripts/app.js": "/scripts/app.js",
-    "/scripts/cp.js": "/scripts/cp.js",
-    "/styles/cp.css": "/styles/cp.css",
-    "/styles/app.css": "/styles/app.css",
-    "/1stholly-theme/public/scripts/library/bootstrap.min.js": "/1stholly-theme/public/scripts/library/bootstrap.min.js",
-    "/1stholly-theme/public/scripts/library/bootstrap.bundle.min.js": "/1stholly-theme/public/scripts/library/bootstrap.bundle.min.js"
+    "/js/site.js": "/js/site.js?id=7d23c50a8eae74da1c32b5d6bfeca3c9",
+    "/css/site.css": "/css/site.css?id=71e3ca58d1b2509ab9ce245629568e8f"
 }
