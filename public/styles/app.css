@@ -7081,6 +7081,19 @@ footer .links .row > div a {
   position: relative;
   overflow: hidden;
 }
+.jumbotron.image-block .media, .jumbotron.text-row-block .media {
+  z-index: -1;
+}
+.jumbotron.image-block {
+  height: 500px;
+}
+.jumbotron.image-block .media {
+  background-position: center top;
+}
+.jumbotron.text-row-block {
+  padding-top: 7.5rem;
+  padding-bottom: 7.5rem;
+}
 @media (min-width: 576px) {
   .jumbotron.size-container {
     max-width: 540px;
@@ -7139,15 +7152,20 @@ footer .links .row > div a {
 .jumbotron.media-text p {
   margin-top: 2rem;
 }
-.jumbotron.media-text .btns {
+.jumbotron .btns {
   margin-top: 3rem;
 }
-.jumbotron.media-text .btns .btn:not(:last-child) {
+.jumbotron .btns .btn:not(:last-child) {
   margin-right: 1.5rem;
+}
+
+h2, .h2 {
+  font-weight: 700;
 }
 
 .btn {
   letter-spacing: 0.5px;
+  min-width: 150px;
   text-transform: uppercase;
 }
 .btn:not([class*=btn-outline-]), .btn[class*=btn-outline-]:hover {
@@ -7400,6 +7418,7 @@ img, svg {
      object-fit: cover;
   outline: none;
   padding: 0;
+  pointer-events: none;
   position: absolute;
   top: 0;
   right: 0;

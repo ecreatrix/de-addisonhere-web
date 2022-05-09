@@ -6,16 +6,8 @@
 	"license": "MIT",
 	"repositories": [
 		{
-			"type": "package",
-			"package": {
-			"name": "wa/larastrap",
-			"version": "1.0",
-			"source": {
-			  "type": "git",
-			  "url": "ssh://git@bitbucket.org/ecreatrix/larastrap.git",
-			  "reference": "master"
-			}
-		  }
+			"type": "vcs",
+			"url": "ssh://git@bitbucket.org/ecreatrix/larastrap.git"
 		}
 	],
 	"require": {
@@ -28,7 +20,7 @@
 		"laravel/framework": "^9.2",
 		"laravel/sanctum": "^2.14.1",
 		"laravel/tinker": "^2.7",
-		"wa/larastrap": "^1.0"
+		"wa/larastrap": "dev-master"
 	},
 	"require-dev": {
 		"fakerphp/faker": "^1.9.1",

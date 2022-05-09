@@ -11,6 +11,25 @@ $media-text-margin: 12rem;
 	position: relative;
 	overflow: hidden;
 
+	&.image-block, &.text-row-block {
+		.media {
+			z-index: -1;
+		}
+	}
+
+	&.image-block {
+		height: 500px;
+
+		.media {
+			background-position: center top;
+		}
+	}
+
+	&.text-row-block {
+		padding-top: $jumbotron-padding-y * 2.5;
+		padding-bottom: $jumbotron-padding-y * 2.5;
+	}
+
 	&.size-container {
 		@include wa-make-container();
 	}
@@ -48,19 +67,24 @@ $media-text-margin: 12rem;
 		p {
 			margin-top: 2rem;
 		}
+	}
 
-		.btns {
-			margin-top: 3rem;
+	.btns {
+		margin-top: 3rem;
 
-			.btn:not(:last-child) {
-				margin-right: 1.5rem;
-			}
+		.btn:not(:last-child) {
+			margin-right: 1.5rem;
 		}
 	}
 }
 
+h2 {
+	font-weight: 700;
+}
+
 .btn {
 	letter-spacing: 0.5px;
+	min-width: 150px;
 	text-transform: uppercase;
 
 	&:not([class*="btn-outline-"]), &[class*="btn-outline-"]:hover {
