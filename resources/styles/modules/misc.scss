@@ -8,6 +8,8 @@ $media-text-margin: 12rem;
 
 .jumbotron {
 	padding: $jumbotron-padding;
+	position: relative;
+	overflow: hidden;
 
 	&.size-container {
 		@include wa-make-container();
@@ -76,3 +78,14 @@ $media-text-margin: 12rem;
 	}
 }
 
+svg {
+	@each $color, $value in $theme-colors {
+		.fill-#{$color} {
+	    	fill: $value;
+		}
+	}
+}
+
+img, svg {
+  @include img-fluid();
+}

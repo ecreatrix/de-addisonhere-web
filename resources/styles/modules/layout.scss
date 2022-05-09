@@ -37,4 +37,72 @@
 
 footer {
 	background-color: $primary;
+	padding-top: 3rem;
+	padding-bottom: 3rem;
+
+	&, .title {
+		font-size: 0.9rem;
+	}
+
+	a, .copyright {
+		font-size: 0.8rem;
+	}
+
+	.brand, .links {
+		@include make-col-ready();
+	}
+
+	.brand {
+		@include make-col(12);
+
+		@include media-breakpoint-up(md) {
+			@include make-col(4);
+		}
+
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+
+		svg {
+			max-width: 70%;
+		}
+
+		.copyright {
+			text-transform: uppercase;
+		}
+	}
+
+	.links {
+		@include make-col(12);
+
+		@include media-breakpoint-up(md) {
+			@include make-col(8);
+		}
+
+		.row > div {
+			@include make-col(12);
+
+			@include media-breakpoint-up(md) {
+				@include make-col(4);
+			}
+
+			.title {
+				color: $black;
+				font-weight: 600;
+				margin-bottom: 1.35rem;
+				text-transform: uppercase;
+			}
+
+			.list {
+				display: flex;
+				flex-direction: column;
+				margin-bottom: 2rem;
+			}
+
+			a {
+				color: $white;
+				text-decoration: none;
+			}
+		}
+	}
 }

@@ -45,8 +45,8 @@
   --bs-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));
   --bs-body-font-family: Montserrat, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, Liberation Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
   --bs-body-font-size: 1rem;
-  --bs-body-font-weight: 400;
-  --bs-body-line-height: 1.5;
+  --bs-body-font-weight: 500;
+  --bs-body-line-height: 1.35;
   --bs-body-color: #010203;
   --bs-body-bg: #fff;
 }
@@ -2267,7 +2267,7 @@ textarea.form-control-lg {
 .form-check-input {
   width: 1em;
   height: 1em;
-  margin-top: 0.25em;
+  margin-top: 0.175em;
   vertical-align: top;
   background-color: #fff;
   background-repeat: no-repeat;
@@ -2783,7 +2783,6 @@ textarea.form-control-lg {
 
 .btn {
   display: inline-block;
-  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   font-weight: 400;
   line-height: 1.5;
   color: #010203;
@@ -3371,9 +3370,9 @@ textarea.form-control-lg {
 
 .nav-link {
   display: block;
-  padding: 0.5rem 2rem;
+  padding: 0.5rem 1rem;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 500;
   color: #0d6efd;
   text-decoration: none;
   transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
@@ -3564,8 +3563,8 @@ textarea.form-control-lg {
     position: absolute;
   }
   .navbar-expand-sm .navbar-nav .nav-link {
-    padding-right: 0.5rem;
-    padding-left: 0.5rem;
+    padding-right: 2rem;
+    padding-left: 2rem;
   }
   .navbar-expand-sm .navbar-nav-scroll {
     overflow: visible;
@@ -3617,8 +3616,8 @@ textarea.form-control-lg {
     position: absolute;
   }
   .navbar-expand-md .navbar-nav .nav-link {
-    padding-right: 0.5rem;
-    padding-left: 0.5rem;
+    padding-right: 2rem;
+    padding-left: 2rem;
   }
   .navbar-expand-md .navbar-nav-scroll {
     overflow: visible;
@@ -3670,8 +3669,8 @@ textarea.form-control-lg {
     position: absolute;
   }
   .navbar-expand-lg .navbar-nav .nav-link {
-    padding-right: 0.5rem;
-    padding-left: 0.5rem;
+    padding-right: 2rem;
+    padding-left: 2rem;
   }
   .navbar-expand-lg .navbar-nav-scroll {
     overflow: visible;
@@ -3723,8 +3722,8 @@ textarea.form-control-lg {
     position: absolute;
   }
   .navbar-expand-xl .navbar-nav .nav-link {
-    padding-right: 0.5rem;
-    padding-left: 0.5rem;
+    padding-right: 2rem;
+    padding-left: 2rem;
   }
   .navbar-expand-xl .navbar-nav-scroll {
     overflow: visible;
@@ -3776,8 +3775,8 @@ textarea.form-control-lg {
     position: absolute;
   }
   .navbar-expand-xxl .navbar-nav .nav-link {
-    padding-right: 0.5rem;
-    padding-left: 0.5rem;
+    padding-right: 2rem;
+    padding-left: 2rem;
   }
   .navbar-expand-xxl .navbar-nav-scroll {
     overflow: visible;
@@ -3828,8 +3827,8 @@ textarea.form-control-lg {
   position: absolute;
 }
 .navbar-expand .navbar-nav .nav-link {
-  padding-right: 0.5rem;
-  padding-left: 0.5rem;
+  padding-right: 2rem;
+  padding-left: 2rem;
 }
 .navbar-expand .navbar-nav-scroll {
   overflow: visible;
@@ -3886,7 +3885,7 @@ textarea.form-control-lg {
 }
 .navbar-light .navbar-nav .show > .nav-link,
 .navbar-light .navbar-nav .nav-link.active {
-  color: rgba(241, 102, 106, 0.6);
+  color: #f1666a;
 }
 .navbar-light .navbar-toggler {
   color: #010203;
@@ -3901,7 +3900,7 @@ textarea.form-control-lg {
 .navbar-light .navbar-text a,
 .navbar-light .navbar-text a:hover,
 .navbar-light .navbar-text a:focus {
-  color: rgba(241, 102, 106, 0.6);
+  color: #f1666a;
 }
 
 .navbar-dark .navbar-brand {
@@ -6969,6 +6968,76 @@ textarea.form-control-lg {
 
 footer {
   background-color: #8AC75A;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+footer, footer .title {
+  font-size: 0.9rem;
+}
+footer a, footer .copyright {
+  font-size: 0.8rem;
+}
+footer .brand, footer .links {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  padding-right: calc(var(--bs-gutter-x) * 0.5);
+  padding-left: calc(var(--bs-gutter-x) * 0.5);
+  margin-top: var(--bs-gutter-y);
+}
+footer .brand {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+@media (min-width: 768px) {
+  footer .brand {
+    flex: 0 0 auto;
+    width: 33.33333333%;
+  }
+}
+footer .brand svg {
+  max-width: 70%;
+}
+footer .brand .copyright {
+  text-transform: uppercase;
+}
+footer .links {
+  flex: 0 0 auto;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  footer .links {
+    flex: 0 0 auto;
+    width: 66.66666667%;
+  }
+}
+footer .links .row > div {
+  flex: 0 0 auto;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  footer .links .row > div {
+    flex: 0 0 auto;
+    width: 33.33333333%;
+  }
+}
+footer .links .row > div .title {
+  color: #010203;
+  font-weight: 600;
+  margin-bottom: 1.35rem;
+  text-transform: uppercase;
+}
+footer .links .row > div .list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2rem;
+}
+footer .links .row > div a {
+  color: #fff;
+  text-decoration: none;
 }
 
 @media (min-width: 576px) {
@@ -7009,6 +7078,8 @@ footer {
 
 .jumbotron {
   padding: 3rem 0;
+  position: relative;
+  overflow: hidden;
 }
 @media (min-width: 576px) {
   .jumbotron.size-container {
@@ -7287,6 +7358,33 @@ footer {
   color: #000;
   background-color: #F1F1F3;
   border-color: #F1F1F3;
+}
+
+svg .fill-primary {
+  fill: #8AC75A;
+}
+svg .fill-secondary {
+  fill: #F1666A;
+}
+svg .fill-tertiary {
+  fill: #27BDBE;
+}
+svg .fill-white {
+  fill: #fff;
+}
+svg .fill-black {
+  fill: #010203;
+}
+svg .fill-gray-500 {
+  fill: #adb5bd;
+}
+svg .fill-gray-100 {
+  fill: #F1F1F3;
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
 }
 
 .media, .color-block.has-colour-bg {

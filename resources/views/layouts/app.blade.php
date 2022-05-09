@@ -7,7 +7,7 @@
 
         <title>@yield('title')</title>
 
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Lato:wght@100;400;600;700&display=swap" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;900&display=swap" crossorigin="anonymous">
         <script src="https://kit.fontawesome.com/5ef88b4d32.js" type="text/javascript"></script>
         @if(false && App::environment(['local', 'staging'])) 
             <script src="https://cdn.jsdelivr.net/gh/underground-works/clockwork-browser@1/dist/toolbar.js"></script> 
@@ -17,11 +17,11 @@
     </head>
     <body class="d-flex flex-column h-100 @yield('slug', \Illuminate\Support\Str::slug( $__env->yieldContent( 'title' ) ) )">
         <div class="main-content flex-shrink-0">
-            <x-larastrap::navbar id="header" image="images/AddisonHere_Hotizontal_Primary.svg" :options="[
-                'Tutor' => 'home-tutor',
-                'Tutee' => 'home-tutee',
+            <x-larastrap::navbar id="header" icon="<x-icon-AddisonHere-horizontal-primary/>" :options="[
+                'Tutor' => 'tutor',
+                'Tutee' => 'tutee',
                 'Log In' => 'log-in',
-                'Sign Up' => 'sign-up',
+                '+ Sign Up' => 'sign-up',
             ]" />
 
             <main id="main">
@@ -37,35 +37,42 @@
             </main>
         </div>
 
-        <footer class="footer mt-auto py-3"><div class="container">
+        <footer class="footer mt-auto"><div class="container">
             <div class="row">
-                <div class="col col-3">
-                    <img src="images/AddisonHere_Hotizontal_Primary.svg" />
-                    <span class="text-transform-uppercase">{{ str_replace(' ', '', env('APP_NAME', '') ) }}</span>
+                <div class="brand">
+                    <x-icon-AddisonHere-horizontal-reversed-black/>
+
+                    <span class="copyright">&copy; {{ date('Y') }} {{ str_replace(' ', '', env('APP_NAME', '') ) }}</span>
                 </div>
-                <div class="col col-9">
+                <div class="links">
                     <div class="row">
-                        <div class="col col-4">
-                            <h4>Tutor</h4>
-                            <a href="tutor">Become a Tutor</a>
-                            <a href="assessment">Assessment</a>
-                            <a href="earnings">Earnings</a>
-                            <a href="location">Location</a>
-                            <a href="help">Help</a>
+                        <div class="tutor">
+                            <h4 class="title">Tutor</h4>
+                            <div class="list">
+                                <a href="tutor">Become a Tutor</a>
+                                <a href="assessment">Assessment</a>
+                                <a href="earnings">Earnings</a>
+                                <a href="location">Location</a>
+                                <a href="help">Help</a>
+                            </div>
                         </div>
-                        <div class="col col-4">
-                            <h4>Tutee</h4>
-                            <a href="tutee">Find Your Tutor</a>
-                            <a href="profile">Profile</a>
-                            <a href="fees">Fees</a>
-                            <a href="location">Location</a>
-                            <a href="help">Help</a>
+                        <div class="tutee">
+                            <h4 class="title">Tutee</h4>
+                            <div class="list">
+                                <a href="tutee">Find Your Tutor</a>
+                                <a href="profile">Profile</a>
+                                <a href="fees">Fees</a>
+                                <a href="location">Location</a>
+                                <a href="help">Help</a>
+                            </div>
                         </div>
-                        <div class="col col-4">
-                            <h4>Addison<span class="text-white">Here</span></h4>
-                            <a href="careers">Careers</a>
-                            <a href="about-us">About Us</a>
-                            <a href="contact-us">Contact Us</a>
+                        <div class="general">
+                            <h4 class="title">Addison<span class="text-white">Here</span></h4>
+                            <div class="list">
+                                <a href="careers">Careers</a>
+                                <a href="about-us">About Us</a>
+                                <a href="contact-us">Contact Us</a>
+                            </div>
                         </div>
                     </div>
                 </div>
