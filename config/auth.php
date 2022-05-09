@@ -15,7 +15,7 @@ return [
 
     'defaults' => [
         'guard' => 'web',
-        'passwords' => 'resets',
+        'passwords' => 'users',
     ],
 
     /*
@@ -55,19 +55,15 @@ return [
     | sources which represent each model / table. These sources may then
     | be assigned to any extra authentication guards you have defined.
     |
-    | Supported: "statamic", "database", "eloquent"
+    | Supported: "database", "eloquent"
     |
     */
 
     'providers' => [
         'users' => [
-            'driver' => 'statamic',
+            'driver' => 'eloquent',
+            'model' => App\Models\User::class,
         ],
-
-        // 'users' => [
-        //     'driver' => 'eloquent',
-        //     'model' => App\Models\User::class,
-        // ],
 
         // 'users' => [
         //     'driver' => 'database',
@@ -91,17 +87,10 @@ return [
     */
 
     'passwords' => [
-        'resets' => [
+        'users' => [
             'provider' => 'users',
             'table' => 'password_resets',
             'expire' => 60,
-            'throttle' => 60,
-        ],
-
-        'activations' => [
-            'provider' => 'users',
-            'table' => 'password_activations',
-            'expire' => 4320,
             'throttle' => 60,
         ],
     ],

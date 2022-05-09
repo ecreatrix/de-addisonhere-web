@@ -1,0 +1,78 @@
+#main {
+	p:not(.alignfull) {
+		@include wa-make-container();
+	}
+}
+
+$media-text-margin: 12rem;
+
+.jumbotron {
+	padding: $jumbotron-padding;
+
+	&.size-container {
+		@include wa-make-container();
+	}
+
+	&.media-text {
+		justify-content: space-between;
+		padding: $jumbotron-padding-y var(--bs-gutter-x, 0.75rem) !important;
+
+		.media {
+			border-radius: 100%;
+			height: 0;
+			min-height: unset;
+			padding-bottom: 100%;
+			width: 100% !important;
+		}
+
+		.content {
+			text-align: left;
+		}
+
+		&.has-media-on-the-left  {
+			.content {
+				padding-left: $media-text-margin;
+				//text-align: right;
+			}
+		}
+
+		&.has-media-on-the-right  {
+			.content {
+				padding-right: $media-text-margin;
+				//text-align: left;
+			}
+		}
+
+		p {
+			margin-top: 2rem;
+		}
+
+		.btns {
+			margin-top: 3rem;
+
+			.btn:not(:last-child) {
+				margin-right: 1.5rem;
+			}
+		}
+	}
+}
+
+.btn {
+	letter-spacing: 0.5px;
+	text-transform: uppercase;
+
+	&:not([class*="btn-outline-"]), &[class*="btn-outline-"]:hover {
+		color: $white;
+	}
+
+	&[class*="btn-outline-"] {
+		border-width: 1px;
+	}
+
+	@each $color, $value in $theme-colors {
+		&.btn-#{$color} {
+	    	@include button-variant($value, $value, $white, shade-color($value, $btn-hover-bg-shade-amount));
+		}
+	}
+}
+
