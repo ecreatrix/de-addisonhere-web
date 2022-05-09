@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "eb257cea872be3956b04583206790bb0",
+    "content-hash": "d33a3fa211f38b1f88f47358e3d0c40c",
     "packages": [
         {
             "name": "blade-ui-kit/blade-icons",
@@ -5449,48 +5449,13 @@
         },
         {
             "name": "wa/larastrap",
-            "version": "0.5-dev",
-            "dist": {
-                "type": "path",
-                "url": "/Volumes/Files/_Business/Code/Projects/withalyx-plugins/larastrap",
-                "reference": "f7cffef8203ded7b35090dec125ad31597dbbc1f"
+            "version": "1.0",
+            "source": {
+                "type": "git",
+                "url": "ssh://git@bitbucket.org/ecreatrix/larastrap.git",
+                "reference": "master"
             },
-            "require": {
-                "php": "^7.3|^8.0"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "wa\\Larastrap\\LarastrapServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "wa\\Larastrap\\": "src/"
-                }
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Roberto Guido",
-                    "email": "info@madbob.org"
-                }
-            ],
-            "description": "Opinionated Bootstrap5 components for Laravel.",
-            "keywords": [
-                "blade",
-                "bootstrap",
-                "bootstrap5",
-                "laravel"
-            ],
-            "transport-options": {
-                "symlink": true,
-                "relative": false
-            }
+            "type": "library"
         },
         {
             "name": "webmozart/assert",
@@ -8204,9 +8169,7 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {
-        "wa/larastrap": 20
-    },
+    "stability-flags": [],
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
