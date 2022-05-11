@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CustomAuthController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -47,13 +48,6 @@ Route::group( [], function () {
         return view( 'pages/locations' );
     } );
 
-    Route::match( 'get', '/sign-up', function () {
-        return view( 'pages/sign-up' );
-    } );
-    Route::match( 'get', '/log-in', function () {
-        return view( 'pages/log-in' );
-    } );
-
     Route::match( 'get', '/assessments', function () {
         return view( 'pages/money-tutor' );
     } );
@@ -61,13 +55,27 @@ Route::group( [], function () {
         return view( 'pages/money-tutee' );
     } );
 
+    //Route::match( 'get', '/sign-up', function () {
+    //    return view( 'auth/sign-up' );
+    //} );
+    //Route::match( 'get', '/log-in', function () {
+    //    return view( 'auth/log-in' );
+    //} );
+
+    Route::match( 'get', '/dashboard', [CustomAuthController::class, 'dashboard'] );
+    Route::match( 'get', '/log-in', [CustomAuthController::class, 'index'] )->name( 'login' );
+    Route::match( 'post', '/custom-login', [CustomAuthController::class, 'customLogin'] )->name( 'login.custom' );
+    Route::match( 'get', '/sign-up', [CustomAuthController::class, 'registration'] )->name( 'register-user' );
+    Route::match( 'post', '/custom-registration', [CustomAuthController::class, 'customRegistration'] )->name( 'register.custom' );
+    Route::match( 'get', '/signout', [CustomAuthController::class, 'signOut'] )->name( 'signout' );
+
     Route::match( 'get', '/dashboard-admin', function () {
-        return view( 'pages/dashboard-admin' );
+        return view( 'auth/dashboard-admin' );
     } );
     Route::match( 'get', '/dashboard-tutor', function () {
-        return view( 'pages/dashboard-tutor' );
+        return view( 'auth/dashboard-tutor' );
     } );
     Route::match( 'get', '/dashboard-tutee', function () {
-        return view( 'pages/dashboard-tutee' );
+        return view( 'auth/dashboard-tutee' );
     } );
 } );

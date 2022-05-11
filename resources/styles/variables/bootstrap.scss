@@ -36,6 +36,7 @@ $jumbotron-padding: $jumbotron-padding-y $jumbotron-padding-x;
 
 $navbar-light-color: $black;
 $navbar-light-hover-color: $primary;
+$navbar-padding-y: 1rem;
 $nav-link-font-size: 0.8rem;
 $navbar-light-active-color: rgba($secondary, 1);
 $nav-link-font-weight: 500;
@@ -165,6 +166,29 @@ $utilities: (
     values: (
       shrink-0: 0,
       shrink-1: 1,
+    )
+  ),
+  "justify-content": (
+    responsive: true,
+    property: justify-content,
+    values: (
+      start: flex-start,
+      end: flex-end,
+      center: center,
+      between: space-between,
+      around: space-around,
+      evenly: space-evenly,
+    )
+  ),
+  "align-items": (
+    responsive: true,
+    property: align-items,
+    values: (
+      start: flex-start,
+      end: flex-end,
+      center: center,
+      baseline: baseline,
+      stretch: stretch,
     )
   ),
   "margin": (
