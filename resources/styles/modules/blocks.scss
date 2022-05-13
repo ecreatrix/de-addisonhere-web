@@ -46,15 +46,6 @@ $media-text-margin: 12rem;
 
 	&.media-text {
 		justify-content: space-between;
-		padding: $jumbotron-padding-y var(--bs-gutter-x, 0.75rem) !important;
-
-		.media {
-			border-radius: 100%;
-			height: 0;
-			min-height: unset;
-			padding-bottom: 100%;
-			width: 100% !important;
-		}
 
 		.content {
 			text-align: left;
