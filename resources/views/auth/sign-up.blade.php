@@ -12,7 +12,7 @@
 						<div class="card-body">
 							<form action="{{ route('register.custom') }}" method="POST">
 								@csrf
-								<div class="row">
+								<div class="d-flex">
 									<div class="col col-6 form-floating mb-3">
 										<input type="text" placeholder="Name" id="first-name" class="form-control" name="first-name"
 										required autofocus>
@@ -30,7 +30,7 @@
 										@endif
 									</div>
 								</div>
-								<div class="row">
+								<div class="d-flex">
 									<div class="col col-md-6 form-floating mb-3">
 										<input type="text" placeholder="(000) 000-0000" id="phone" class="form-control" name="phone" required autofocus>
 										<label for="phone">Phone Number</label>
@@ -46,7 +46,7 @@
 										@endif
 									</div>
 								</div>
-								<div class="row">
+								<div class="d-flex">
 									<div class="col col-md-6 form-floating mb-3">
 										<input type="text" placeholder="Address" id="address" class="form-control" name="address" required autofocus>
 										<label for="address">Street Address</label>
@@ -62,14 +62,14 @@
 										@endif
 									</div>
 								</div>
-								<div class="form-floating mb-3">
+								<div class="row form-floating mb-3">
 									<input type="text" placeholder="User Name" id="username" class="form-control" name="username" required autofocus>
 									<label for="username">Username</label>
 									@if ($errors->has('username'))
 										<span class="text-danger">{{ $errors->first('username') }}</span>
 									@endif
 								</div>
-								<div class="row">
+								<div class="d-flex">
 									<div class="col col-md-6 form-floating mb-3">
 										<select id="province" class="form-select" aria-label="Default select example">
 											<option selected>Select Province</option>
@@ -100,7 +100,7 @@
 										@endif
 									</div>
 								</div>
-								<div class="row">
+								<div class="d-flex">
 									<div class="col col-md-6 form-floating mb-3">
 										<input type="password" placeholder="Password" id="password" class="form-control" name="password" required>
 										<label for="password">Password</label>

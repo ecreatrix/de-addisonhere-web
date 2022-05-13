@@ -1,0 +1,74 @@
+$media-text-margin: 12rem;
+
+.jumbotron {
+	@import "wa-scripts.1/block-components/media/style";
+	padding: $jumbotron-padding;
+	position: relative;
+	overflow: hidden;
+
+	&.image-block, &.text-row-block {
+		.media {
+			z-index: -1;
+		}
+	}
+
+	&.image-block {
+		height: 500px;
+
+		.media {
+			background-position: center top;
+		}
+	}
+
+	&.text-row-block {
+		padding-top: $jumbotron-padding-y * 2.5;
+		padding-bottom: $jumbotron-padding-y * 2.5;
+	}
+
+	&.size-container {
+		@include wa-make-container();
+	}
+
+	&.media-text {
+		justify-content: space-between;
+		padding: $jumbotron-padding-y var(--bs-gutter-x, 0.75rem) !important;
+
+		.media {
+			border-radius: 100%;
+			height: 0;
+			min-height: unset;
+			padding-bottom: 100%;
+			width: 100% !important;
+		}
+
+		.content {
+			text-align: left;
+		}
+
+		&.has-media-on-the-left  {
+			.content {
+				padding-left: $media-text-margin;
+				//text-align: right;
+			}
+		}
+
+		&.has-media-on-the-right  {
+			.content {
+				padding-right: $media-text-margin;
+				//text-align: left;
+			}
+		}
+
+		p {
+			margin-top: 2rem;
+		}
+	}
+
+	.btns {
+		margin-top: 3rem;
+
+		.btn:not(:last-child) {
+			margin-right: 1.5rem;
+		}
+	}
+}

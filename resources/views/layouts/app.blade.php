@@ -17,7 +17,7 @@
     </head>
     <body class="d-flex flex-column h-100 @yield('slug', \Illuminate\Support\Str::slug( $__env->yieldContent( 'title' ) ) )">
         <div class="main-content flex-shrink-0">
-            <x-larastrap::navbar id="header" icon="<x-icon-AddisonHere-horizontal-primary/>" :options="[
+            <x-larastrap::navbar id="header" title_link="/" icon="<x-icon-AddisonHere-horizontal-primary/>" :options="[
                 'Tutor' => 'tutor',
                 'Tutee' => 'tutee',
                 'Log In' => 'log-in',
