@@ -3,7 +3,7 @@
 @section('title', 'Log In')
 
 @section('content')
-    <x-larastrap::jumbotron classes="bg-blue entry-block">
+    <x-larastrap::jumbotron classes="entry-block">
         <h1>Login</h3>
     </x-larastrap::jumbotron>
 
