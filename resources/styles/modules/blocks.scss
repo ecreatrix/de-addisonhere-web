@@ -6,6 +6,21 @@ $media-text-margin: 12rem;
 	position: relative;
 	overflow: hidden;
 
+	&.entry-block {
+		background-color: $secondary;
+
+		h1 {
+			color: $white;
+			//text-align: center;
+		}
+	}
+
+	&.form-block {
+		h1, h2, h3, h4, h5 {
+			color: $secondary;
+		}
+	}
+
 	&.image-block, &.text-row-block {
 		.media {
 			z-index: -1;

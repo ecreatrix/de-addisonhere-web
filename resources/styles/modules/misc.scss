@@ -4,6 +4,15 @@
 	}
 }
 
+.row {
+	//--bs-gutter-x: 0;
+	> .form-floating {
+		> label {
+			margin-left: $form-floating-padding-x;
+		}
+	}
+}
+
 h2 {
 	font-weight: 700;
 }

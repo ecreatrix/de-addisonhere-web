@@ -48,7 +48,7 @@ Route::group( [], function () {
         return view( 'pages/locations' );
     } );
 
-    Route::match( 'get', '/assessments', function () {
+    Route::match( 'get', '/assessment', function () {
         return view( 'pages/money-tutor' );
     } );
     Route::match( 'get', '/fees', function () {
