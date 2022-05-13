@@ -19,7 +19,7 @@
                             @if ($errors->has('email'))
                             	<span class="text-danger">{{ $errors->first('email') }}</span>
                             @endif
-                            <label for="username">username</label>
+                            <label for="username">Username</label>
                         </div>
 
                         <div class="form-floating mb-3">

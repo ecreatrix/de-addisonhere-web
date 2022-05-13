@@ -78,7 +78,7 @@
 						<h4 class="">Demographic</h4>
 						<div class="row">
 
-							<bold class="text-black mt-4">What gender do you identify as?</bold>
+							<bold class="text-black mt-3">What gender do you identify as?</bold>
 							<div class="col col-md-12 form-floating mb-3">
 								<select id="gender" class="form-select" aria-label="Default select example">
 									<option selected>Select</option>
@@ -93,7 +93,7 @@
 								@endif
 							</div>
 
-							<bold class="text-black mt-4">Which category below includes your age?</bold>
+							<bold class="text-black mt-3">Which category below includes your age?</bold>
 							<div class="col col-md-12 form-floating mb-3">
 								<select id="age" class="form-select" aria-label="Default select example">
 									<option selected>Select Age</option>
@@ -109,7 +109,7 @@
 								@endif
 							</div>
 
-							<bold class="text-black mt-4">What is the highest degree or level of education you have completed?</bold>
+							<bold class="text-black mt-3">What is the highest degree or level of education you have completed?</bold>
 							<div class="col col-md-12 form-floating mb-3">
 								<select id="education" class="form-select" aria-label="Default select example">
 									<option selected>Select Education</option>
@@ -125,7 +125,7 @@
 								@endif
 							</div>
 
-							<bold class="text-black mt-4">How many hours a week are you available?</bold>
+							<bold class="text-black mt-3">How many hours a week are you available?</bold>
 							<div class="col col-md-12 form-floating mb-3">
 								<select id="availability" class="form-select" aria-label="Default select example">
 									<option selected>Select</option>
