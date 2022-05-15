@@ -15,11 +15,9 @@ require( 'laravel-mix-stylelint' );
 
 mix
 	.js('resources/scripts/app.jsx', 'public/scripts').react()
-	.sourceMaps()
-	.copyWatched( 'node_modules/bootstrap/dist/js/bootstrap.min.js', 'public/scripts/library' )
-	.copyWatched( 'node_modules/bootstrap/dist/js/bootstrap.bundle.min.js', 'public/scripts/library' )
-	.copyWatched( 'node_modules/popper.js/dist/popper.min.js', 'public/scripts/library' )
+	.sourceMaps();
 
+mix
 	.sass('resources/styles/app.scss', 'public/styles' )
 	.sass('resources/styles/admin.scss', 'public/styles' )
 	.options( {
@@ -31,6 +29,10 @@ mix
 	})
 	.sourceMaps()
 
+mix
+	.copyWatched( 'node_modules/bootstrap/dist/js/bootstrap.min.js', 'public/scripts/library' )
+	.copyWatched( 'node_modules/bootstrap/dist/js/bootstrap.bundle.min.js', 'public/scripts/library' )
+	.copyWatched( 'node_modules/popper.js/dist/popper.min.js', 'public/scripts/library' )
 	.copyWatched( 'resources/images/**', 'public/images' );
 
 

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CustomAuthController;
+use App\Http\Controllers\TutorAssessmentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -48,9 +49,9 @@ Route::group( [], function () {
         return view( 'pages/locations' );
     } );
 
-    Route::match( 'get', '/assessment', function () {
-        return view( 'pages/money-tutor' );
-    } );
+    Route::match( 'get', '/assessment', [TutorAssessmentController::class, 'index'] );
+    Route::match( 'post', '/store-input-fields', [TutorAssessmentController::class, 'store'] );
+
     Route::match( 'get', '/fees', function () {
         return view( 'pages/money-tutee' );
     } );

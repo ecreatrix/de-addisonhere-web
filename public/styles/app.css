@@ -7487,7 +7487,7 @@ textarea.form-control-lg {
   margin: 3rem 0;
   word-break: break-word;
 }
-.jumbotron.media-text .content > p, .jumbotron.media-text .content > div, .jumbotron.media-text .content > ol, .jumbotron.media-text .content > ul, .jumbotron.media-text .content > a, .jumbotron.media-text .content > btn, .jumbotron.media-text .content > img, .jumbotron.media-text .content > blockquote {
+.jumbotron.media-text .content > p:last-child, .jumbotron.media-text .content > div:last-child, .jumbotron.media-text .content > ol:last-child, .jumbotron.media-text .content > ul:last-child, .jumbotron.media-text .content > a:last-child, .jumbotron.media-text .content > btn:last-child, .jumbotron.media-text .content > img:last-child, .jumbotron.media-text .content > blockquote:last-child {
   margin-bottom: 0;
   padding-bottom: 0;
 }

@@ -15,16 +15,14 @@
 					@csrf
 					<div class="row">
 						<div class="col col-6 form-floating mb-3">
-							<input type="text" placeholder="Name" id="first-name" class="form-control" name="first-name"
-							required autofocus>
+							<input type="text" placeholder="Name" id="first-name" class="form-control" name="first-name" required autofocus>
 							<label for="first-name">First Name</label>
 							@if ($errors->has('first-name'))
 								<span class="text-danger">{{ $errors->first('first-name') }}</span>
 							@endif
 						</div>
 						<div class="col col-6 form-floating mb-3">
-							<input type="text" placeholder="Name" id="last-name" class="form-control" name="last-name"
-							required autofocus>
+							<input type="text" placeholder="Name" id="last-name" class="form-control" name="last-name" required autofocus>
 							<label for="last-name">Last Name</label>
 							@if ($errors->has('last-name'))
 								<span class="text-danger">{{ $errors->first('last-name') }}</span>

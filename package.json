@@ -24,6 +24,7 @@
         "browser-sync": "^2.27.9",
         "browser-sync-webpack-plugin": "^2.3.0",
         "clockwork": "itsgoingd/clockwork",
+        "jquery-ui": "^1.13.1",
         "laravel-mix": "^6.0.6",
         "laravel-mix-copy-watched": "^2.3.1",
         "laravel-mix-stylelint": "^1.0.0",
