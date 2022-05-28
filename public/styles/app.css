@@ -3696,7 +3696,7 @@ textarea.form-control-lg {
   --wa-dropdown-link-hover-color: #1e2125;
   --wa-dropdown-link-hover-bg: #e9ecef;
   --wa-dropdown-link-active-color: #fff;
-  --wa-dropdown-link-active-bg: #0d6efd;
+  --wa-dropdown-link-active-bg: #8AC75A;
   --wa-dropdown-link-disabled-color: #adb5bd;
   --wa-dropdown-item-padding-x: 1rem;
   --wa-dropdown-item-padding-y: 0.25rem;
@@ -5504,6 +5504,18 @@ textarea.form-control-lg {
   text-transform: capitalize !important;
 }
 
+.text-start {
+  text-align: left !important;
+}
+
+.text-end {
+  text-align: right !important;
+}
+
+.text-center {
+  text-align: center !important;
+}
+
 .d-inline {
   display: inline !important;
 }
@@ -5998,19 +6010,19 @@ textarea.form-control-lg {
   padding-left: 3rem !important;
 }
 
-.text-start {
-  text-align: left !important;
-}
-
-.text-end {
-  text-align: right !important;
-}
-
-.text-center {
-  text-align: center !important;
-}
-
 @media (min-width: 576px) {
+  .text-sm-start {
+    text-align: left !important;
+  }
+
+  .text-sm-end {
+    text-align: right !important;
+  }
+
+  .text-sm-center {
+    text-align: center !important;
+  }
+
   .d-sm-inline {
     display: inline !important;
   }
@@ -6504,20 +6516,20 @@ textarea.form-control-lg {
   .ps-sm-5 {
     padding-left: 3rem !important;
   }
-
-  .text-sm-start {
+}
+@media (min-width: 768px) {
+  .text-md-start {
     text-align: left !important;
   }
 
-  .text-sm-end {
+  .text-md-end {
     text-align: right !important;
   }
 
-  .text-sm-center {
+  .text-md-center {
     text-align: center !important;
   }
-}
-@media (min-width: 768px) {
+
   .d-md-inline {
     display: inline !important;
   }
@@ -7011,20 +7023,20 @@ textarea.form-control-lg {
   .ps-md-5 {
     padding-left: 3rem !important;
   }
-
-  .text-md-start {
+}
+@media (min-width: 992px) {
+  .text-lg-start {
     text-align: left !important;
   }
 
-  .text-md-end {
+  .text-lg-end {
     text-align: right !important;
   }
 
-  .text-md-center {
+  .text-lg-center {
     text-align: center !important;
   }
-}
-@media (min-width: 992px) {
+
   .d-lg-inline {
     display: inline !important;
   }
@@ -7518,20 +7530,20 @@ textarea.form-control-lg {
   .ps-lg-5 {
     padding-left: 3rem !important;
   }
-
-  .text-lg-start {
+}
+@media (min-width: 1200px) {
+  .text-xl-start {
     text-align: left !important;
   }
 
-  .text-lg-end {
+  .text-xl-end {
     text-align: right !important;
   }
 
-  .text-lg-center {
+  .text-xl-center {
     text-align: center !important;
   }
-}
-@media (min-width: 1200px) {
+
   .d-xl-inline {
     display: inline !important;
   }
@@ -8025,20 +8037,20 @@ textarea.form-control-lg {
   .ps-xl-5 {
     padding-left: 3rem !important;
   }
-
-  .text-xl-start {
+}
+@media (min-width: 1400px) {
+  .text-xxl-start {
     text-align: left !important;
   }
 
-  .text-xl-end {
+  .text-xxl-end {
     text-align: right !important;
   }
 
-  .text-xl-center {
+  .text-xxl-center {
     text-align: center !important;
   }
-}
-@media (min-width: 1400px) {
+
   .d-xxl-inline {
     display: inline !important;
   }
@@ -8532,18 +8544,6 @@ textarea.form-control-lg {
   .ps-xxl-5 {
     padding-left: 3rem !important;
   }
-
-  .text-xxl-start {
-    text-align: left !important;
-  }
-
-  .text-xxl-end {
-    text-align: right !important;
-  }
-
-  .text-xxl-center {
-    text-align: center !important;
-  }
 }
 @media print {
   .d-print-inline {
@@ -8933,10 +8933,26 @@ form .svg-inline--fa[data-prefix=fas][data-icon=eye] {
   background: #fff;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
-  padding: calc(var(--wa-navbar-padding-y) * 1.5) var(--wa-navbar-padding-x) calc(var(--wa-navbar-padding-y));
+  padding: calc(var(--wa-navbar-padding-y) + 1px) var(--wa-navbar-padding-x) 0;
 }
 #navbar-header .navbar-collapse .dropdown-menu:not(.dropdown-submenu) {
   top: unset;
+}
+#navbar-header .navbar-collapse .dropdown-menu:not(.dropdown-submenu) .active {
+  background-color: #27BDBE;
+}
+#navbar-header .navbar-collapse .dropdown-menu:not(.dropdown-submenu) .dropdown-item {
+  padding-top: calc(0.75 * var(--wa-navbar-padding-y));
+  padding-bottom: calc(0.75 * var(--wa-navbar-padding-y));
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+#navbar-header .navbar-collapse .dropdown-menu:not(.dropdown-submenu) .dropdown-item:hover {
+  background-color: var(--wa-primary);
+  color: var(--wa-white);
+}
+#navbar-header .navbar-collapse .dropdown-menu:not(.dropdown-submenu) li:last-child .dropdown-item {
+  border-bottom-left-radius: var(--wa-dropdown-border-radius);
+  border-bottom-right-radius: var(--wa-dropdown-border-radius);
 }
 #navbar-header .navbar-collapse .dropdown-menu .btn {
   padding: 0;

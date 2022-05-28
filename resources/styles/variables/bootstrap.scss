@@ -63,6 +63,8 @@ $headings-line-height: 1;
 $h1-font-size: 3rem;
 $h2-font-size: 1.6rem;
 
+$dropdown-link-active-bg: $primary;
+
 $btn-border-radius: 1.5rem;
 $btn-font-size: 0.7rem;
 $btn-padding-y: .4rem;
@@ -142,11 +144,23 @@ $utilities: (
       auto: auto
     )
   ),
+
   "text-transform": (
     property: text-transform,
     class: text,
     values: lowercase uppercase capitalize
   ),
+  "text-align": (
+    responsive: true,
+    property: text-align,
+    class: text,
+    values: (
+      start: left,
+      end: right,
+      center: center,
+    )
+  ),
+
   "display": (
     responsive: true,
     print: true,
@@ -154,6 +168,7 @@ $utilities: (
     class: d,
     values: inline inline-block block grid flex inline-flex none
   ),
+
   "flex-direction": (
     responsive: true,
     property: flex-direction,
@@ -201,6 +216,7 @@ $utilities: (
       stretch: stretch,
     )
   ),
+
   "margin": (
     responsive: true,
     property: margin,
@@ -326,16 +342,6 @@ $utilities: (
     property: padding-left,
     class: ps,
     values: $spacers
-  ),
-  "text-align": (
-    responsive: true,
-    property: text-align,
-    class: text,
-    values: (
-      start: left,
-      end: right,
-      center: center,
-    )
   ),
 );
 

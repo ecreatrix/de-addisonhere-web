@@ -54,13 +54,29 @@
 			background: $white;
 			border-top-left-radius: 0;
 			border-top-right-radius: 0;
-			padding: calc( var(--#{ $prefix }navbar-padding-y) * 1.5 ) var(--#{ $prefix }navbar-padding-x) calc( var(--#{ $prefix }navbar-padding-y) );
+			padding: calc( var(--#{ $prefix }navbar-padding-y) + 1px ) var(--#{ $prefix }navbar-padding-x) 0;
 
 			&:not(.dropdown-submenu) {
 				top: unset;
-				//top: calc( var(--#{ $prefix }nav-link-padding-y) * 3 );
 
-				li {
+				.active {
+					background-color: $tertiary;
+				}
+
+				.dropdown-item {
+					padding-top: calc( .75 * var(--#{ $prefix }navbar-padding-y) );
+					padding-bottom: calc( .75 * var(--#{ $prefix }navbar-padding-y) );
+					transition: background-color #{$transition-length-short} ease-in-out, color #{$transition-length-short} ease-in-out;
+					
+					&:hover {
+						background-color: var(--#{ $prefix }primary);
+						color: var(--#{ $prefix }white);
+					}
+				}
+
+				li:last-child .dropdown-item {
+					border-bottom-left-radius: var(--#{ $prefix }dropdown-border-radius);
+					border-bottom-right-radius: var(--#{ $prefix }dropdown-border-radius);
 				}
 			}
 

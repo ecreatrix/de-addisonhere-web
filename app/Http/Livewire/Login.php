@@ -1,12 +1,12 @@
 <?php
 
 namespace App\Http\Livewire;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use Livewire\Component;
 
 class Login extends Component {
-    public $password, $username;
+    public $password, $username, $remember;
 
     protected $messages = [
         'username.required' => 'Please enter your username.',
@@ -24,23 +24,23 @@ class Login extends Component {
         }
     }
 
-    public function store() {
+    public function store( Request $request ) {
         $credentials = $this->validate( [
             'username' => 'required',
             'password' => 'required',
         ] );
 
         $attempt = Auth::attempt( $credentials );
-        session()->flash( 'alert', false );
+        //session()->flush();
         if ( $attempt ) {
             clock( $credentials );
             $request->session()->regenerate();
 
             return redirect()->intended( 'dashboard' );
-        } else {
-            session()->flash( 'alert', 'Login unsuccessful, please check your username and password to make sure they are correct.' );
-            $this->resetInputFields();
         }
+
+        session()->flash( 'alert', 'Login unsuccessful, these credentials do not match our records.' );
+        $this->resetInputFields();
     }
 
     private function resetInputFields() {

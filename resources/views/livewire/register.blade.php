@@ -2,12 +2,6 @@
     <div class="col-12 col-md-8">
         <h4>Sign up to get started</h4>
 
-        @if (session()->has('message'))
-            <div class="alert alert-primary">
-                {{ session('message') }}
-            </div>
-        @endif
-
         <form wire:submit.prevent="store" @if(session()->has('message')) class="d-none" @endif>
             @csrf
             <div class="row">
@@ -130,11 +124,11 @@
                 <button type="submit" class="btn btn-lg btn-secondary">Create Account</button>
             </div>
 
-            @if(session('success'))
-                <h3 class="alert alert-blue mt-4">{{ session('success') }}</h3>
+            @if (session()->has('message'))
+                <h6 class="alert alert-primary mt-4">{!! session('message') !!}</h6>
             @endif
             @if(session('alert'))
-                <h3 class="alert alert-blue mt-4">{{ session('alert') }}</h3>
+                <h3 class="alert alert-blue mt-4">{!! session('alert') !!}</h3>
             @endif
         </form>
     </div>

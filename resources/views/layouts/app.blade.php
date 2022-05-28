@@ -18,16 +18,13 @@
     </head>
     <body class="d-flex flex-column h-100 @yield('slug', \Illuminate\Support\Str::slug( $__env->yieldContent( 'title' ) ) )">
         <div class="main-content flex-shrink-0">
-            @include('layouts.header')
+            @include('layouts.navbar')
 
-            {{  clock($header) }}
             <main id="main">
-                @if (isset($header))
-                    <header class="bg-white shadow">
-                        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                            {{ $header }}
-                        </div>
-                    </header>
+                @if ( $__env->yieldContent( 'entry-block' ) ) 
+                    <div class="entry-block jumbotron" id="jumbotron-d821fafa9e12affa0d0b0246a1200d1c"><div class="container">
+                        <h1>@yield('entry-block')</h1>
+                    </div></div>
                 @endif
 
                 @yield('content')

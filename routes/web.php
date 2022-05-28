@@ -74,7 +74,7 @@ Route::group( [], function () {
     //    return view( 'auth.sign-up' );
     //} )->name( 'register.render' );
 
-    Route::match( 'post', '/sign-up', [Login::class, 'store'] )->name( 'login.store' );
+    //Route::match( 'post', '/sign-up', [Login::class, 'store'] )->name( 'login.store' );
     //Route::match( 'post', '/custom-registration', [CustomAuthController::class, 'customRegistration'] )->name( 'register.custom' );
     //Route::match( 'get', '/signout', [CustomAuthController::class, 'signOut'] )->name( 'signout' );
 
@@ -92,5 +92,9 @@ Route::group( [], function () {
 Route::get( '/dashboard', function () {
     return view( 'dashboard.admin' );
 } )->middleware( ['auth'] )->name( 'dashboard' );
+
+Route::get( '/mailable', function () {
+    return new App\Mail\SendForgotPassword( 'rSample Name' );
+} );
 
 require __DIR__ . '/auth.php';
