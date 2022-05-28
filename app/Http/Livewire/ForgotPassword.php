@@ -20,7 +20,7 @@ class ForgotPassword extends Component {
 
     public function render() {
         clock( config( 'mail' ) );
-        return view( 'livewire.forget-password' );
+        return view( 'livewire.forgot-password' );
     }
 
     public function store( Request $request ) {
@@ -32,13 +32,12 @@ class ForgotPassword extends Component {
         //session()->flush();
         if ( $user ) {
             $name = $user->firstName . ' ' . $user->lastName;
-            $link = '';
             //clock( $name . ' ' . $this->email );
             $request->session()->regenerate();
-            $status = Password::sendResetLink(
-                $request->only( 'email' ), true
-            );
-            clock( $status );
+            $token = Password::createToken( $user );
+            $link  = url( $token );
+
+            $send = Mail::to( 'setarei@gmail.com' )->send( new SendForgotPassword( $name, $link ) );
 
             session()->flash( 'message', 'We have sent a password reset link to your email address, if you need further help, feel free to <a class="text-red" href="/contact-us">get in touch</a>.' );
 

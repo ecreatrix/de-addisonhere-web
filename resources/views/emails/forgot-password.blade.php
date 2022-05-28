@@ -125,7 +125,7 @@
           <tr>
             <td align="center" valign="top" style="padding: 36px 24px;">
               <a href="https://sendgrid.com" target="_blank" style="display: inline-block;">
-                <img src="./images/AddisonHere-horizontal-primary.png" alt="Logo" border="0" width="200" style="display: block; width: 100%; height: auto;">
+                <img src="{{ url( '/images/AddisonHere-horizontal-primary.png' ) }}" alt="Logo" border="0" width="200" style="display: block; width: 100%; height: auto;">
               </a>
             </td>
           </tr>
