@@ -1,8 +1,5 @@
 <?php
 
-use App\Http\Controllers\TutorAssessmentController;
-use App\Http\Livewire\LoginRegister;
-use App\Http\Livewire\Test;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
  */
+
 Route::group( [], function () {
     Route::match( 'get', '/', function () {
         return view( 'pages/home' );
@@ -67,17 +65,14 @@ Route::group( [], function () {
     //} );
 
     //Route::match( 'get', '/dashboard', [CustomAuthController::class, 'dashboard'] );
-    Route::match( 'get', '/test', function () {
-        return view( 'test' );
-    } );
-    Route::match( 'get', '/log-in', function () {
-        return view( 'auth.log-in' );
-    } )->name( 'login' );
+    //Route::match( 'get', '/log-in', function () {
+    //    return view( 'auth.log-in' );
+    //} )->name( 'login' );
     //Route::match( 'post', '/custom-login', [CustomAuthController::class, 'customLogin'] )->name( 'login.custom' );
 
-    Route::match( 'get', '/sign-up', function () {
-        return view( 'auth.sign-up' );
-    } )->name( 'register.render' );
+    //Route::match( 'get', '/sign-up', function () {
+    //    return view( 'auth.sign-up' );
+    //} )->name( 'register.render' );
 
     Route::match( 'post', '/sign-up', [Login::class, 'store'] )->name( 'login.store' );
     //Route::match( 'post', '/custom-registration', [CustomAuthController::class, 'customRegistration'] )->name( 'register.custom' );
@@ -93,3 +88,9 @@ Route::group( [], function () {
         return view( 'auth/dashboard-tutee' );
     } );
 } );
+
+Route::get( '/dashboard', function () {
+    return view( 'dashboard.admin' );
+} )->middleware( ['auth'] )->name( 'dashboard' );
+
+require __DIR__ . '/auth.php';

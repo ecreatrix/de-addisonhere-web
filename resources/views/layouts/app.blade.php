@@ -20,6 +20,7 @@
         <div class="main-content flex-shrink-0">
             @include('layouts.header')
 
+            {{  clock($header) }}
             <main id="main">
                 @if (isset($header))
                     <header class="bg-white shadow">
