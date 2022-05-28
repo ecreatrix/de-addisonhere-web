@@ -94,7 +94,7 @@ Route::get( '/dashboard', function () {
 } )->middleware( ['auth'] )->name( 'dashboard' );
 
 Route::get( '/mailable', function () {
-    return new App\Mail\SendForgotPassword( 'rSample Name' );
+    return new App\Mail\SendForgotPassword( 'rSample Name', 'Link' );
 } );
 
 require __DIR__ . '/auth.php';

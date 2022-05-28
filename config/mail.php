@@ -13,7 +13,7 @@ return [
     |
      */
 
-    'default'  => 'smtp',
+    'default'  => env( 'MAIL_MAILER', 'smtp' ),
 
     /*
     |--------------------------------------------------------------------------
@@ -36,11 +36,11 @@ return [
     'mailers'  => [
         'smtp'     => [
             'transport'  => 'smtp',
-            'host'       => 'smtp-relay.gmail.com',
-            'port'       => 587,
-            'encryption' => 'tls',
-            'username'   => 'hello@addisonhere.com',
-            'password'   => 'exbruwbzersfimox',
+            'host'       => env( 'MAIL_HOST', 'smtp-relay.gmail.com' ),
+            'port'       => env( 'MAIL_PORT', 587 ),
+            'encryption' => env( 'MAIL_ENCRYPTION', 'tls' ),
+            'username'   => env( 'MAIL_USERNAME', 'hello@addisonhere.com' ),
+            'password'   => env( 'MAIL_PASSWORD', 'exbruwbzersfimox' ),
             'timeout'    => null,
         ],
 
@@ -77,7 +77,6 @@ return [
         'failover' => [
             'transport' => 'failover',
             'mailers'   => [
-                'google',
                 'smtp',
                 'log',
             ],
@@ -96,12 +95,12 @@ return [
      */
 
     'from'     => [
-        'address' => 'hello@addisonhere.com',
-        'name'    => 'Addison Here',
+        'address' => env( 'MAIL_FROM_ADDRESS', 'hello@addisonhere.com' ),
+        'name'    => env( 'MAIL_FROM_NAME', 'Addison Here' ),
     ],
     'reply_to' => [
-        'address' => 'hello@addisonhere.com',
-        'name'    => 'Addison Here',
+        'address' => env( 'MAIL_FROM_ADDRESS', 'hello@addisonhere.com' ),
+        'name'    => env( 'MAIL_FROM_NAME', 'Addison Here' ),
     ],
 
     /*
