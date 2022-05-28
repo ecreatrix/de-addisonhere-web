@@ -1,13 +1,14 @@
 // Bootstrap
 @import "variables/bootstrap";
 @import "variables/misc";
-@import "wa-sass.1/basic/mixins/all";
-@import "wa-sass.1/bootstrap/custom/mixins";
+@import "wa-sass.2/custom/mixins/all";
+@import "wa-sass.2/bootstrap/custom/mixins";
 
 @import "frameworks/bootstrap";
 @import "bootstrap/scss/utilities/api";
 
 @import "modules/blocks";
+@import "modules/forms";
 @import "modules/layout";
 @import "modules/misc";
 @import "modules/pages";

@@ -1,5 +1,11 @@
-.registraion, .sign-up, .log-in, .dashboard {
+.registration, .sign-up, .log-in, .dashboard {
 	#main {
-		height: 100%;
+		//height: 100%;
+	}
+}
+
+body {
+	&.sign-up, &.log-in {
+		background-color: var( --#{ $prefix }gray-100 );
 	}
 }

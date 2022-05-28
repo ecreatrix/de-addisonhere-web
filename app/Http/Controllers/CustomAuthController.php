@@ -11,36 +11,61 @@ use Session;
 class CustomAuthController extends Controller {
     public function create( array $data ) {
         return User::create( [
-            'name'     => $data['name'],
-            'email'    => $data['email'],
-            'password' => Hash::make( $data['password'] ),
+            'first_name'  => $data['first_name'],
+            'last_name'   => $data['last_name'],
+
+            'mobile'      => $data['mobile'],
+            'email'       => $data['email'],
+
+            'address'     => $data['address'],
+            'city'        => $data['city'],
+            'province'    => $data['province'],
+            'postal_code' => $data['postal_code'],
+
+            'username'    => $data['username'],
+            'password'    => Hash::make( $data['password'] ),
         ] );
     }
 
     public function customLogin( Request $request ) {
         $request->validate( [
-            'email'    => 'required',
+            'username' => 'required',
             'password' => 'required',
         ] );
+        clock( $request );
 
-        $credentials = $request->only( 'email', 'password' );
+        $credentials = $request->only( 'username', 'password' );
+        clock( $credentials );
+        clock( \Auth::check() );
         if ( Auth::attempt( $credentials ) ) {
-            return redirect()->intended( 'dashboard' )
-                             ->withSuccess( 'Signed in' );
+            return redirect()->intended( 'dashboard' )->withSuccess( 'Signed in' );
         }
 
-        return redirect( 'log-in' )->withSuccess( 'Login details are not valid' );
+        return redirect( 'log-in' )->withAlert( 'Login details are not valid' );
     }
 
     public function customRegistration( Request $request ) {
+        clock( 'customRegistration' );
+        clock( $request );
         $request->validate( [
-            'name'     => 'required',
-            'email'    => 'required|email|unique:users',
-            'password' => 'required|min:6',
+            'first_name'  => 'required',
+            'last_name'   => 'required',
+
+            'mobile'      => 'required',
+            'email'       => 'required|email|unique:users',
+
+            'address'     => 'required',
+            'city'        => 'required',
+            'province'    => 'required',
+            'postal_code' => 'required',
+
+            'username'    => 'required',
+            'password'    => 'required|min:6',
         ] );
 
         $data  = $request->all();
         $check = $this->create( $data );
+        clock( $check );
 
         return redirect( 'dashboard' )->withSuccess( 'have signed-in' );
     }
@@ -50,7 +75,7 @@ class CustomAuthController extends Controller {
             return view( 'auth.dashboard' );
         }
 
-        return redirect( 'log-in' )->withSuccess( 'are not allowed to access' );
+        return redirect( 'log-in' )->withAlert( 'are not allowed to access' );
     }
 
     public function index() {

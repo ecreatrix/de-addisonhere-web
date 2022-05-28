@@ -1,7 +1,8 @@
 <?php
 
-use App\Http\Controllers\CustomAuthController;
 use App\Http\Controllers\TutorAssessmentController;
+use App\Http\Livewire\LoginRegister;
+use App\Http\Livewire\Test;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -49,8 +50,10 @@ Route::group( [], function () {
         return view( 'pages/locations' );
     } );
 
-    Route::match( 'get', '/assessment', [TutorAssessmentController::class, 'index'] );
-    Route::match( 'post', '/store-input-fields', [TutorAssessmentController::class, 'store'] );
+    Route::match( 'get', '/assessment', function () {
+        return view( 'pages/money-tutor' );
+    } );
+    //Route::match( 'post', '/store-input-fields', [TutorAssessmentController::class, 'store'] );
 
     Route::match( 'get', '/fees', function () {
         return view( 'pages/money-tutee' );
@@ -63,12 +66,22 @@ Route::group( [], function () {
     //    return view( 'auth/log-in' );
     //} );
 
-    Route::match( 'get', '/dashboard', [CustomAuthController::class, 'dashboard'] );
-    Route::match( 'get', '/log-in', [CustomAuthController::class, 'index'] )->name( 'login' );
-    Route::match( 'post', '/custom-login', [CustomAuthController::class, 'customLogin'] )->name( 'login.custom' );
-    Route::match( 'get', '/sign-up', [CustomAuthController::class, 'registration'] )->name( 'register-user' );
-    Route::match( 'post', '/custom-registration', [CustomAuthController::class, 'customRegistration'] )->name( 'register.custom' );
-    Route::match( 'get', '/signout', [CustomAuthController::class, 'signOut'] )->name( 'signout' );
+    //Route::match( 'get', '/dashboard', [CustomAuthController::class, 'dashboard'] );
+    Route::match( 'get', '/test', function () {
+        return view( 'test' );
+    } );
+    Route::match( 'get', '/log-in', function () {
+        return view( 'auth.log-in' );
+    } )->name( 'login' );
+    //Route::match( 'post', '/custom-login', [CustomAuthController::class, 'customLogin'] )->name( 'login.custom' );
+
+    Route::match( 'get', '/sign-up', function () {
+        return view( 'auth.sign-up' );
+    } )->name( 'register.render' );
+
+    Route::match( 'post', '/sign-up', [Login::class, 'store'] )->name( 'login.store' );
+    //Route::match( 'post', '/custom-registration', [CustomAuthController::class, 'customRegistration'] )->name( 'register.custom' );
+    //Route::match( 'get', '/signout', [CustomAuthController::class, 'signOut'] )->name( 'signout' );
 
     Route::match( 'get', '/dashboard-admin', function () {
         return view( 'auth/dashboard-admin' );

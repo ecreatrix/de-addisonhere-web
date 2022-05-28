@@ -1,6 +1,7 @@
-@import "bootstrap/scss/mixins";
 @import "bootstrap/scss/functions";
 @import "bootstrap/scss/variables";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
 @import "bootstrap/scss/utilities";
 
 $primary: #8AC75A; //green
@@ -20,10 +21,14 @@ $theme-colors: (
   "red": $secondary,
   "blue": $tertiary,
 	"white": $white,
+  "warning": $red,
+  "success": $green,
 	"black": $black,
 	"gray-500": $gray-500,
   "gray-100": $gray-100,
 );
+
+$prefix: wa-;
 
 $body-bg: $white;
 $body-color: $black;
@@ -44,6 +49,8 @@ $nav-link-font-size: 0.8rem;
 $navbar-light-active-color: rgba($secondary, 1);
 $nav-link-font-weight: 500;
 $navbar-nav-link-padding-x: 2rem;
+$navbar-light-toggler-border-color: none;
+$navbar-light-toggler-icon-bg:       url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path stroke='#{ $gray-900 }' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/></svg>");
 
 $font-family-base: 'Montserrat', $font-family-sans-serif;
 $font-weight-base: 500;
@@ -319,6 +326,16 @@ $utilities: (
     property: padding-left,
     class: ps,
     values: $spacers
+  ),
+  "text-align": (
+    responsive: true,
+    property: text-align,
+    class: text,
+    values: (
+      start: left,
+      end: right,
+      center: center,
+    )
   ),
 );
 
