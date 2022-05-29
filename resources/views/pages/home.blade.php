@@ -6,7 +6,7 @@
     <x-larastrap::media_text classes="circle-media" image="images/woman-on-phone.jpg" size-container=true media-side="right">
         <h1>Let’s Work<br>Together</h1>
         <div class="btns">
-            <a class="btn btn-secondary" href="tutor">Become a Tutor</a>
+            <a class="btn btn-outline-secondary" href="tutor">Become a Tutor</a>
             <a class="btn btn-outline-tertiary" href="tutee">Find your Tutor</a>
         </div>
     </x-larastrap::media_text>
@@ -18,7 +18,7 @@
             <p>Tired of helping your grandma fix her Skype camera? Dad forgot his email password again? These issues are easy to solve but tedious to complete. If only there was a way to get paid for doing it…oh, wait, there is!</p>
 
             <div class="btns">
-                <a class="btn btn-secondary" href="tutor">Become a Tutor</a>
+                <a class="btn btn-outline-secondary" href="tutor">Become a Tutor</a>
             </div>
         </x-larastrap::media_text>
     </div>

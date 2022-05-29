@@ -6,12 +6,16 @@ use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class Login extends Component {
-    public $password, $username, $remember;
+    public $password, $username, $remember, $referrer;
 
     protected $messages = [
         'username.required' => 'Please enter your username.',
         'password.required' => 'Please enter your password.',
     ];
+
+    public function mount( Request $request ) {
+        //$this->referrer = URL::previous();
+    }
 
     public function render() {
         if ( ! Auth::check() ) {
@@ -20,7 +24,7 @@ class Login extends Component {
             return view( 'livewire.log-in' );
             //return view( 'auth.sign-up', ['message' => $this->message] );
         } else {
-            return view( 'auth.dashboard' );
+            return view( 'dashboard.home' );
         }
     }
 
@@ -33,7 +37,6 @@ class Login extends Component {
         $attempt = Auth::attempt( $credentials );
         //session()->flush();
         if ( $attempt ) {
-            clock( $credentials );
             $request->session()->regenerate();
 
             return redirect()->intended( 'dashboard' );

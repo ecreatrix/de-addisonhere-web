@@ -51,10 +51,18 @@
 		}
 
 		.dropdown-menu {
-			background: $white;
 			border-top-left-radius: 0;
 			border-top-right-radius: 0;
 			padding: calc( var(--#{ $prefix }navbar-padding-y) + 1px ) var(--#{ $prefix }navbar-padding-x) 0;
+
+			ul.submenu {
+				background: var( --#{ $prefix }gray-100 );
+				border-bottom-left-radius: var(--#{ $prefix }dropdown-border-radius);
+				border-bottom-right-radius: var(--#{ $prefix }dropdown-border-radius);
+				list-style: none;
+				//margin-top: calc( var(--#{ $prefix }navbar-padding-y) + 1px );
+				padding-left: 0;
+			}
 
 			&:not(.dropdown-submenu) {
 				top: unset;

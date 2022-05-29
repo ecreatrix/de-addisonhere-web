@@ -3025,7 +3025,7 @@ textarea.form-control-lg {
 
 .btn {
   --wa-btn-padding-x: 1rem;
-  --wa-btn-padding-y: 0.4rem;
+  --wa-btn-padding-y: 0.6rem;
   --wa-btn-font-family: ;
   --wa-btn-font-size: 0.7rem;
   --wa-btn-font-weight: 400;
@@ -8802,7 +8802,7 @@ textarea.form-control-lg {
   color: #F1666A;
 }
 .jumbotron.image-block .media, .jumbotron.text-row-block .media {
-  z-index: -1;
+  z-index: -1 !important;
 }
 .jumbotron.image-block {
   height: 500px;
@@ -8930,10 +8930,16 @@ form .svg-inline--fa[data-prefix=fas][data-icon=eye] {
   padding-right: 0;
 }
 #navbar-header .navbar-collapse .dropdown-menu {
-  background: #fff;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
   padding: calc(var(--wa-navbar-padding-y) + 1px) var(--wa-navbar-padding-x) 0;
+}
+#navbar-header .navbar-collapse .dropdown-menu ul.submenu {
+  background: var(--wa-gray-100);
+  border-bottom-left-radius: var(--wa-dropdown-border-radius);
+  border-bottom-right-radius: var(--wa-dropdown-border-radius);
+  list-style: none;
+  padding-left: 0;
 }
 #navbar-header .navbar-collapse .dropdown-menu:not(.dropdown-submenu) {
   top: unset;
@@ -9169,6 +9175,9 @@ h2, .h2 {
 }
 .btn:not([class*=btn-outline-]), .btn[class*=btn-outline-]:hover {
   color: #fff;
+}
+.btn.btn-outline-white:hover {
+  color: #27BDBE;
 }
 .btn[class*=btn-outline-] {
   border-width: 1px;
@@ -9406,8 +9415,4 @@ svg .fill-gray-100 {
 img, svg {
   max-width: 100%;
   height: auto;
-}
-
-body.sign-up, body.log-in {
-  background-color: var(--wa-gray-100);
 }

@@ -21,15 +21,11 @@
                         {{ __('Forgot your password?') }}
                     </a>
                 @endif
-                <button type="submit" class="col-2 btn btn-lg btn-secondary">Log In</button>
+                <button type="submit" class="col-2 btn btn-lg btn-outline-secondary">Log In</button>
             </div>
 
-            @if(session('alert'))
-                <h3 class="alert alert-blue mt-4">{!! session('alert') !!}</h3>
-            @endif
-            @if (session()->has('message'))
-                <h6 class="alert alert-primary mt-4">{!! session('message') !!}</h6>
-            @endif
+            <x-form-alert tag="h3" />
         </form>
+        <x-form-message tag="h6" />
     </div>
 </div>

@@ -5,49 +5,32 @@ namespace App\Http\Livewire;
 use Livewire\Component;
 
 class TutorAssessment extends Component {
-    public $contacts, $name, $phone, $contact_id;
+    public $firstName, $lastName, $phone, $email, $address, $city, $province, $postalCode;
 
-    public $i = 1;
+    private $user;
 
-    public $inputs = [];
+    public function mount() {
+        $user            = auth()->user();
+        $this->firstName = $user->firstName;
+        $this->lastName  = $user->lastName;
 
-    public $updateMode = false;
+        $this->phone = $user->phone;
+        $this->email = $user->email;
 
-    /**
-     * Write code on Method
-     *
-     * @return response()
-     */
-    public function add( $i ) {
-        $i       = $i + 1;
-        $this->i = $i;
-        array_push( $this->inputs, $i );
+        $this->address    = $user->address;
+        $this->city       = $user->city;
+        $this->province   = $user->province;
+        $this->postalCode = $user->postalCode;
+
+        $this->user = $user;
     }
 
-    /**
-     * Write code on Method
-     *
-     * @return response()
-     */
-    public function remove( $i ) {
-        unset( $this->inputs[$i] );
-    }
-
-    /**
-     * Write code on Method
-     *
-     * @return response()
-     */
     public function render() {
+        clock( $this->user );
         //$this->contacts = TutorAssessment::all();
-        return view( 'pages.money-tutor' );
+        return view( 'livewire.tutor-assessment' );
     }
 
-    /**
-     * Write code on Method
-     *
-     * @return response()
-     */
     public function store() {
         $validatedDate = $this->validate( [
             'name.0'  => 'required',

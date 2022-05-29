@@ -26,6 +26,10 @@ h2 {
 		color: $white;
 	}
 
+	&.btn-outline-white:hover {
+		color: $tertiary;
+	}
+
 	&[class*="btn-outline-"] {
 		border-width: 1px;
 	}

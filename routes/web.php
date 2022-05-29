@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -78,23 +79,26 @@ Route::group( [], function () {
     //Route::match( 'post', '/custom-registration', [CustomAuthController::class, 'customRegistration'] )->name( 'register.custom' );
     //Route::match( 'get', '/signout', [CustomAuthController::class, 'signOut'] )->name( 'signout' );
 
-    Route::match( 'get', '/dashboard-admin', function () {
-        return view( 'auth/dashboard-admin' );
-    } );
-    Route::match( 'get', '/dashboard-tutor', function () {
-        return view( 'auth/dashboard-tutor' );
-    } );
-    Route::match( 'get', '/dashboard-tutee', function () {
-        return view( 'auth/dashboard-tutee' );
-    } );
 } );
 
-Route::get( '/dashboard', function () {
-    return view( 'dashboard.admin' );
-} )->middleware( ['auth'] )->name( 'dashboard' );
+Route::middleware( 'auth' )->group( function () {
+    Route::get( '/dashboard', function () {
+        return view( 'dashboard.admin' );
+    } )->name( 'dashboard' );
 
-Route::get( '/mailable', function () {
-    return new App\Mail\SendForgotPassword( 'rSample Name', 'Link' );
+    Route::match( 'get', '/dashboard-admin', function () {
+        return view( 'dashboard/admin' );
+    } )->name( 'dashboard.admin' );
+    Route::match( 'get', '/dashboard-tutor', function () {
+        return view( 'dashboard/tutor' );
+    } )->name( 'dashboard.tutor' );
+    Route::match( 'get', '/dashboard-tutee', function () {
+        return view( 'dashboard/tutee' );
+    } )->name( 'dashboard.tutee' );
+
+    Route::get( '/mailable', function () {
+        return new App\Mail\SendForgotPassword( 'Sample Name', 'Link' );
+    } );
 } );
 
 require __DIR__ . '/auth.php';

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Sign Up')
+@section('page-class', 'bg-gray-100')
 
 @section('content')
     <x-larastrap::jumbotron classes="entry-block">

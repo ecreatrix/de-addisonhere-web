@@ -11,15 +11,13 @@
         </div>
 
         <div class="">
-            <button type="submit" class="btn btn-lg btn-secondary">Email Password Reset Link</button>
+            <button type="submit" class="btn btn-lg btn-outline-secondary">Email Password Reset Link</button>
         </div>
-
-        @if(session()->has('alert'))
-            <h6 class="alert alert-blue mt-4">{!! session('alert') !!}</h6>
-        @endif
+        
+        <x-form-alert tag="h6" />
     </form>
-</div>
 
-@if (session()->has('message'))
-    <h6 class="alert alert-primary mt-4">{!! session('message') !!}</h6>
-@endif
+    @if (session()->has('message'))
+        <h6 class="alert alert-primary mt-4">{!! session('message') !!}</h6>
+    @endif
+</div>

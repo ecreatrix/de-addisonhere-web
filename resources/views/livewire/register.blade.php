@@ -5,7 +5,26 @@
         <form wire:submit.prevent="store" @if(session()->has('message')) class="d-none" @endif>
             @csrf
             <div class="row">
+        <div class="mb-3 row"> 
+            <x-larastrap::text container_classes="col-6" id="firstName" label="First Name" wire:model.defer="firstName"></x-larastrap::text>
+            <x-larastrap::text container_classes="col-6" id="lastName" label="Last Name" wire:model.defer="lastName"></x-larastrap::text>
+        </div>
+        
+        <div class="mb-3 row"> 
+            <x-larastrap::text container_classes="col-6" id="phone" label="Mobile" wire:model.defer="phone"></x-larastrap::text>
+            <x-larastrap::text container_classes="col-6" id="email" label="Email" wire:model.defer="email"></x-larastrap::text>
+        </div>
 
+        <div class="mb-3 row"> 
+            <x-larastrap::text container_classes="col-6" id="address" label="Address" wire:model.defer="address"></x-larastrap::text>
+            <x-larastrap::text container_classes="col-6" id="city" label="City/Town" wire:model.defer="city"></x-larastrap::text>
+        </div>
+        
+        <div class="mb-3 row"> 
+            <x-larastrap::text container_classes="col-6" id="province" label="Province" wire:model.defer="province"></x-larastrap::text>
+            <x-larastrap::text container_classes="col-6" id="postalCode" label="Postal Code" wire:model.defer="postalCode"></x-larastrap::text>
+        </div>
+        
                 <div class="col col-6 form-floating mb-3 @error('firstName') error @endif">
                     <x-larastrap::field classes="" id="firstName" label="First Name" wire:model.defer="firstName">
                         
@@ -121,7 +140,7 @@
                 </div>
             </div>
             <div class="d-grid">
-                <button type="submit" class="btn btn-lg btn-secondary">Create Account</button>
+                <button type="submit" class="btn btn-lg btn-outline-secondary">Create Account</button>
             </div>
 
             @if (session()->has('message'))

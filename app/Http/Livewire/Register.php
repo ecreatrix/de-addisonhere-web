@@ -3,6 +3,7 @@
 namespace App\Http\Livewire;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules;
 use Livewire\Component;
 
 class Register extends Component {
@@ -55,7 +56,7 @@ class Register extends Component {
             'postalCode'      => 'required',
 
             'username'        => 'required|unique:users',
-            'password'        => 'required|min:6',
+            'password'        => ['required', Rules\Password::defaults()],
             'confirmPassword' => 'required|same:password',
         ] );
 

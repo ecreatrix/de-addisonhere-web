@@ -16,7 +16,7 @@
         @livewireStyles
         <link href="{{ mix('/styles/app.css') }}" rel="stylesheet" crossorigin="anonymous">
     </head>
-    <body class="d-flex flex-column h-100 @yield('slug', \Illuminate\Support\Str::slug( $__env->yieldContent( 'title' ) ) )">
+    <body class="d-flex flex-column h-100 @yield('page-class' ) @yield('slug', \Illuminate\Support\Str::slug( $__env->yieldContent( 'title' ) ) )">
         <div class="main-content flex-shrink-0">
             @include('layouts.navbar')
 

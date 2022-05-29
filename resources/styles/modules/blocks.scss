@@ -23,7 +23,7 @@ $media-text-margin: 12rem;
 
 	&.image-block, &.text-row-block {
 		.media {
-			z-index: -1;
+			z-index: -1 !important;
 		}
 	}
 

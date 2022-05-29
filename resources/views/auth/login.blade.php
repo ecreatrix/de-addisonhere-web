@@ -2,6 +2,7 @@
 
 @section('title', 'Log In')
 @section('entry-block', 'Login')
+@section('page-class', 'bg-gray-100')
 
 @section('content')
     <x-larastrap::jumbotron classes="form-block login-form">
