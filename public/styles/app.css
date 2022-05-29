@@ -9416,3 +9416,25 @@ img, svg {
   max-width: 100%;
   height: auto;
 }
+
+.assessment .section {
+  margin-top: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+.assessment .section-heading {
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+.assessment .question {
+  margin-bottom: 0.25rem;
+}
+.assessment .section:not(.profile) .part:not(:first-child) {
+  margin-top: 1.5rem;
+}
+.assessment .part:not(:last-child) {
+  margin-bottom: 1rem;
+}
+.assessment .add-button {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}

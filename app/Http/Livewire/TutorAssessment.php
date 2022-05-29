@@ -7,7 +7,21 @@ use Livewire\Component;
 class TutorAssessment extends Component {
     public $firstName, $lastName, $phone, $email, $address, $city, $province, $postalCode;
 
+    public $language_i = 1;
+
+    public $language_inputs = [];
+
     private $user;
+
+    public function language_add( $i ) {
+        $language_i       = $language_i + 1;
+        $this->language_i = $language_i;
+        array_push( $this->language_inputs, $language_i );
+    }
+
+    public function language_remove( $language_i ) {
+        unset( $this->language_inputs[$language_i] );
+    }
 
     public function mount() {
         $user            = auth()->user();
@@ -33,10 +47,10 @@ class TutorAssessment extends Component {
 
     public function store() {
         $validatedDate = $this->validate( [
-            'name.0'  => 'required',
-            'phone.0' => 'required',
-            'name.*'  => 'required',
-            'phone.*' => 'required',
+            'languageName.0'        => 'required',
+            'languageProficiency.0' => 'required',
+            'languageName.*'        => 'required',
+            'languageProficiency.*' => 'required',
         ],
             [
                 'name.0.required'  => 'name field is required',
