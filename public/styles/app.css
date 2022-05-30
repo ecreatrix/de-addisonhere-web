@@ -8885,6 +8885,10 @@ form .input-group.form-floating > .form-control:focus, form .input-group.form-fl
 form .svg-inline--fa[data-prefix=fas][data-icon=eye] {
   margin: 0 1px;
 }
+form .form-check.error-container .alert {
+  margin-left: -2.5em;
+  width: calc(100% + 2.5em) !important;
+}
 
 #navbar-header {
   background-color: #fff;
@@ -9434,7 +9438,7 @@ img, svg {
 .assessment .part:not(:last-child) {
   margin-bottom: 1rem;
 }
-.assessment .add-button {
+.assessment .extra.row {
+  align-items: center;
   margin-top: 0.5rem;
-  margin-bottom: 1rem;
 }

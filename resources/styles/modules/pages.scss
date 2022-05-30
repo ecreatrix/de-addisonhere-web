@@ -28,7 +28,12 @@
 	}
 
 	.add-button {
+		//margin-top: map-get($spacers, 2);
+		//margin-bottom: map-get($spacers, 3);
+	}
+
+	.extra.row {
+		align-items: center;
 		margin-top: map-get($spacers, 2);
-		margin-bottom: map-get($spacers, 3);
 	}
 }

@@ -85,28 +85,27 @@
 	            <x-larastrap::text id="nativeLanguage" label="Language" wire:model.defer="nativeLanguage"></x-larastrap::text>
 	        </div>
 
-
 	        <div class="part">
                 <div class="question">Do you speak any additional languages? If yes, name them and rate your proficiency using the following terms: beginner, intermediate, advanced, fluent. (i.e. Mandarin, Fluent)</div>
-                <div id="add-language">
-                	<div class="row">
-	                    <x-larastrap::text id="languageName.0" container_classes="col col-md-5" label="Language Name" wire:model.defer="languageName.0"></x-larastrap::text>
-	                    <x-larastrap::text id="languageProficiency.0" container_classes="col col-md-5" label="Language Proficiency" wire:model.defer="languageProficiency.0"></x-larastrap::text>
+            	<div class="row align-items-center">
+                    <x-larastrap::text id="languageName.0" container_classes="col col-md-5" label="Language Name" wire:model.defer="languageName.0"></x-larastrap::text>
+                    <x-larastrap::text id="languageProficiency.0" container_classes="col col-md-5" label="Language Proficiency" wire:model.defer="languageProficiency.0"></x-larastrap::text>
 
-		                <div class="add-button text-end col col-md-1">
-			            	<div name="addLanguage" class="btn btn-outline-primary" wire:click.prevent="addLanguage">Add Language</div>
-			            </div>
-			        </div>
+	                <div class="add-button text-end col col-md-1">
+		            	<div name="addLanguage" class="btn btn-outline-primary" wire:click.prevent="languageAdd({{$languages['i']}})">Add Language</div>
+		            </div>
+		        </div>
 
-                    @foreach($language_inputs as $key => $value)
-	                    <x-larastrap::text id="languageName.{{ $value }}" container_classes="col col-md-5" label="Language Name" wire:model.defer="languageName.{{ $value }}"></x-larastrap::text>
+                @foreach($languages['inputs'] as $key => $value)
+                    <div class="extra row">
+                    	<x-larastrap::text id="languageName.{{ $value }}" container_classes="col col-md-5" label="Language Name" wire:model.defer="languageName.{{ $value }}"></x-larastrap::text>
 	                    <x-larastrap::text id="languageProficiency.{{ $value }}" container_classes="col col-md-5" label="Language Proficiency" wire:model.defer="languageProficiency.{{ $value }}"></x-larastrap::text>
 
 		                <div class="remove-button text-end col col-md-1">
-			            	<button class="btn btn-outline-primary" wire:click.prevent="removeLanguage({{$key}})">Remove</button>
+			            	<button class="btn btn-outline-primary" wire:click.prevent="languageRemove({{$key}})">Remove Language</button>
 			            </div>
-                   @endforeach
-                </div>
+			        </div>
+               @endforeach
 	        </div>
 	    </div>
 
@@ -115,21 +114,32 @@
 
 	        <div class="part">
 	        	<div class="question">For each device that you use daily, please fill in the type of device (i.e. phone, tablet, laptop, desktop, including brand, model number), how long you've be using it and what you use it for.</div>
-	            <div class="my-3">
-            		<div class="row device-1">
-	            		<div class="col-12 col-md-4"><x-larastrap::text id="device1Type" label="Type of device" wire:model.defer="device1Type"></x-larastrap::text></div>
-	            		<div class="col-12 col-md-4"><x-larastrap::text id="device1UseLength" label="Length of use" wire:model.defer="device1UseLength"></x-larastrap::text></div>
-	            		<div class="col-12 col-md-4"><x-larastrap::text id="device1Purposes" label="Purposes" wire:model.defer="device1Purposes"></x-larastrap::text></div>
-	            	</div>
-	            	<div class="add-button text-end">
-	            		<div name="addDevice" class="btn btn-outline-primary" wire:model.defer="addDevice">Add Device</div>
-	            	</div>
+            	<div class="row align-items-center">
+            		<x-larastrap::text id="device1Type.0" container_classes="col-12 col-md-4" label="Type of device" wire:model.defer="device1Type.0"></x-larastrap::text>
+            		<x-larastrap::text id="device1UseLength.0" container_classes="col-12 col-md-3" label="Length of use" wire:model.defer="device1UseLength.0"></x-larastrap::text>
+            		<x-larastrap::text id="device1Purposes.0" container_classes="col-12 col-md-3" label="Purposes" wire:model.defer="device1Purposes.0"></x-larastrap::text>
+
+	                <div class="add-button text-end col col-md-1">
+		            	<div name="addDevice" class="btn btn-outline-primary" wire:click.prevent="deviceAdd({{$devices['i']}})">Add Device</div>
+		            </div>
 	            </div>
+
+                @foreach($devices['inputs'] as $key => $value)
+                    <div class="extra row">
+	            		<x-larastrap::text id="device1Type.{{ $value }}" container_classes="col-12 col-md-4" label="Type of device" wire:model.defer="device1Type.{{ $value }}"></x-larastrap::text>
+	            		<x-larastrap::text id="device1UseLength.{{ $value }}" container_classes="col-12 col-md-3" label="Length of use" wire:model.defer="device1UseLength.{{ $value }}"></x-larastrap::text>
+	            		<x-larastrap::text id="device1Purposes.{{ $value }}" container_classes="col-12 col-md-3" label="Purposes" wire:model.defer="device1Purposes.{{ $value }}"></x-larastrap::text>
+
+		                <div class="remove-button text-end col col-md-1">
+			            	<button class="btn btn-outline-primary" wire:click.prevent="deviceRemove({{$key}})">Remove Device</button>
+			            </div>
+			        </div>
+               @endforeach
 	        </div>
 
             <div class="part">
                 <div class="question">How would you rate your ability to use the Internet? (i.e. perform basic functions like checking email, browsing social media, shopping online, basic troubleshooting)</div>
-	            <x-larastrap::select id="" label="Select" wire:model.defer="" :options="[
+	            <x-larastrap::select id="internetProficiency" label="Select" wire:model.defer="internetProficiency" :options="[
                         'very-poor' => 'Very Poor',
                         'poor' => 'Poor',
                         'average' => 'Average',
@@ -140,7 +150,7 @@
 
             <div class="part">
                 <div class="question">Approximately how many hours per week do you spend using a computer/tablet/ laptop for personal activities?</div>
-	            <x-larastrap::select id="" label="Select" wire:model.defer="" :options="[
+	            <x-larastrap::select id="techTime" label="Select" wire:model.defer="techTime" :options="[
                         'none' => 'None',
                         '2-less' => 'Less than 2 hours',
                         '3-6' => '3-6 hours',
@@ -151,28 +161,29 @@
 
 	        <div class="part">
                 <div class="question">What computer software do you have experience using? (Check all that apply)</div>
-	            <x-larastrap::checklist id="software" wire:model.defer="software" :options="[
+	            <x-larastrap::checklist id="software" wire:change="classChangeSoftware" wire:model="software" :options="[
 		            'windows' => 'Windows',
 		            'macos' => 'MacOS',
 		            'linux' => 'Linux',
 		            'other' => 'Other (please specify)',
 	            ]"></x-larastrap::checklist>
-	            <x-larastrap::text id="otherSoftware" label="Other Software(s)" wire:model.defer="otherSoftware"></x-larastrap::text>
+	            <x-larastrap::text id="otherSoftware" label="Other Software(s)" container_classes="{{ $otherSoftwareClass }}" wire:model="otherSoftware"></x-larastrap::text>
 	        </div>
 
 	        <div class="part">
                 <div class="question">Do you have experience working with the following applications? (Check all that apply)</div>
-	            <x-larastrap::checklist id="software" wire:model.defer="software" :options="[
+	            <x-larastrap::checklist id="app" wire:change="classChangeApp" wire:model="app" :options="[
 		            'microsoft' => 'Microsoft Office (Word, Excel, PowerPoint)',
 		            'google' => 'G Suite (Gmail, Google Docs)',
 		            'comm-tools' => 'Communication tools (Microsoft Teams, Slack, Skype)',
-		            'Other (please specify)' => 'Other (please specify)',
+		            'other' => 'Other (please specify)',
 	            ]"></x-larastrap::checklist>
+	            <x-larastrap::text id="otherApp" label="Other App(s)" container_classes="{{ $otherAppClass }}" wire:model.defer="otherApp"></x-larastrap::text>
 	        </div>
 
 	        <div class="part">
                 <div class="question">Which type of apps do you currently have on your digital devices? (Check all that apply)</div>
-	            <x-larastrap::checklist id="" label="" wire:model.defer="" :options="[
+	            <x-larastrap::checklist id="appsUsed" label="" wire:change="classChangeAppsUsed" wire:model="appsUsed" :options="[
 		            'social' => 'Social media apps (Facebook, Instagram, Twitter)',
 					'utility' => 'Utility apps (Email)',
 					'entertainment' => 'Entertainment apps (YouTube, Netflix, Disney +, Amazon Prime Video)',
@@ -185,7 +196,7 @@
 					'music' => 'Music streaming apps (Apple Music, Spotify)',
 					'other' => 'Other (please specify)'
 	            ]"></x-larastrap::checklist>
-	            <x-larastrap::text id="otherApp" label="Other App(s)" wire:model.defer="otherApp"></x-larastrap::text>
+	            <x-larastrap::text id="otherAppsUsed" label="Other App(s)" container_classes="{{ $otherAppsUsedClass }}" wire:model.defer="otherAppsUsed"></x-larastrap::text>
 	        </div>
 
 	        <div class="part">
