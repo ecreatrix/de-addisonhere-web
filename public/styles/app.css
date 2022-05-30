@@ -8886,6 +8886,10 @@ form .svg-inline--fa[data-prefix=fas][data-icon=eye] {
   margin: 0 1px;
 }
 form .form-check.error-container .alert {
+  margin-left: -1.5em;
+  width: calc(100% + 1.5em) !important;
+}
+form .form-check.form-switch.error-container .alert {
   margin-left: -2.5em;
   width: calc(100% + 2.5em) !important;
 }

@@ -4,12 +4,12 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {()
-/**
- * Reverse the migrations.
- *
- * @return void
- */
+class CreateTutorAssessmentsTable extends Migration {
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
     public function down() {
         Schema::dropIfExists( 'tutor_assessments' );
     }
@@ -23,7 +23,6 @@ return new class extends Migration {()
         Schema::create( 'tutor_assessments', function ( Blueprint $table ) {
             $table->id();
             $table->timestamps();
-
         } );
     }
 };

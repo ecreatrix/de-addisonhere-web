@@ -2,7 +2,7 @@
     'Tutor' => ['slug' => 'tutor'],
     'Tutee' => ['slug' => 'tutee', ],
     'Log In' => ['slug' => 'login', 'authenticated' => false],
-    '+ Sign Up' => ['slug' => 'sign-up', 'authenticated' => false],
+    '+ Sign Up' => ['slug' => 'register', 'authenticated' => false],
     'Account' => ['slug' => 'dashboard', 'authenticated' => true, 'children' => [
         'Dashboard' => ['slug' => 'dashboard'],
         'Log Out' => ['slug' => 'logout'],

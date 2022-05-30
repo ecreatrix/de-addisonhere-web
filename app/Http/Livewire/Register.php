@@ -7,7 +7,7 @@ use Illuminate\Validation\Rules;
 use Livewire\Component;
 
 class Register extends Component {
-    public $email, $password, $confirmPassword, $firstName, $lastName, $phone, $address, $city, $province, $postalCode, $username;
+    public $email, $password, $confirmPassword, $firstName, $lastName, $phone, $address, $city, $province, $postalCode, $username, $terms;
 
     protected $messages = [
         'firstName.required'       => 'Please enter your first name.',
@@ -25,6 +25,8 @@ class Register extends Component {
         'confirmPassword.required' => 'Please confirm your password.',
         'confirmPassword.same'     => 'Your password and the password confirmation fields must match.',
 
+        'terms.required'           => 'Please confirm that you agree with our terms and conditions.',
+
         'address.required'         => 'Please enter your street address.',
         'city.required'            => 'Please enter your city/town.',
         'province.required'        => 'Please enter your province.',
@@ -38,7 +40,7 @@ class Register extends Component {
     public function render() {
         //clock( $this );
 
-        return view( 'livewire.sign-up' );
+        return view( 'livewire.register' );
         //return view( 'auth.sign-up', ['message' => $this->message] );
     }
 
@@ -54,6 +56,8 @@ class Register extends Component {
             'city'            => 'required',
             'province'        => 'required',
             'postalCode'      => 'required',
+
+            'terms'           => 'required',
 
             'username'        => 'required|unique:users',
             'password'        => ['required', Rules\Password::defaults()],
