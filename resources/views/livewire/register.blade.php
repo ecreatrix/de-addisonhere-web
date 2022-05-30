@@ -1,7 +1,7 @@
-<div class="row justify-content-center">
-    <div class="col-12 col-md-8">
-        <h4>Sign up to get started</h4>
+<div class="row justify-content-start">
+    <h4>Sign up to get started</h4>
 
+    <div class="col-12 col-md-8 mt-4">
         <form wire:submit.prevent="store" @if(session()->has('message')) class="d-none" @endif>
             @csrf
             <div class="mb-3 row"> 
@@ -45,8 +45,11 @@
                 </div>
 
                 <div class="mb-3 row"> 
-                    <x-larastrap::text container_classes="col-6" id="password" label="Password" wire:model.defer="password"></x-larastrap::text>
-                    <x-larastrap::text container_classes="col-6" id="confirmPassword" label="Confirm Password" wire:model.defer="confirmPassword"></x-larastrap::text>
+                    <div class="col-6">
+                        <x-larastrap::password container_classes="input-group has-validation" id="password" label="Password" wire:model.defer="password"></x-larastrap::password>
+                    </div><div class="col-6">
+                        <x-larastrap::password container_classes="input-group has-validation" id="confirmPassword" label="Confirm Password" wire:model.defer="confirmPassword"></x-larastrap::password>
+                    </div>
                 </div>
             </div>
 

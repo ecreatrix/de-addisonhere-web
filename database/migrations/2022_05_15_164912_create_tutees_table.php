@@ -22,6 +22,12 @@ class CreateTuteesTable extends Migration {
     public function up() {
         Schema::create( 'tutees', function ( Blueprint $table ) {
             $table->id();
+
+            $table->foreignId( 'user_id' )
+                  ->references( 'id' )->on( 'users' )
+                  ->onUpdate( 'cascade' )
+                  ->onDelete( 'cascade' );
+
             $table->timestamps();
         } );
     }

@@ -8879,8 +8879,14 @@ form .error-container .alert {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
 }
-form .input-group.form-floating > .form-control:focus, form .input-group.form-floating > .form-select:focus {
+form .input-group.form-floating > .form-control:focus, form .input-group.form-floating .form-select:focus {
   z-index: initial;
+}
+form .input-group.form-floating label {
+  margin-left: initial;
+}
+form .input-group.form-floating[class*=col] {
+  width: initial;
 }
 form .svg-inline--fa[data-prefix=fas][data-icon=eye] {
   margin: 0 1px;
@@ -8892,6 +8898,9 @@ form .form-check.error-container .alert {
 form .form-check.form-switch.error-container .alert {
   margin-left: -2.5em;
   width: calc(100% + 2.5em) !important;
+}
+form .add-button .btn, form .remove-button .btn {
+  width: 100%;
 }
 
 #navbar-header {

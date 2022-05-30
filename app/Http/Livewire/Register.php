@@ -81,6 +81,7 @@ class Register extends Component {
         ];
 
         $user = \App\Models\User::create( $user_info );
+        clock( $user );
 
         if ( $user ) {
             session()->flash( 'message', 'Registration successful.' );

@@ -7,12 +7,14 @@ use Livewire\Component;
 use \App\Models\TutorAssessment as AssessmentModel;
 
 class TutorAssessment extends Component {
-    public $firstName, $lastName, $phone, $email, $address, $city, $province, $postalCode, $gender, $age, $education, $availability, $travel, $nativeLanguage, $internetProficiency, $techTime, $software, $otherSoftware, $app, $otherApp, $appsUsed, $otherAppsUsed, $internetSolutions, $internetSolutionsExtra, $printerExperience, $printerExperienceExtra, $tutoringExperience, $tutoringExperienceExtra, $assistedRelativesExperience, $assistedRelativesExperienceExtra, $comments, $languageName, $languageProficiency, $deviceName, $deviceProficiency;
+    public $firstName, $lastName, $phone, $email, $address, $city, $province, $postalCode, $gender, $age, $education, $availability, $travel, $nativeLanguage, $internetProficiency, $techTime, $software, $otherSoftware, $app, $otherApp, $appsUsed, $otherAppsUsed, $internetSolutions, $internetSolutionsExtra, $printerExperience, $printerExperienceExtra, $tutoringExperience, $tutoringExperienceExtra, $assistedRelativesExperience, $assistedRelativesExperienceExtra, $comments, $languages, $devices;
 
-    public $languages = [
+    public $internetSolutionsExtraClass = 'd-none', $printerExperienceExtraClass = 'd-none', $tutoringExperienceExtraClass = 'd-none', $assistedRelativesExperienceExtraClass = 'd-none';
+
+    public $language_inputs = [
         'i'      => 1,
         'inputs' => [],
-    ], $devices = [
+    ], $device_inputs = [
         'i'      => 1,
         'inputs' => [],
     ];
@@ -22,51 +24,58 @@ class TutorAssessment extends Component {
     public $user;
 
     protected $messages = [
-        'firstName.required'                        => 'Please enter your first name.',
-        'lastName.required'                         => 'Please enter your last name.',
+        'firstName.required'                             => 'Please enter your first name.',
+        'lastName.required'                              => 'Please enter your last name.',
 
-        'email.required'                            => 'Please enter your email.',
+        'email.required'                                 => 'Please enter your email.',
         //'email.unique'             => 'This email is in use.',
 
-        'phone.required'                            => 'Please enter your phone number.',
+        'phone.required'                                 => 'Please enter your phone number.',
 
-        'address.required'                          => 'Please enter your street address.',
-        'city.required'                             => 'Please enter your city/town.',
-        'province.required'                         => 'Please enter your province.',
-        'postalCode.required'                       => 'Please enter your postal code.',
+        'address.required'                               => 'Please enter your street address.',
+        'city.required'                                  => 'Please enter your city/town.',
+        'province.required'                              => 'Please enter your province.',
+        'postalCode.required'                            => 'Please enter your postal code.',
 
-        'gender.required'                           => 'This field is required',
-        'age.required'                              => 'This field is required',
-        'education.required'                        => 'This field is required',
-        'availability.required'                     => 'This field is required',
-        'travel.required'                           => 'This field is required',
-        'nativeLanguage.required'                   => 'This field is required',
+        'gender.required'                                => 'This field is required',
+        'age.required'                                   => 'This field is required',
+        'education.required'                             => 'This field is required',
+        'availability.required'                          => 'This field is required',
+        'travel.required'                                => 'This field is required',
+        'nativeLanguage.required'                        => 'This field is required',
+
         //'languageName.0.required'                   => 'This field is required',
         //'languageProficiency.0.required'            => 'This field is required',
         //'languageName.*.required'                   => 'This field is required',
         //'languageProficiency.*.required'            => 'This field is required',
-        'deviceName.0.required'                     => 'This field is required',
-        'deviceProficiency.0.required'              => 'This field is required',
-        'deviceName.*.required'                     => 'This field is required',
-        'deviceProficiency.*.required'              => 'This field is required',
-        'internetProficiency.required'              => 'This field is required',
-        'techTime.required'                         => 'This field is required',
-        'software.required'                         => 'This field is required',
-        'otherSoftware.required'                    => 'This field is required',
-        'app.required'                              => 'This field is required',
-        'otherApp.required'                         => 'This field is required',
-        'appsUsed.required'                         => 'This field is required',
-        'otherAppsUsed.required'                    => 'This field is required',
-        'internetSolutions.required'                => 'This field is required',
-        'internetSolutionsExtra.required'           => 'This field is required',
-        'printerExperience.required'                => 'This field is required',
-        'printerExperienceExtra.required'           => 'This field is required',
-        'tutoringExperience.required'               => 'This field is required',
-        'tutoringExperienceExtra.required'          => 'This field is required',
-        'assistedRelativesExperience.required'      => 'This field is required',
-        'assistedRelativesExperienceExtra.required' => 'This field is required',
+        'deviceName.0.required'                          => 'This field is required',
+        'deviceProficiency.0.required'                   => 'This field is required',
+        'deviceName.*.required'                          => 'This field is required',
+        'deviceProficiency.*.required'                   => 'This field is required',
+
+        'internetProficiency.required'                   => 'This field is required',
+        'techTime.required'                              => 'This field is required',
+        'software.required'                              => 'This field is required',
+        'otherSoftware.required_if'                      => 'This field is required',
+        'app.required'                                   => 'This field is required',
+        'otherApp.required_if'                           => 'This field is required',
+        'appsUsed.required'                              => 'This field is required',
+        'otherAppsUsed.required_if'                      => 'This field is required',
+
+        'internetSolutions.required'                     => 'This field is required',
+        'internetSolutionsExtra.required_with'           => 'This field is required',
+        'printerExperience.required'                     => 'This field is required',
+        'printerExperienceExtra.required_with'           => 'This field is required',
+        'tutoringExperience.required'                    => 'This field is required',
+        'tutoringExperienceExtra.required_with'          => 'This field is required',
+        'assistedRelativesExperience.required'           => 'This field is required',
+        'assistedRelativesExperienceExtra.required_with' => 'This field is required',
 
     ];
+
+    public function classAssistedRelativesExperienceExtra() {
+        $this->assistedRelativesExperienceExtraClass = $this->classChangeField( true, $this->assistedRelativesExperience );
+    }
 
     public function classChangeApp() {
         $this->otherAppClass = $this->classChangeField( 'other', $this->app );
@@ -77,7 +86,11 @@ class TutorAssessment extends Component {
     }
 
     public function classChangeField( $other_field_key, $field ) {
-        if ( in_array( $other_field_key, $field, ) ) {
+        if ( is_array( $field ) && in_array( $other_field_key, $field ) ) {
+            $class = '';
+        } else if ( is_bool( $field ) && $field === $other_field_key ) {
+            $class = '';
+        } else if ( is_string( $field ) && $field === $other_field_key ) {
             $class = '';
         } else {
             $class = 'd-none';
@@ -90,24 +103,36 @@ class TutorAssessment extends Component {
         $this->otherSoftwareClass = $this->classChangeField( 'other', $this->software );
     }
 
+    public function classInternetSolutionsExtra() {
+        $this->internetSolutionsExtraClass = $this->classChangeField( true, $this->internetSolutions );
+    }
+
+    public function classPrinterExperienceExtra() {
+        $this->printerExperienceExtraClass = $this->classChangeField( true, $this->printerExperience );
+    }
+
+    public function classTutoringExperienceExtra() {
+        $this->tutoringExperienceExtraClass = $this->classChangeField( true, $this->tutoringExperience );
+    }
+
     public function deviceAdd( $device_i ) {
-        $device_i           = $device_i + 1;
-        $this->devices['i'] = $device_i;
-        array_push( $this->devices['inputs'], $device_i );
+        $device_i                 = $device_i + 1;
+        $this->device_inputs['i'] = $device_i;
+        array_push( $this->device_inputs['inputs'], $device_i );
     }
 
     public function deviceRemove( $device_i ) {
-        unset( $this->devices['inputs'][$device_i] );
+        unset( $this->device_inputs['inputs'][$device_i] );
     }
 
     public function languageAdd( $language_i ) {
-        $language_i           = $language_i + 1;
-        $this->languages['i'] = $language_i;
-        array_push( $this->languages['inputs'], $language_i );
+        $language_i                 = $language_i + 1;
+        $this->language_inputs['i'] = $language_i;
+        array_push( $this->language_inputs['inputs'], $language_i );
     }
 
     public function languageRemove( $language_i ) {
-        unset( $this->languages['inputs'][$language_i] );
+        unset( $this->language_inputs['inputs'][$language_i] );
     }
 
     public function mount() {
@@ -126,8 +151,10 @@ class TutorAssessment extends Component {
     }
 
     public function render() {
-        //$this->contacts = TutorAssessment::all();
-        //clock( $this->messages );
+        if ( count( $this->getErrorBag()->all() ) > 0 ) {
+            session()->flash( 'alert', 'Submission unsuccessful, look for errors in the form above.' );
+        }
+
         return view( 'livewire.tutor-assessment' );
     }
 
@@ -148,23 +175,67 @@ class TutorAssessment extends Component {
         $validated = $this->validate();
         $user      = auth()->user();
 
-        //TODO add save
+        $assessment      = AssessmentModel::firstOrNew( ['user_id' => $user->id] );
+        $user->firstName = $this->firstName;
+        $user->lastName  = $this->lastName;
 
-        //$assesment = AssessmentModel::firstOrNew($user->id);
+        $user->phone = $this->phone;
+        $user->email = $this->email;
 
-        //foreach ( $this->name as $key => $value ) {
-        //    TutorAssessment::create( ['name' => $this->name[$key], 'phone' => $this->phone[$key]] );
-        //}
+        $user->address    = $this->address;
+        $user->city       = $this->city;
+        $user->province   = $this->province;
+        $user->postalCode = $this->postalCode;
+        $user->save();
 
-        //$this->inputs = [];
+        $assessment = AssessmentModel::firstOrNew( ['user_id' => $user->id] );
 
-        //$this->resetInputFields();
+        $assessment->gender         = $this->gender;
+        $assessment->age            = $this->age;
+        $assessment->education      = $this->education;
+        $assessment->availability   = $this->availability;
+        $assessment->travel         = $this->travel;
+        $assessment->nativeLanguage = $this->nativeLanguage;
 
-        session()->flash( 'message', 'Assessment has been submitted successfully.' );
+        $assessment->languages = json_encode( $this->languages );
+        $assessment->devices   = json_encode( $this->devices );
+
+        $assessment->internetProficiency = $this->internetProficiency;
+
+        $assessment->techTime = $this->techTime;
+
+        $assessment->software      = json_encode( $this->software );
+        $assessment->otherSoftware = $this->otherSoftware;
+
+        $assessment->app      = json_encode( $this->app );
+        $assessment->otherApp = $this->otherApp;
+
+        $assessment->appsUsed      = json_encode( $this->appsUsed );
+        $assessment->otherAppsUsed = $this->otherAppsUsed;
+
+        $assessment->internetSolutions      = true == $this->internetSolutions ? true : false;
+        $assessment->internetSolutionsExtra = $this->internetSolutionsExtra;
+
+        $assessment->printerExperience      = true == $this->printerExperience ? true : false;
+        $assessment->printerExperienceExtra = $this->printerExperienceExtra;
+
+        $assessment->tutoringExperience      = true == $this->tutoringExperience ? true : false;
+        $assessment->tutoringExperienceExtra = $this->tutoringExperienceExtra;
+
+        $assessment->assistedRelativesExperience      = true == $this->assistedRelativesExperience ? true : false;
+        $assessment->assistedRelativesExperienceExtra = $this->assistedRelativesExperienceExtra;
+
+        $assessment->comments = $this->comments;
+
+        clock( $assessment );
+        $assessment->save();
+
+        session()->flash( 'message', 'Your assessment has been submitted successfully.' );
     }
 
     protected function rules() {
         $user = auth()->user();
+
         return [
             'firstName'                        => 'required|string',
             'lastName'                         => 'required|string',
@@ -176,6 +247,7 @@ class TutorAssessment extends Component {
             'city'                             => 'required|string',
             'province'                         => 'required',
             'postalCode'                       => 'required',
+
             'gender'                           => 'required|string',
             'age'                              => 'required|string',
             'education'                        => 'required|string',
@@ -183,40 +255,40 @@ class TutorAssessment extends Component {
             'travel'                           => 'required|string',
             'nativeLanguage'                   => 'required|string',
 
-            'languageName.0'                   => 'required',
-            'languageProficiency.0'            => 'required',
-            'languageName.*'                   => 'required',
-            'languageProficiency.*'            => 'required',
+            //'languageName.0'                   => 'required',
+            //'languageProficiency.0'            => 'required',
+            //'languageName.*'                   => 'required',
+            //'languageProficiency.*'            => 'required',
 
-            'deviceName.0'                     => 'required',
-            'deviceProficiency.0'              => 'required',
-            'deviceName.*'                     => 'required',
-            'deviceProficiency.*'              => 'required',
+            //'deviceName.0'                     => 'required',
+            //'deviceProficiency.0'              => 'required',
+            //'deviceName.*'                     => 'required',
+            //'deviceProficiency.*'              => 'required',
 
             'internetProficiency'              => 'required|string',
 
             'techTime'                         => 'required|string',
 
-            'software'                         => 'required|string',
-            'otherSoftware'                    => 'required|string',
+            //'software'                         => 'required|array',
+            'otherSoftware'                    => 'required_if:software.other,other',
 
-            'app'                              => 'required|string',
-            'otherApp'                         => 'required|string',
+            //'app'                              => 'required|array',
+            'otherApp'                         => 'required_if:app.other,other',
 
-            'appsUsed'                         => 'required|string',
-            'otherAppsUsed'                    => 'required|string',
+            //'appsUsed'                         => 'required|array',
+            'otherAppsUsed'                    => 'required_if:appsUsed.other,other',
 
-            'internetSolutions'                => 'required|string',
-            'internetSolutionsExtra'           => 'required|string',
+            //'internetSolutions'                => '',
+            'internetSolutionsExtra'           => 'required_with:internetSolutions',
 
-            'printerExperience'                => 'required|string',
-            'printerExperienceExtra'           => 'required|string',
+            'printerExperience'                => '',
+            'printerExperienceExtra'           => 'required_with:printerExperience',
 
-            'tutoringExperience'               => 'required|string',
-            'tutoringExperienceExtra'          => 'required|string',
+            'tutoringExperience'               => '',
+            'tutoringExperienceExtra'          => 'required_with:tutoringExperience',
 
-            'assistedRelativesExperience'      => 'required|string',
-            'assistedRelativesExperienceExtra' => 'required|string',
+            'assistedRelativesExperience'      => '',
+            'assistedRelativesExperienceExtra' => 'required_with:assistedRelativesExperience',
 
             'comments'                         => '',
         ];

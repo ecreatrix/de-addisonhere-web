@@ -38,6 +38,21 @@ class CreateUsersTable extends Migration {
 
             $table->string( 'password' );
 
+            $table->foreignId( 'tutor_id' )
+                  ->references( 'id' )->on( 'tutors' )
+                  ->onUpdate( 'cascade' )
+                  ->onDelete( 'cascade' );
+
+            $table->foreignId( 'tutee_id' )
+                  ->references( 'id' )->on( 'tutees' )
+                  ->onUpdate( 'cascade' )
+                  ->onDelete( 'cascade' );
+
+            $table->foreignId( 'assessment_id' )
+                  ->references( 'id' )->on( 'tutors_assessments' )
+                  ->onUpdate( 'cascade' )
+                  ->onDelete( 'cascade' );
+
             $table->rememberToken();
             $table->timestamps();
         } );
