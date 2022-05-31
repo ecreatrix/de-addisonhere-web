@@ -411,9 +411,10 @@ eval("/* module decorator */ module = __webpack_require__.nmd(module);\nvar __WE
 /*!***********************************!*\
   !*** ./resources/styles/app.scss ***!
   \***********************************/
-/***/ (() => {
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
-throw new Error("Module build failed (from ./node_modules/mini-css-extract-plugin/dist/loader.js):\nModuleBuildError: Module build failed (from ./node_modules/sass-loader/dist/cjs.js):\nSassError: Undefined variable.\n   ╷\n17 │             color: $color;\n   │                    ^^^^^^\n   ╵\n  resources/styles/modules/forms.scss 17:14  @import\n  resources/styles/app.scss 12:9             root stylesheet\n    at processResult (/Volumes/Files/_Business/Code/Projects/detale-all/AddisonHere/Code/node_modules/webpack/lib/NormalModule.js:758:19)\n    at /Volumes/Files/_Business/Code/Projects/detale-all/AddisonHere/Code/node_modules/webpack/lib/NormalModule.js:860:5\n    at /Volumes/Files/_Business/Code/Projects/detale-all/AddisonHere/Code/node_modules/loader-runner/lib/LoaderRunner.js:400:11\n    at /Volumes/Files/_Business/Code/Projects/detale-all/AddisonHere/Code/node_modules/loader-runner/lib/LoaderRunner.js:252:18\n    at context.callback (/Volumes/Files/_Business/Code/Projects/detale-all/AddisonHere/Code/node_modules/loader-runner/lib/LoaderRunner.js:124:13)\n    at Object.loader (/Volumes/Files/_Business/Code/Projects/detale-all/AddisonHere/Code/node_modules/sass-loader/dist/index.js:69:5)");
+"use strict";
+eval("__webpack_require__.r(__webpack_exports__);\n// extracted by mini-css-extract-plugin\n//# sourceURL=[module]\n//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiLi9yZXNvdXJjZXMvc3R5bGVzL2FwcC5zY3NzLmpzIiwibWFwcGluZ3MiOiI7QUFBQSIsInNvdXJjZXMiOlsid2VicGFjazovLy8uL3Jlc291cmNlcy9zdHlsZXMvYXBwLnNjc3M/MmYzMCJdLCJzb3VyY2VzQ29udGVudCI6WyIvLyBleHRyYWN0ZWQgYnkgbWluaS1jc3MtZXh0cmFjdC1wbHVnaW5cbmV4cG9ydCB7fTsiXSwibmFtZXMiOltdLCJzb3VyY2VSb290IjoiIn0=\n//# sourceURL=webpack-internal:///./resources/styles/app.scss\n");
 
 /***/ }),
 
@@ -573,7 +574,8 @@ eval("// shim for using process in browser\nvar process = module.exports = {};\n
 /******/ 		// [resolve, reject, Promise] = chunk loading, 0 = chunk loaded
 /******/ 		var installedChunks = {
 /******/ 			"/scripts/app": 0,
-/******/ 			"styles/admin": 0
+/******/ 			"styles/admin": 0,
+/******/ 			"styles/app": 0
 /******/ 		};
 /******/ 		
 /******/ 		// no chunk on demand loading
@@ -623,9 +625,9 @@ eval("// shim for using process in browser\nvar process = module.exports = {};\n
 /******/ 	// startup
 /******/ 	// Load entry module and return exports
 /******/ 	// This entry module depends on other loaded chunks and execution need to be delayed
-/******/ 	__webpack_require__.O(undefined, ["styles/admin"], () => (__webpack_require__("./resources/scripts/app.jsx")))
-/******/ 	__webpack_require__.O(undefined, ["styles/admin"], () => (__webpack_require__("./resources/styles/app.scss")))
-/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["styles/admin"], () => (__webpack_require__("./resources/styles/admin.scss")))
+/******/ 	__webpack_require__.O(undefined, ["styles/admin","styles/app"], () => (__webpack_require__("./resources/scripts/app.jsx")))
+/******/ 	__webpack_require__.O(undefined, ["styles/admin","styles/app"], () => (__webpack_require__("./resources/styles/app.scss")))
+/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["styles/admin","styles/app"], () => (__webpack_require__("./resources/styles/admin.scss")))
 /******/ 	__webpack_exports__ = __webpack_require__.O(__webpack_exports__);
 /******/ 	
 /******/ })()

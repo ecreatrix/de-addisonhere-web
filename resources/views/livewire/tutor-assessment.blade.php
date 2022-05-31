@@ -1,27 +1,28 @@
 <div class="form assessment">
-    <form wire:submit.prevent="store" @if(session()->has('message')) class="d-none needs-validation" @endif>
+    <form wire:submit.prevent="store" @if(session()->has('message')) class="d-none needs-validation" @endif wire:loading.class="loading">
         @csrf
-        
+        <x-form-loading />
+
 	    <div class="profile section">
 	        <h4 class="section-heading">Profile</h4>
 	        <div class="part row"> 
-	            <x-larastrap::text container_classes="col-6 required" id="firstName" label="First Name" wire:model.defer="firstName"></x-larastrap::text>
-	            <x-larastrap::text container_classes="col-6 required" id="lastName" label="Last Name" wire:model.defer="lastName"></x-larastrap::text>
+	            <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="firstName" label="First Name" wire:model.defer="firstName"></x-larastrap::text>
+	            <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="lastName" label="Last Name" wire:model.defer="lastName"></x-larastrap::text>
 	        </div>
 	        
 	        <div class="part row"> 
-	            <x-larastrap::text container_classes="col-6 required" id="phone" label="Mobile" wire:model.defer="phone"></x-larastrap::text>
-	            <x-larastrap::text container_classes="col-6 required" id="email" label="Email" wire:model.defer="email"></x-larastrap::text>
+	            <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="phone" label="Mobile" wire:model.defer="phone"></x-larastrap::text>
+	            <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="email" label="Email" wire:model.defer="email"></x-larastrap::text>
 	        </div>
 
 	        <div class="part row"> 
-	            <x-larastrap::text container_classes="col-6 required" id="address" label="Address" wire:model.defer="address"></x-larastrap::text>
-	            <x-larastrap::text container_classes="col-6 required" id="city" label="City/Town" wire:model.defer="city"></x-larastrap::text>
+	            <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="address" label="Address" wire:model.defer="address"></x-larastrap::text>
+	            <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="city" label="City/Town" wire:model.defer="city"></x-larastrap::text>
 	        </div>
 	        
 	        <div class="part row"> 
-	            <x-larastrap::text container_classes="col-6 required" id="province" label="Province" wire:model.defer="province"></x-larastrap::text>
-	            <x-larastrap::text container_classes="col-6 required" id="postalCode" label="Postal Code" wire:model.defer="postalCode"></x-larastrap::text>
+	            <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="province" label="Province" wire:model.defer="province"></x-larastrap::text>
+	            <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="postalCode" label="Postal Code" wire:model.defer="postalCode"></x-larastrap::text>
 	        </div>
 	    </div>
 
@@ -30,7 +31,7 @@
 
             <div class="part">
                 <div class="question">What gender do you identify as?</div>
-	            <x-larastrap::select id="gender" container_classes="required" label="Select Gender" wire:model.defer="gender" :options="[
+	            <x-larastrap::select error_object="{{ $errors->__toString() }}" id="gender" container_classes="required" label="Select Gender" wire:model.defer="gender" :options="[
                         'male' => 'Male',
                         'female' => 'Female',
                         'other' => 'Other',
@@ -40,7 +41,7 @@
 
             <div class="part">
                 <div class="question">Which category below includes your age?</div>
-	            <x-larastrap::select id="age" label="Select Age" wire:model.defer="age" :options="[
+	            <x-larastrap::select error_object="{{ $errors->__toString() }}" id="age" label="Select Age" wire:model.defer="age" :options="[
                         '17-younger' => '17 or younger',
                         '18-25' => '18-25',
                         '26-34' => '26-34',
@@ -51,7 +52,7 @@
 
             <div class="part">
                 <div class="question">What is the highest degree or level of education you have completed?</div>
-	            <x-larastrap::select id="education" label="Select Education" wire:model.defer="education" :options="[
+	            <x-larastrap::select error_object="{{ $errors->__toString() }}" id="education" label="Select Education" wire:model.defer="education" :options="[
                         'high-school' => 'High School degree or equivalent',
                         'some-university' => 'Some university but no degree',
                         'bachelors' => 'Bachelor’s Degree',
@@ -62,7 +63,7 @@
 
             <div class="part">
                 <div class="question">How many hours a week are you available?</div>
-	            <x-larastrap::select id="availability" label="Select Availability" wire:model.defer="availability" :options="[
+	            <x-larastrap::select error_object="{{ $errors->__toString() }}" id="availability" label="Select Availability" wire:model.defer="availability" :options="[
                         '5-less' => 'Less than five',
                         '6-10' => '6-10',
                         '11-20' => '11-20',
@@ -73,7 +74,7 @@
 
             <div class="part">
                 <div class="question">Do you have the means to travel to a client’s home if necessary?</div>
-	            <x-larastrap::select id="travel" label="Select Travel Availability" wire:model.defer="travel" :options="[
+	            <x-larastrap::select error_object="{{ $errors->__toString() }}" id="travel" label="Select Travel Availability" wire:model.defer="travel" :options="[
                         'yes' => 'Yes',
                         'no' => 'No',
                         'unsure' => 'Unsure',
@@ -82,7 +83,7 @@
 
 	        <div class="part">
                 <div class="question">What is your native language (mother tongue)?</div>
-	            <x-larastrap::text id="nativeLanguage" label="Language" wire:model.defer="nativeLanguage"></x-larastrap::text>
+	            <x-larastrap::text error_object="{{ $errors->__toString() }}" id="nativeLanguage" label="Language" wire:model.defer="nativeLanguage"></x-larastrap::text>
 	        </div>
 
 	        <div class="part">
@@ -115,7 +116,7 @@
 	        <div class="part">
 	        	<div class="question">For each device that you use daily, please fill in the type of device (i.e. phone, tablet, laptop, desktop, including brand, model number), how long you've be using it and what you use it for.</div>
             	<div class="row align-items-center">
-            		<x-larastrap::text id="devices.0.type" container_classes="col-12 col-md-4" label="Type of device" wire:model.defer="devices.0.type"></x-larastrap::text>
+	            	<x-larastrap::text id="devices.0.type" container_classes="col-12 col-md-4" label="Type of device" wire:model.defer="devices.0.type"></x-larastrap::text>
             		<x-larastrap::text id="devices.0.useLength" container_classes="col-12 col-md-3" label="Length of use" wire:model.defer="devices.0.useLength"></x-larastrap::text>
             		<x-larastrap::text id="devices.0.purposes" container_classes="col-12 col-md-3" label="Purposes" wire:model.defer="devices.0.purposes"></x-larastrap::text>
 
@@ -139,7 +140,7 @@
 
             <div class="part">
                 <div class="question">How would you rate your ability to use the Internet? (i.e. perform basic functions like checking email, browsing social media, shopping online, basic troubleshooting)</div>
-	            <x-larastrap::select id="internetProficiency" label="Select internet proficiency" wire:model.defer="internetProficiency" :options="[
+	            <x-larastrap::select error_object="{{ $errors->__toString() }}" id="internetProficiency" label="Select internet proficiency" wire:model.defer="internetProficiency" :options="[
                         'very-poor' => 'Very Poor',
                         'poor' => 'Poor',
                         'average' => 'Average',
@@ -150,7 +151,7 @@
 
             <div class="part">
                 <div class="question">Approximately how many hours per week do you spend using a computer/tablet/ laptop for personal activities?</div>
-	            <x-larastrap::select id="techTime" label="Select tech usage" wire:model.defer="techTime" :options="[
+	            <x-larastrap::select error_object="{{ $errors->__toString() }}" id="techTime" label="Select tech usage" wire:model.defer="techTime" :options="[
                         'none' => 'None',
                         '2-less' => 'Less than 2 hours',
                         '3-6' => '3-6 hours',
@@ -167,7 +168,7 @@
 		            'linux' => 'Linux',
 		            'other' => 'Other (please specify)',
 	            ]"></x-larastrap::checklist>
-	            <x-larastrap::text id="otherSoftware" label="Other Software(s)" container_classes="{{ $otherSoftwareClass }}" wire:model="otherSoftware"></x-larastrap::text>
+	            <x-larastrap::textarea error_object="{{ $errors->__toString() }}" rows=4 style="height:100%;" id="otherSoftware" label="Other Software(s)" container_classes="{{ $otherSoftwareClass }}" wire:model="otherSoftware"></x-larastrap::textarea>
 	        </div>
 
 	        <div class="part">
@@ -178,7 +179,7 @@
 		            'comm-tools' => 'Communication tools (Microsoft Teams, Slack, Skype)',
 		            'other' => 'Other (please specify)',
 	            ]"></x-larastrap::checklist>
-	            <x-larastrap::text id="otherApp" label="Other App(s)" container_classes="{{ $otherAppClass }}" wire:model.defer="otherApp"></x-larastrap::text>
+	            <x-larastrap::textarea error_object="{{ $errors->__toString() }}" rows=4 style="height:100%;" id="otherApp" label="Other App(s)" container_classes="{{ $otherAppClass }}" wire:model.defer="otherApp"></x-larastrap::textarea>
 	        </div>
 
 	        <div class="part">
@@ -196,35 +197,35 @@
 					'music' => 'Music streaming apps (Apple Music, Spotify)',
 					'other' => 'Other (please specify)'
 	            ]"></x-larastrap::checklist>
-	            <x-larastrap::text id="otherAppsUsed" label="Other App(s)" container_classes="{{ $otherAppsUsedClass }}" wire:model.defer="otherAppsUsed"></x-larastrap::text>
+	            <x-larastrap::textarea error_object="{{ $errors->__toString() }}" rows=4 style="height:100%;" id="otherAppsUsed" label="Other App(s)" container_classes="{{ $otherAppsUsedClass }}" wire:model.defer="otherAppsUsed"></x-larastrap::textarea>
 	        </div>
 
 	        <div class="part">
                 <div class="question">If you are faced with a technical situation that you don’t know how to solve immediately, are you able to find possible solutions on the Internet?</div>
 	            <x-larastrap::check switch=true id="internetSolutions" label="Yes, I am able to find possible solutions on the Internet" wire:change="classInternetSolutionsExtra" wire:model.defer="internetSolutions"></x-larastrap::check>
-	            <x-larastrap::textarea rows=10 style="height:100%;" id="internetSolutionsExtra" label="More Info" container_classes="{{ $internetSolutionsExtraClass }}" wire:model.defer="internetSolutionsExtra"></x-larastrap::textarea>
+	            <x-larastrap::textarea error_object="{{ $errors->__toString() }}" rows=6 style="height:100%;" id="internetSolutionsExtra" label="More Info" container_classes="{{ $internetSolutionsExtraClass }}" wire:model.defer="internetSolutionsExtra"></x-larastrap::textarea>
 	        </div>
 
 	        <div class="part">
                 <div class="question">Do you have experience setting up a printer or scanner?</div>
 	            <x-larastrap::check switch=true id="printerExperience" label="Yes, I have experience setting up a printer or scanner" wire:change="classPrinterExperienceExtra" wire:model.defer="printerExperience"></x-larastrap::check>
-	            <x-larastrap::textarea rows=10 style="height:100%;" id="printerExperienceExtra" label="More Info" container_classes="{{ $printerExperienceExtraClass }}" wire:model.defer="printerExperienceExtra"></x-larastrap::textarea>
+	            <x-larastrap::textarea error_object="{{ $errors->__toString() }}" rows=6 style="height:100%;" id="printerExperienceExtra" label="More Info" container_classes="{{ $printerExperienceExtraClass }}" wire:model.defer="printerExperienceExtra"></x-larastrap::textarea>
 	        </div>
 
 	        <div class="part">
                 <div class="question">Do you have experience tutoring?</div>
 	            <x-larastrap::check switch=true id="tutoringExperience" label="Yes, I have experience tutoring" wire:change="classTutoringExperienceExtra" wire:model.defer="tutoringExperience"></x-larastrap::check>
-	            <x-larastrap::textarea rows=10 style="height:100%;" id="tutoringExperienceExtra" label="More Info" container_classes="{{ $tutoringExperienceExtraClass }}" wire:model.defer="tutoringExperienceExtra"></x-larastrap::textarea>
+	            <x-larastrap::textarea error_object="{{ $errors->__toString() }}" rows=6 style="height:100%;" id="tutoringExperienceExtra" label="More Info" container_classes="{{ $tutoringExperienceExtraClass }}" wire:model.defer="tutoringExperienceExtra"></x-larastrap::textarea>
 	        </div>
 
 	        <div class="part">
                 <div class="question">Have you ever assisted one of your older relatives with their technology issues?</div>
 	            <x-larastrap::check switch=true id="assistedRelativesExperience" label="Yes, I have assisted one of my older relatives with their technology issues" wire:change="classAssistedRelativesExperienceExtra" wire:model.defer="assistedRelativesExperience"></x-larastrap::check>
-	            <x-larastrap::textarea rows=10 style="height:100%;" id="assistedRelativesExperiencesExtra" label="More Info" container_classes="{{ $assistedRelativesExperienceExtraClass }}" wire:model.defer="assistedRelativesExperienceExtra"></x-larastrap::textarea>
+	            <x-larastrap::textarea error_object="{{ $errors->__toString() }}" rows=6 style="height:100%;" id="assistedRelativesExperiencesExtra" label="More Info" container_classes="{{ $assistedRelativesExperienceExtraClass }}" wire:model.defer="assistedRelativesExperienceExtra"></x-larastrap::textarea>
 	        </div>
 
 	        <div class="part mt-5">
-	            <x-larastrap::textarea rows=10 style="height:100%;" id="comments" label="Do you have any comments, questions or concerns?" wire:model.defer="comments"></x-larastrap::textarea>
+	            <x-larastrap::textarea error_object="{{ $errors->__toString() }}" rows=10 style="height:100%;" id="comments" label="Do you have any comments, questions or concerns?" wire:model.defer="comments"></x-larastrap::textarea>
 	        </div>
 		</div>
 

@@ -1,7 +1,9 @@
 @extends('layouts.app')
 
 @section('title', 'Sign Up')
-@section('entry-block', 'Creating Your<br/>New Account')
+@section('entry-block')
+Creating Your<br/>New Account
+@stop
 @section('page-class', 'bg-gray-100')
 
 @section('content')

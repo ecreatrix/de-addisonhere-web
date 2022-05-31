@@ -7,7 +7,7 @@ use Livewire\Component;
 use \App\Models\TutorAssessment as AssessmentModel;
 
 class TutorAssessment extends Component {
-    public $firstName, $lastName, $phone, $email, $address, $city, $province, $postalCode, $gender, $age, $education, $availability, $travel, $nativeLanguage, $internetProficiency, $techTime, $software, $otherSoftware, $app, $otherApp, $appsUsed, $otherAppsUsed, $internetSolutions, $internetSolutionsExtra, $printerExperience, $printerExperienceExtra, $tutoringExperience, $tutoringExperienceExtra, $assistedRelativesExperience, $assistedRelativesExperienceExtra, $comments, $languages, $devices;
+    public $firstName, $lastName, $phone, $email, $address, $city, $province, $postalCode, $gender, $age, $education, $availability, $travel, $nativeLanguage, $internetProficiency, $techTime, $software, $otherSoftware, $app, $otherApp, $appsUsed, $otherAppsUsed, $internetSolutions, $internetSolutionsExtra, $printerExperience, $printerExperienceExtra, $tutoringExperience, $tutoringExperienceExtra, $assistedRelativesExperience, $assistedRelativesExperienceExtra, $comments, $languages = [], $devices = [];
 
     public $internetSolutionsExtraClass = 'd-none', $printerExperienceExtraClass = 'd-none', $tutoringExperienceExtraClass = 'd-none', $assistedRelativesExperienceExtraClass = 'd-none';
 
@@ -148,9 +148,95 @@ class TutorAssessment extends Component {
         $this->city       = $user->city;
         $this->province   = $user->province;
         $this->postalCode = $user->postalCode;
+
+        $assessment = AssessmentModel::where( 'user_id', $user->id )->first();
+        if ( $assessment ) {
+            $this->gender         = $assessment->gender;
+            $this->age            = $assessment->age;
+            $this->education      = $assessment->education;
+            $this->availability   = $assessment->availability;
+            $this->travel         = $assessment->travel;
+            $this->nativeLanguage = $assessment->nativeLanguage;
+
+            if ( ! is_null( $assessment->languages ) && "null" !== $assessment->languages ) {
+                $i = 0;
+                foreach ( json_decode( $assessment->languages ) as $language ) {
+                    $this->languageAdd( $i );
+                    $this->languages[] = [
+                        'name'        => $language->name,
+                        'proficiency' => $language->proficiency,
+                    ];
+                    //$this->languages
+
+                    $i++;
+                }
+            }
+            if ( ! is_null( $assessment->devices ) && "null" !== $assessment->devices ) {
+                $i = 0;
+                foreach ( json_decode( $assessment->devices ) as $device ) {
+                    $this->deviceAdd( $i );
+                    $this->devices[] = [
+                        'type'      => $device->type,
+                        'useLength' => $device->useLength,
+                        'purposes'  => $device->purposes,
+                    ];
+                    //$this->devices
+
+                    $i++;
+                }
+            }
+
+            $this->internetProficiency = $assessment->internetProficiency;
+
+            $this->techTime = $assessment->techTime;
+
+            if ( ! is_null( $assessment->software ) && "null" !== $assessment->software ) {
+                foreach ( json_decode( $assessment->software ) as $software ) {
+                    $this->software[$software] = $software;
+                }
+            }
+            $this->otherSoftware = $assessment->otherSoftware;
+
+            if ( ! is_null( $assessment->app ) && "null" !== $assessment->app ) {
+                foreach ( json_decode( $assessment->app ) as $app ) {
+                    $this->app[$app] = $app;
+                }
+            }
+            $this->otherApp = $assessment->otherApp;
+
+            if ( ! is_null( $assessment->appsUsed ) && "null" !== $assessment->appsUsed ) {
+                foreach ( json_decode( $assessment->appsUsed ) as $appsUsed ) {
+                    $this->appsUsed[$appsUsed] = $appsUsed;
+                }
+            }
+            $this->otherAppsUsed = $assessment->otherAppsUsed;
+
+            $this->internetSolutions      = true == $assessment->internetSolutions ? true : false;
+            $this->internetSolutionsExtra = $assessment->internetSolutionsExtra;
+
+            $this->printerExperience      = true == $assessment->printerExperience ? true : false;
+            $this->printerExperienceExtra = $assessment->printerExperienceExtra;
+
+            $this->tutoringExperience      = true == $assessment->tutoringExperience ? true : false;
+            $this->tutoringExperienceExtra = $assessment->tutoringExperienceExtra;
+
+            $this->assistedRelativesExperience      = true == $assessment->assistedRelativesExperience ? true : false;
+            $this->assistedRelativesExperienceExtra = $assessment->assistedRelativesExperienceExtra;
+
+            $this->comments = $assessment->comments;
+
+            $this->classInternetSolutionsExtra();
+            $this->classPrinterExperienceExtra();
+            $this->classTutoringExperienceExtra();
+            $this->classChangeApp();
+            $this->classChangeAppsUsed();
+            $this->classChangeSoftware();
+            $this->classAssistedRelativesExperienceExtra();
+        }
     }
 
     public function render() {
+        clock( $this->software );
         if ( count( $this->getErrorBag()->all() ) > 0 ) {
             session()->flash( 'alert', 'Submission unsuccessful, look for errors in the form above.' );
         }
@@ -227,7 +313,6 @@ class TutorAssessment extends Component {
 
         $assessment->comments = $this->comments;
 
-        clock( $assessment );
         $assessment->save();
 
         session()->flash( 'message', 'Your assessment has been submitted successfully.' );

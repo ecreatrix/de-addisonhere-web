@@ -3,11 +3,12 @@
         No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.
     </h5>
 
-    <form wire:submit.prevent="store">
+    <form wire:submit.prevent="store" wire:loading.class="loading">
         @csrf
+        <x-form-loading />
 
         <div class="mb-3"> 
-            <x-larastrap::text classes="" id="email" label="Email" name="email" wire:model.defer="email"></x-larastrap::text>
+            <x-larastrap::text classes="" error_object="{{ $errors->__toString() }}" id="email" label="Email" name="email" wire:model.defer="email"></x-larastrap::text>
         </div>
 
         <div class="">

@@ -1,20 +1,21 @@
 <div>
-    <form wire:submit.prevent="store" @if(session()->has('message')) class="d-none" @endif>
+    <form wire:submit.prevent="store" @if(session()->has('message')) class="d-none" @endif wire:loading.class="loading">
         @csrf
+        <x-form-loading />
 
         <!-- Password Reset Token -->
         <input type="hidden" name="token" value="{{ $token }}">
 
         <div class="mb-3"> 
-            <x-larastrap::text classes="" id="email" label="Email" name="email" wire:model.defer="email"></x-larastrap::text>
+            <x-larastrap::text error_object="{{ $errors->__toString() }}" classes="" id="email" label="Email" name="email" wire:model.defer="email"></x-larastrap::text>
         </div>
 
         <div class="mb-3">
-            <x-larastrap::password type="password" classes="" id="password" label="New Password" wire:model.defer="password"></x-larastrap::password>
+            <x-larastrap::password error_object="{{ $errors->__toString() }}" type="password" classes="" id="password" label="New Password" wire:model.defer="password"></x-larastrap::password>
         </div>
 
         <div class="mb-3">
-            <x-larastrap::password type="password" classes="" id="confirmPassword" label="Confirm Password" wire:model.defer="confirmPassword"></x-larastrap::password>
+            <x-larastrap::password error_object="{{ $errors->__toString() }}" type="password" classes="" id="confirmPassword" label="Confirm Password" wire:model.defer="confirmPassword"></x-larastrap::password>
         </div>
 
         <div class="">
