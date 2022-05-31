@@ -211,16 +211,16 @@ class TutorAssessment extends Component {
             }
             $this->otherAppsUsed = $assessment->otherAppsUsed;
 
-            $this->internetSolutions      = true == $assessment->internetSolutions ? true : false;
+            $this->internetSolutions      = true == $assessment->internetSolutions ? true : null;
             $this->internetSolutionsExtra = $assessment->internetSolutionsExtra;
 
-            $this->printerExperience      = true == $assessment->printerExperience ? true : false;
+            $this->printerExperience      = true == $assessment->printerExperience ? true : null;
             $this->printerExperienceExtra = $assessment->printerExperienceExtra;
 
-            $this->tutoringExperience      = true == $assessment->tutoringExperience ? true : false;
+            $this->tutoringExperience      = true == $assessment->tutoringExperience ? true : null;
             $this->tutoringExperienceExtra = $assessment->tutoringExperienceExtra;
 
-            $this->assistedRelativesExperience      = true == $assessment->assistedRelativesExperience ? true : false;
+            $this->assistedRelativesExperience      = true == $assessment->assistedRelativesExperience ? true : null;
             $this->assistedRelativesExperienceExtra = $assessment->assistedRelativesExperienceExtra;
 
             $this->comments = $assessment->comments;
@@ -232,11 +232,11 @@ class TutorAssessment extends Component {
             $this->classChangeAppsUsed();
             $this->classChangeSoftware();
             $this->classAssistedRelativesExperienceExtra();
+            clock( $this->tutoringExperience );
         }
     }
 
     public function render() {
-        clock( $this->software );
         if ( count( $this->getErrorBag()->all() ) > 0 ) {
             session()->flash( 'alert', 'Submission unsuccessful, look for errors in the form above.' );
         }
