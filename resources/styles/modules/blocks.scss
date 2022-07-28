@@ -1,7 +1,7 @@
 $media-text-margin: 12rem;
+@import "wa-scripts.1/block-components/media/style";
 
 .jumbotron {
-	@import "wa-scripts.1/block-components/media/style";
 	padding: $jumbotron-padding;
 	position: relative;
 	overflow: hidden;
