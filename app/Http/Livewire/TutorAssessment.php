@@ -232,7 +232,6 @@ class TutorAssessment extends Component {
             $this->classChangeAppsUsed();
             $this->classChangeSoftware();
             $this->classAssistedRelativesExperienceExtra();
-            clock( $this->tutoringExperience );
         }
     }
 

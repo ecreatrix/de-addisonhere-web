@@ -34,7 +34,7 @@ class Login extends Component {
             'password' => 'required',
         ] );
 
-        $attempt = Auth::attempt( $credentials );
+        $attempt = Auth::attempt( $credentials, $this->remember );
         //session()->flush();
         if ( $attempt ) {
             $request->session()->regenerate();

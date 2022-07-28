@@ -21,7 +21,22 @@
 	        </div>
 	        
 	        <div class="part row"> 
-	            <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="province" label="Province" wire:model.defer="province"></x-larastrap::text>
+	            <x-larastrap::select error_object="{{ $errors->__toString() }}" container_classes="col-6" id="province" label="Province" wire:model.defer="province" :options="[
+                    'AB' => 'Alberta',
+                    'BC' => 'British Columbia',
+                    'MB' => 'Manitoba',
+                    'NB' => 'New Brunswick',
+                    'NL' => 'Newfoundland and Labrador',
+                    'NS' => 'Nova Scotia',
+                    'NT' => 'Northwest Territories',
+                    'NU' => 'Nunavut',
+                    'ON' => 'Ontario',
+                    'PE' => 'Prince Edward Island',
+                    'QC' => 'Quebec',
+                    'SK' => 'Saskatchewan',
+                    'YT' => 'Yukon',
+                    ]">
+                </x-larastrap::select>
 	            <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="postalCode" label="Postal Code" wire:model.defer="postalCode"></x-larastrap::text>
 	        </div>
 	    </div>

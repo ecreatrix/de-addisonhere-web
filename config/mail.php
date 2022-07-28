@@ -34,7 +34,7 @@ return [
      */
 
     'mailers'  => [
-        'smtp'     => [
+        'smtp'       => [
             'transport'  => 'smtp',
             'host'       => env( 'MAIL_HOST', 'smtp-relay.gmail.com' ),
             'port'       => env( 'MAIL_PORT', 587 ),
@@ -44,40 +44,50 @@ return [
             'timeout'    => null,
         ],
 
-        'google'   => [
+        'google'     => [
             'transport' => 'google',
         ],
 
-        'ses'      => [
+        'ses'        => [
             'transport' => 'ses',
         ],
 
-        'mailgun'  => [
+        'mailgun'    => [
             'transport' => 'mailgun',
         ],
 
-        'postmark' => [
+        'postmark'   => [
             'transport' => 'postmark',
         ],
 
-        'sendmail' => [
+        'sendmail'   => [
             'transport' => 'sendmail',
             'path'      => env( 'MAIL_SENDMAIL_PATH', '/usr/sbin/sendmail -bs -i' ),
         ],
 
-        'log'      => [
+        'sendinblue' => [
+            'transport' => 'sendinblue',
+            'host'      => env( 'MAIL_HOST', 'smtp-relay.sendinblue.com' ),
+            'port'      => env( 'MAIL_PORT', 587 ),
+            'username'  => env( 'MAIL_USERNAME', 'withalyx@gmail.com' ),
+            'password'  => env( 'MAIL_PASSWORD', 'Srmz827Ok4Q9sIqZ' ),
+        ],
+
+        'log'        => [
             'transport' => 'log',
             'channel'   => env( 'MAIL_LOG_CHANNEL' ),
         ],
 
-        'array'    => [
+        'array'      => [
             'transport' => 'array',
         ],
 
-        'failover' => [
+        'failover'   => [
             'transport' => 'failover',
             'mailers'   => [
                 'smtp',
+                'sendinblue',
+                'sendmail',
                 'log',
             ],
         ],
