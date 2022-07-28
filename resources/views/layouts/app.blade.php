@@ -38,5 +38,14 @@
         <script src="{{ mix('/scripts/app.js') }}" defer></script>
         <script src="{{ mix('/scripts/library/bootstrap.bundle.min.js') }}" defer></script>
         <!-- <script src="{{ mix('/scripts/library/bootstrap.min.js') }}" defer></script> -->
+        
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-19H861PWYR"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-19H861PWYR');
+        </script>
     </body>
 </html>
