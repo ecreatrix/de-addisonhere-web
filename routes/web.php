@@ -83,21 +83,11 @@ Route::group( [], function () {
 
 Route::middleware( 'auth' )->group( function () {
     Route::get( '/dashboard', function () {
-        return view( 'dashboard.admin' );
+        return view( 'pages/dashboard' );
     } )->name( 'dashboard' );
 
-    Route::match( 'get', '/dashboard-admin', function () {
-        return view( 'dashboard/admin' );
-    } )->name( 'dashboard.admin' );
-    Route::match( 'get', '/dashboard-tutor', function () {
-        return view( 'dashboard/tutor' );
-    } )->name( 'dashboard.tutor' );
-    Route::match( 'get', '/dashboard-tutee', function () {
-        return view( 'dashboard/tutee' );
-    } )->name( 'dashboard.tutee' );
-
     Route::get( '/mailable', function () {
-        return new App\Mail\SendForgotPassword( 'Sample Name', 'Link' );
+        return new App\Mail\SendForgotPassword( 'Forgot Password', 'Link' );
     } );
 } );
 

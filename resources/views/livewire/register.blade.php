@@ -5,20 +5,6 @@
         <form wire:submit.prevent="store" @if(session()->has('message')) class="d-none" @endif wire:loading.class="loading">
             @csrf
             <x-form-loading />
-            <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
-                <x-larastrap::radio error_object="{{ $errors->__toString() }}" id="tutor" label="Tutor" wire:model.defer="tutor"></x-larastrap::radio>
-                <x-larastrap::radio error_object="{{ $errors->__toString() }}" id="tutee" label="Tutee" wire:model.defer="tutee"></x-larastrap::radio>
-
-
-              <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" checked>
-              <label class="btn btn-outline-primary" for="btnradio1">Radio 1</label>
-
-              <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off">
-              <label class="btn btn-outline-primary" for="btnradio2">Radio 2</label>
-
-              <input type="radio" class="btn-check" name="btnradio" id="btnradio3" autocomplete="off">
-              <label class="btn btn-outline-primary" for="btnradio3">Radio 3</label>
-            </div>
 
             <div class="mb-3 row"> 
                 <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6" id="firstName" label="First Name" wire:model.defer="firstName"></x-larastrap::text>
@@ -56,7 +42,23 @@
             </div>
 
             <div class="my-5">
-                <div class="mb-3 row"> 
+                <div class="row has-validation @error('category') is-invalid @enderror"> 
+                    <x-larastrap::radios error_object="{{ $errors->__toString() }}" name="category" container_classes="col-6" id="category" wire:model.defer="category" :options="[
+                        'tutee' => 'I need help with technology',
+                        ]">
+                    </x-larastrap::radios>
+                    <x-larastrap::radios error_object="{{ $errors->__toString() }}" name="category" container_classes="col-6" id="category" wire:model.defer="category" :options="[
+                        'tutor' => 'I would like to be a tutor',
+                        ]">
+                    </x-larastrap::radios>
+                </div>
+                @error('category')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                @enderror
+
+                <div class="mt-5 mb-3 row"> 
                     <x-larastrap::text error_object="{{ $errors->__toString() }}" id="username" label="Username" wire:model.defer="username"></x-larastrap::text>
                 </div>
 

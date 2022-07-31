@@ -3721,7 +3721,7 @@ textarea.form-control-lg {
   --wa-dropdown-min-width: 10rem;
   --wa-dropdown-padding-x: 0;
   --wa-dropdown-padding-y: 0.5rem;
-  --wa-dropdown-spacer: 0.125rem;
+  --wa-dropdown-spacer: calc(1rem + 3px);
   --wa-dropdown-font-size: 1rem;
   --wa-dropdown-color: #212529;
   --wa-dropdown-bg: #fff;
@@ -9035,6 +9035,54 @@ textarea.form-control-lg {
     display: none !important;
   }
 }
+:root {
+  --wa-jumbotron-padding: 0 3.5rem;
+  --wa-jumbotron-padding-x: 0;
+  --wa-jumbotron-padding-y: 3.5rem;
+  --wa-gutter-x: 15px;
+}
+
+.dashboard.jumbotron {
+  overflow: visible;
+}
+.dashboard.jumbotron .sidebar {
+  position: relative;
+  overflow: visible;
+}
+.dashboard.jumbotron .sidebar:before {
+  background-color: var(--wa-gray-600);
+  content: "";
+  height: 200vh;
+  position: absolute;
+  width: unset;
+  top: -100vh;
+  bottom: -100vh;
+  left: -100vw;
+  right: 0;
+}
+.dashboard.jumbotron .sidebar .nav-link {
+  line-height: 2rem;
+  margin-bottom: 1.5rem;
+  padding: 0 0 0rem 2.5rem;
+  position: relative;
+}
+.dashboard.jumbotron .sidebar .nav-link:before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--wa-gray-300);
+  border-radius: 50%;
+  content: "";
+  display: inline-block;
+  height: 1.5rem;
+  left: 0.75rem;
+  width: 1.5rem;
+}
+.dashboard.jumbotron .sidebar .nav-link.active:before {
+  background-color: var(--wa-primary);
+}
+
 .media {
   border: none;
   bottom: 0;
@@ -9161,7 +9209,7 @@ textarea.form-control-lg {
   vertical-align: middle;
 }
 .media-text.circle-media {
-  padding: var(--wa-jumbotron-padding) -y var(--wa-gutter-x, 0.75rem) !important;
+  padding: var(--wa-jumbotron-padding-y) var(--wa-gutter-x, 0.75rem) !important;
 }
 .media-text.circle-media .media {
   border-radius: 100%;
@@ -9247,7 +9295,7 @@ textarea.form-control-lg {
 }
 
 .jumbotron {
-  padding: 3rem 0;
+  padding: 3.5rem 0;
   position: relative;
   overflow: hidden;
 }
@@ -9270,8 +9318,8 @@ textarea.form-control-lg {
   background-position: center top;
 }
 .jumbotron.text-row-block {
-  padding-top: 7.5rem;
-  padding-bottom: 7.5rem;
+  padding-top: 8.75rem;
+  padding-bottom: 8.75rem;
 }
 @media (min-width: 576px) {
   .jumbotron.size-container {
@@ -9375,6 +9423,10 @@ form .form-check.form-switch.error-container .alert {
 form .add-button .btn, form .remove-button .btn {
   width: 100%;
 }
+form .password {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
 
 #navbar-header {
   background-color: #fff;
@@ -9422,7 +9474,8 @@ form .add-button .btn, form .remove-button .btn {
 #navbar-header .navbar-collapse .dropdown-menu {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
-  padding: calc(var(--wa-navbar-padding-y) + 1px) var(--wa-navbar-padding-x) 0;
+  padding: calc(var(--wa-dropdown-spacer)) var(--wa-navbar-padding-x) 0;
+  margin-top: 0;
 }
 #navbar-header .navbar-collapse .dropdown-menu ul.submenu {
   background: var(--wa-gray-100);
@@ -9538,6 +9591,12 @@ form .add-button .btn, form .remove-button .btn {
     padding-left: 1rem;
     padding-bottom: 1.2rem;
   }
+}
+#navbar-header.user, #navbar-header.user .navbar-collapse .dropdown .dropdown-menu {
+  background-color: var(--wa-gray-100);
+}
+#navbar-header.user .dropdown-menu {
+  padding-top: calc(var(--wa-dropdown-spacer) - 4px);
 }
 
 footer {

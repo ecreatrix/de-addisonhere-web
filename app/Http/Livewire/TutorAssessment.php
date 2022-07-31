@@ -4,7 +4,7 @@ namespace App\Http\Livewire;
 
 use Illuminate\Validation\Rule;
 use Livewire\Component;
-use \App\Models\TutorAssessment as AssessmentModel;
+use \App\Models\Tutor as AssessmentModel;
 
 class TutorAssessment extends Component {
     public $firstName, $lastName, $phone, $email, $address, $city, $province, $postalCode, $gender, $age, $education, $availability, $travel, $nativeLanguage, $internetProficiency, $techTime, $software, $otherSoftware, $app, $otherApp, $appsUsed, $otherAppsUsed, $internetSolutions, $internetSolutionsExtra, $printerExperience, $printerExperienceExtra, $tutoringExperience, $tutoringExperienceExtra, $assistedRelativesExperience, $assistedRelativesExperienceExtra, $comments, $languages = [], $devices = [];

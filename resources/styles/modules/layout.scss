@@ -1,5 +1,6 @@
 #navbar-header {
 	background-color: $white;
+	//height: 40px;
 
 	.container {
 		align-items: center;
@@ -53,7 +54,8 @@
 		.dropdown-menu {
 			border-top-left-radius: 0;
 			border-top-right-radius: 0;
-			padding: calc( var(--#{ $prefix }navbar-padding-y) + 1px ) var(--#{ $prefix }navbar-padding-x) 0;
+			padding: calc( var(--#{ $prefix }dropdown-spacer) ) var(--#{ $prefix }navbar-padding-x) 0;
+			margin-top: 0;
 
 			ul.submenu {
 				background: var( --#{ $prefix }gray-100 );
@@ -202,6 +204,16 @@
 				padding-left: 1rem;
 				padding-bottom: 1.2rem;
 			}
+		}
+	}
+
+	&.user {
+		&, .navbar-collapse .dropdown .dropdown-menu {
+			background-color: var( --#{ $prefix }gray-100 );
+		}
+
+		.dropdown-menu {
+			padding-top: calc( var( --#{ $prefix }dropdown-spacer ) - 4px );
 		}
 	}
 }

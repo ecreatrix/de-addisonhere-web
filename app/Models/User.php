@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Tutee;
+use App\Models\Tutor;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -48,4 +50,25 @@ class User extends Authenticatable {
         'password',
         'remember_token',
     ];
+
+    public function full_name() {
+        return $this->firstName . ' ' . $this->lastName;
+    }
+
+    public function is_tutee() {
+        return null != $this->tutee;
+    }
+
+    public function is_tutor() {
+        clock( $this->tutor() );
+        return null != $this->tutor;
+    }
+
+    public function tutee() {
+        return $this->hasOne( Tutee::class );
+    }
+
+    public function tutor() {
+        return $this->hasOne( Tutor::class );
+    }
 }

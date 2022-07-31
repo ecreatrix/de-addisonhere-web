@@ -19,7 +19,7 @@
 	        	<p>Introducing AddisonHere, the online platform that matches technology tutors (a.k.a. a millennial or Gen-Zer like yourself) with older adults to provide basic technology support. Best of all, you don’t need a specialized technical degree, just a familiarity with devices like smartphones, tablets, and laptops. Responsibilities of a tutor include: Assisting older adults with common technology issues (i.e., smartphone problems, configuring email/login information, printer set-up, navigating social media). Helping bridge the digital divide between older adults and technology.</p>
 
 		        <div class="btns">
-		            <a class="btn btn-outline-secondary" href="sign-up">Let's Begin</a>
+		            <a class="btn btn-outline-secondary" href="/register">Let's Begin</a>
 		        </div>
 		    </div>
 		</div>
@@ -37,7 +37,7 @@
                 <p>Why be a tutor at AddisonHere? We offer a flexible schedule for our tutors, meaning you create your own hours with no minimum. Sessions with clients are primarily done remotely. You will discuss your client’s technology needs and build a plan to provide ongoing support. Do you have what it takes to be an AddisonHere tutor?</p>
 
                 <div class="btns">
-                    <a class="btn btn-outline-secondary" href="sign-up">Register Now</a>
+                    <a class="btn btn-outline-secondary" href="/register">Register Now</a>
                 </div>
             </div>
         </div>

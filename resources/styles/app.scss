@@ -8,6 +8,14 @@
 @import "frameworks/bootstrap";
 @import "bootstrap/scss/utilities/api";
 
+:root {
+	--#{ $prefix }jumbotron-padding: #{ $jumbotron-padding-x} #{ $jumbotron-padding-y };
+	--#{ $prefix }jumbotron-padding-x: #{ $jumbotron-padding-x};
+	--#{ $prefix }jumbotron-padding-y: #{ $jumbotron-padding-y };
+	--#{ $prefix }gutter-x: #{ $grid-gutter-width };
+}
+
+@import "modules/dashboard";
 @import "modules/blocks";
 @import "modules/forms";
 @import "modules/layout";

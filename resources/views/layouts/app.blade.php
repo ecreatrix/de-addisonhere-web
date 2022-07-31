@@ -18,7 +18,11 @@
     </head>
     <body class="d-flex flex-column h-100 @yield('page-class' ) @yield('slug', \Illuminate\Support\Str::slug( $__env->yieldContent( 'title' ) ) )">
         <div class="main-content flex-shrink-0">
-            @include('layouts.navbar')
+            @if ( $__env->yieldContent( 'dashboard' ) ) 
+                @include('layouts.navbar-dashboard')
+            @else
+                @include('layouts.navbar-main')
+            @endif
 
             <main id="main">
                 @if ( $__env->yieldContent( 'entry-block' ) ) 
@@ -31,7 +35,10 @@
             </main>
         </div>
 
-        @include('layouts.footer')
+        
+        @if ( ! $__env->yieldContent( 'dashboard' ) ) 
+            @include('layouts.footer')
+        @endif
 
         @livewireScripts
         <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>

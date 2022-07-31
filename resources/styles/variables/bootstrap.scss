@@ -39,7 +39,7 @@ $btn-font-family: $headings-font-family;
 $btn-border-width: 0;
 
 $jumbotron-padding-x: 0;
-$jumbotron-padding-y: 3rem;
+$jumbotron-padding-y: 3.5rem;
 $jumbotron-padding: $jumbotron-padding-y $jumbotron-padding-x;
 
 $navbar-light-color: $black;
@@ -51,6 +51,8 @@ $nav-link-font-weight: 500;
 $navbar-nav-link-padding-x: 2rem;
 $navbar-light-toggler-border-color: none;
 $navbar-light-toggler-icon-bg:       url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path stroke='#{ $gray-900 }' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/></svg>");
+
+$dropdown-spacer: calc( $navbar-padding-y + 3px );
 
 $font-family-base: 'Montserrat', $font-family-sans-serif;
 $font-weight-base: 500;
