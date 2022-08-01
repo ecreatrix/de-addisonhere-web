@@ -24,7 +24,7 @@
 	.navbar-collapse {
 		justify-content: flex-end;
 
-		> ul.navbar-nav {
+		body:not(.admin) & > ul.navbar-nav {
 			@include media-breakpoint-down(md) {
 				align-items: center;
 				display: flex;

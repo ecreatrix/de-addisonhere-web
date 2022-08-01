@@ -1,11 +1,9 @@
 @extends('layouts.app')
 
 @section('Dashboard', 'Dashboard')
-@section('dashboard', true)
+@section('admin', true)
 @section('page-class', 'dashboard-page')
 
 @section('content')
-    <x-larastrap::jumbotron>
-        @livewire('dashboard.overview')
-    </x-larastrap::jumbotron>
+    @livewire('dashboard.overview')
 @stop

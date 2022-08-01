@@ -1,0 +1,32 @@
+@import "shared";
+@import "variables/admin";
+
+@import "modules/misc";
+@import "modules/forms";
+@import "modules/layout";
+
+
+// Bootstrap Functions
+@import "material-dashboard/bootstrap/functions";
+
+
+// Theme Variables
+@import "material-dashboard/variables";
+
+// Theme Core
+@import "material-dashboard/theme";
+
+// Custom Variables
+@import "material-dashboard/custom/styles";
+
+body.admin {
+	background-color: var( --#{ $prefix }gray-200 );
+
+	#navbar-header {
+		background-color: transparent;
+
+		.container {
+			max-width: none;
+		}
+	}
+}
