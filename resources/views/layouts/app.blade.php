@@ -19,12 +19,16 @@
     <body class="d-flex flex-column h-100 @yield('page-class' ) @yield('slug', \Illuminate\Support\Str::slug( $__env->yieldContent( 'title' ) ) )">
         <div class="main-content flex-shrink-0">
             @if ( $__env->yieldContent( 'dashboard' ) ) 
-                @include('layouts.navbar-dashboard')
+                <x-navbar.dashboard></x-navbar.dashboard>
             @else
-                @include('layouts.navbar-main')
+                <x-navbar.main></x-navbar.main>
             @endif
 
             <main id="main">
+                @if ( $__env->yieldContent( 'dashboard' ) ) 
+                    <x-navbar.sidebar></x-navbar.sidebar>
+                @endif
+
                 @if ( $__env->yieldContent( 'entry-block' ) ) 
                     <div class="entry-block jumbotron" id="jumbotron-d821fafa9e12affa0d0b0246a1200d1c"><div class="container">
                         <h1>@yield('entry-block')</h1>

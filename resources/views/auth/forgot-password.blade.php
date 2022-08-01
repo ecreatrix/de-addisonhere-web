@@ -6,6 +6,6 @@
 
 @section('content')
     <x-larastrap::media_text classes="circle-media" image="images/woman-on-phone.jpg" size-container=true>
-        @livewire('forgot-password')
+        @livewire('auth.forgot-password')
     </x-larastrap::media_text>
 @stop

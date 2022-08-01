@@ -9,6 +9,6 @@ Creating Your<br/>New Account
 @section('content')
     <x-larastrap::jumbotron classes="form-block login-form">
         <x-auth-session-status class="mb-4" :status="session('status')" />
-        @livewire('register')
+        @livewire('auth.register')
     </x-larastrap::jumbotron>
 @stop

@@ -240,7 +240,7 @@ class TutorAssessment extends Component {
             session()->flash( 'alert', 'Submission unsuccessful, look for errors in the form above.' );
         }
 
-        return view( 'livewire.tutor-assessment' );
+        return view( 'livewire.auth.tutor-assessment' );
     }
 
     public function set_default_message() {

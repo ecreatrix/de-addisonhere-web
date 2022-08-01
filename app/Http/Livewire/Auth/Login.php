@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Livewire;
+namespace App\Http\Livewire\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
@@ -21,7 +21,7 @@ class Login extends Component {
         if ( ! Auth::check() ) {
             //clock( $this );
 
-            return view( 'livewire.log-in' );
+            return view( 'livewire.auth.log-in' );
             //return view( 'auth.sign-up', ['message' => $this->message] );
         } else {
             return view( 'dashboard.home' );

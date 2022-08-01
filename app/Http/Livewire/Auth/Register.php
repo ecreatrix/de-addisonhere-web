@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Livewire;
+namespace App\Http\Livewire\Auth;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
@@ -43,7 +43,7 @@ class Register extends Component {
     public function render() {
         //clock( $this );
 
-        return view( 'livewire.register' );
+        return view( 'livewire.auth.register' );
         //return view( 'auth.sign-up', ['message' => $this->message] );
     }
 

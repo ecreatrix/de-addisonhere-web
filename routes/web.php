@@ -1,5 +1,8 @@
 <?php
 
+//use App\Http\Livewire\Dashboard\UserManagement;
+use App\Http\Livewire\Dashboard\Messages;
+use App\Http\Livewire\Dashboard\Profile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -85,6 +88,10 @@ Route::middleware( 'auth' )->group( function () {
     Route::get( '/dashboard', function () {
         return view( 'pages/dashboard' );
     } )->name( 'dashboard' );
+
+    Route::get( 'user-profile', Profile::class )->name( 'user-profile' );
+    Route::get( 'messages', Messages::class )->name( 'messages' );
+    //Route::get( 'user-management', UserManagement::class )->name( 'user-management' );
 
     Route::get( '/mailable', function () {
         return new App\Mail\SendForgotPassword( 'Forgot Password', 'Link' );

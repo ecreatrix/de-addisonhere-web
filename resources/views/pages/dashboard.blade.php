@@ -2,10 +2,10 @@
 
 @section('Dashboard', 'Dashboard')
 @section('dashboard', true)
-@section('page-class', 'bg-gray-5002')
+@section('page-class', 'dashboard-page')
 
 @section('content')
-    <x-larastrap::jumbotron classes="dashboard">
-        @livewire('dashboard')
+    <x-larastrap::jumbotron>
+        @livewire('dashboard.overview')
     </x-larastrap::jumbotron>
 @stop

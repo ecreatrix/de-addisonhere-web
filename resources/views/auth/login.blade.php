@@ -7,6 +7,6 @@
 @section('content')
     <x-larastrap::jumbotron classes="form-block login-form">
         <x-auth-session-status class="mb-4" :status="session('status')" />
-        @livewire('login')
+        @livewire('auth.login')
     </x-larastrap::jumbotron>
 @stop
