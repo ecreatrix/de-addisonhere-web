@@ -1,6 +1,6 @@
 <x-larastrap::navbar id="header" classes="user" title_link="/" collapse="never" :options="[
     '{{ Auth::user()->full_name() }}' => ['slug' => 'dashboard', 'authenticated' => true, 'children' => [
-        'Dashboard' => ['slug' => '/dashboard'],
+        'Dashboard' => ['slug' => '/'],
         'Profile' => ['slug' => '/profile'],
         'Settings' => ['slug' => '/settings'],
         'Log Out' => ['slug' => '/logout'],

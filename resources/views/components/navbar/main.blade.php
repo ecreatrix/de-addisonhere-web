@@ -1,4 +1,4 @@
-<x-larastrap::navbar id="header" classes="site" title_link="/" icon="<x-icon-AddisonHere-horizontal-primary/>" :options="[
+<x-larastrap::navbar id="header" classes="site" title_link="/" icon="<x-icon-logo-horizontal />" :options="[
     'Tutor' => ['slug' => 'tutor' ],
     'Tutee' => ['slug' => 'tutee' ],
     'Log In' => ['slug' => 'login', 'authenticated' => false ],

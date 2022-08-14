@@ -24,6 +24,7 @@ mix
     .copyWatched( 'node_modules/bootstrap/dist/js/bootstrap.min.js', 'public/scripts/library' )
     .copyWatched( 'node_modules/bootstrap/dist/js/bootstrap.bundle.min.js', 'public/scripts/library' )
     .copyWatched( 'node_modules/popper.js/dist/popper.min.js', 'public/scripts/library' )
+    .copyWatched( 'node_modules/@fortawesome/fontawesome-pro/webfonts/*', 'public/webfonts' )
     .copyWatched( 'resources/images/**', 'public/images' );
 
 

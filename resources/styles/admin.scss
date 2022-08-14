@@ -1,23 +1,27 @@
 @import "shared";
 @import "variables/admin";
 
+@import "frameworks/bootstrap";
+@import "bootstrap/scss/utilities/api";
+
+@import '@fortawesome/fontawesome-pro/scss/fontawesome';
+//@import '@fortawesome/fontawesome-pro/scss/functions';
+//@import "@fortawesome/fontawesome-pro/scss/variables";
+//@import "@fortawesome/fontawesome-pro/scss/mixins";
+@import '@fortawesome/fontawesome-pro/scss/solid';
+
 @import "modules/misc";
 @import "modules/forms";
 @import "modules/layout";
 
-
-// Bootstrap Functions
-@import "material-dashboard/bootstrap/functions";
-
-
-// Theme Variables
-@import "material-dashboard/variables";
+//@import "modules/admin/navbar-vertical";
+@import "modules/admin/sidebar";
 
 // Theme Core
-@import "material-dashboard/theme";
+//@import "material-dashboard/theme";
 
 // Custom Variables
-@import "material-dashboard/custom/styles";
+//@import "material-dashboard/custom/styles";
 
 body.admin {
 	background-color: var( --#{ $prefix }gray-200 );

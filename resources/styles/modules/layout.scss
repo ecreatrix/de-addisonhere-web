@@ -19,6 +19,10 @@
 			width: auto;
 			height: 100%;
 		}
+
+		.addison path {
+			fill: $black;
+		}
 	}
 
 	.navbar-collapse {
@@ -204,6 +208,10 @@
 				padding-left: 1rem;
 				padding-bottom: 1.2rem;
 			}
+		}
+
+		.dropdown-menu ul {
+			flex-direction: column;
 		}
 	}
 

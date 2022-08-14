@@ -28,6 +28,47 @@ $theme-colors: (
   "gray-100": $gray-100,
 );
 
+
+// Gradient colors
+$primary-gradient: $primary;
+$primary-gradient-state: darken($primary, .10);
+
+$secondary-gradient: $secondary;
+$secondary-gradient-state: darken($secondary, .10);
+
+$info-gradient:               #49a3f1 !default;
+$info-gradient-state:         #1A73E8 !default;
+
+$success-gradient:            #66BB6A !default;
+$success-gradient-state:      #43A047 !default;
+
+$danger-gradient:             #EF5350 !default;
+$danger-gradient-state:       #E53935 !default;
+
+$warning-gradient:            #FFA726 !default;
+$warning-gradient-state:      #FB8C00 !default;
+
+$dark-gradient:               #42424a !default;
+$dark-gradient-state:         #191919 !default;
+
+$light-gradient:              #EBEFF4 !default;
+$light-gradient-state:        #CED4DA !default;
+
+$dark-gradient-dark:          #323a54 !default;
+$dark-gradient-state-dark:    #1a2035 !default;
+
+
+$theme-gradient-colors: (
+  "primary":    ($primary-gradient, $primary-gradient-state),
+  "secondary":  ($secondary-gradient, $secondary-gradient-state),
+  "success":    ($success-gradient, $success-gradient-state),
+  "info":       ($info-gradient, $info-gradient-state),
+  "warning":    ($warning-gradient, $warning-gradient-state),
+  "danger":     ($danger-gradient, $danger-gradient-state),
+  "light":      ($light-gradient, $light-gradient-state),
+  "dark":       ($dark-gradient, $dark-gradient-state)
+);
+
 $prefix: wa-;
 
 $body-bg: $white;

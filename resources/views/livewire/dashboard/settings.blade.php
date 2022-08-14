@@ -1,3 +1,10 @@
+@extends('layouts.app')
+
+@section('Settings', 'Settings')
+@section('admin', true)
+@section('page-class', 'dashboard-page')
+
+@section('content')
 <div class="d-flex dashboard tutee">
     <div class="sidebar col-2 nav flex-column me-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
         <ul>
@@ -29,3 +36,4 @@
         <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="v-pills-settings-tab">4</div>
     </div>
 </div>
+@stop

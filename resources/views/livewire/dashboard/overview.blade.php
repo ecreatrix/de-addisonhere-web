@@ -1,3 +1,10 @@
+@extends('layouts.app')
+
+@section('Overview', 'Overview')
+@section('admin', true)
+@section('page-class', 'dashboard-page')
+
+@section('content')
 <div>
       <!-- Navbar -->
       <!-- End Navbar -->
@@ -812,3 +819,4 @@
 
   </script>
   @endpush
+@stop

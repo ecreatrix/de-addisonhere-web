@@ -1,5 +1,12 @@
 @charset "UTF-8";
 :root {
+  --wa-jumbotron-padding: 0 3.5rem;
+  --wa-jumbotron-padding-x: 0;
+  --wa-jumbotron-padding-y: 3.5rem;
+  --wa-gutter-x: 15px;
+}
+
+:root {
   --wa-blue: #0d6efd;
   --wa-indigo: #6610f2;
   --wa-purple: #6f42c1;
@@ -9217,14 +9224,7 @@ textarea.form-control-lg {
     display: none !important;
   }
 }
-:root {
-  --wa-jumbotron-padding: 0 3.5rem;
-  --wa-jumbotron-padding-x: 0;
-  --wa-jumbotron-padding-y: 3.5rem;
-  --wa-gutter-x: 15px;
-}
-
-.media {
+.media:not(body) {
   border: none;
   bottom: 0;
   box-shadow: none;
@@ -9246,30 +9246,30 @@ textarea.form-control-lg {
   background-repeat: no-repeat;
   z-index: 2 !important;
 }
-.media.has-parallax {
+.media:not(body).has-parallax {
   background-attachment: fixed;
 }
 @supports (-webkit-overflow-scrolling: touch) {
-  .media.has-parallax {
+  .media:not(body).has-parallax {
     background-attachment: scroll;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .media.has-parallax {
+  .media:not(body).has-parallax {
     background-attachment: scroll;
   }
 }
-.media.is-covered {
+.media:not(body).is-covered {
   background-size: cover;
 }
-.media.is-contained {
+.media:not(body).is-contained {
   background-size: contain;
 }
-.media.is-repeated {
+.media:not(body).is-repeated {
   background-repeat: repeat;
   background-size: auto;
 }
-.media img {
+.media:not(body) img {
   opacity: 0;
 }
 
@@ -9297,7 +9297,7 @@ textarea.form-control-lg {
   grid-row: 1;
   /*!rtl:end:ignore*/
   padding: 0 var(--wa-gutter-x);
-  margin: var(--wa-jumbotron-padding);
+  margin: var(--wa-jumbotron-padding-y) auto;
   word-break: break-word;
 }
 .media-text .content > h1:last-child, .media-text .content > .h1:last-child, .media-text .content > h2:last-child, .media-text .content > .h2:last-child, .media-text .content > h3:last-child, .media-text .content > .h3:last-child, .media-text .content > h4:last-child, .media-text .content > .h4:last-child, .media-text .content > h5:last-child, .media-text .content > .h5:last-child, .media-text .content > p:last-child, .media-text .content > div:last-child, .media-text .content > ol:last-child, .media-text .content > ul:last-child, .media-text .content > a:last-child, .media-text .content > btn:last-child, .media-text .content > img:last-child, .media-text .content > blockquote:last-child {
@@ -9408,17 +9408,11 @@ textarea.form-control-lg {
   /*!rtl:begin:ignore*/
   grid-column: 1;
   /*!rtl:end:ignore*/
-  margin-left: auto;
-  margin-right: unset;
-  width: 100%;
 }
 .media-text.has-media-on-the-left .media {
   /*!rtl:begin:ignore*/
   grid-column: 1;
   /*!rtl:end:ignore*/
-  margin-left: auto;
-  margin-right: unset;
-  width: 100%;
 }
 .media-text.has-media-on-the-left .content {
   /*!rtl:begin:ignore*/
@@ -9589,6 +9583,9 @@ form .password {
   width: auto;
   height: 100%;
 }
+#navbar-header .navbar-brand .addison path {
+  fill: #010203;
+}
 #navbar-header .navbar-collapse {
   justify-content: flex-end;
 }
@@ -9732,6 +9729,9 @@ form .password {
     padding-left: 1rem;
     padding-bottom: 1.2rem;
   }
+}
+#navbar-header .navbar-collapse .dropdown-menu ul {
+  flex-direction: column;
 }
 #navbar-header.user, #navbar-header.user .navbar-collapse .dropdown .dropdown-menu {
   background-color: var(--wa-gray-100);
