@@ -3,10 +3,11 @@ require( 'laravel-mix-copy-watched' );
 require( 'laravel-mix-stylelint' );
 
 mix
-    .js('resources/scripts/app.jsx', 'public/scripts').react()
-    .sourceMaps();
+    .sourceMaps()
+    .js('resources/scripts/app.jsx', 'public/scripts').react();
 
 mix
+    .sourceMaps()
     .sass('resources/styles/app.scss', 'public/styles' )
     .sass('resources/styles/admin.scss', 'public/styles' )
     .options( {
@@ -16,7 +17,6 @@ mix
         processCssUrls: false,
         purifyCss: false
     })
-    .sourceMaps()
 
 mix
     .copyWatched( 'node_modules/bootstrap/dist/js/bootstrap.min.js.map', 'public/scripts/library' )

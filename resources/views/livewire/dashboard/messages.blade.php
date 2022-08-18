@@ -1,11 +1,5 @@
-@extends('layouts.app')
-
-@section('Messages', 'Messages')
-@section('admin', true)
-@section('page-class', 'dashboard-page')
-
-@section('content')
-<div>
-    {{-- Because she competes with no one, no one can compete with her. --}}
+<div id="admin-messages" class="collapse" data-bs-parent="#adminContent">
+    <div class="layout-item">
+        <h4>Messages</h4>
+    </div>
 </div>
-@stop
