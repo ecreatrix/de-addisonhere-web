@@ -1,15 +1,12 @@
-const mix = require('laravel-mix');
+const mix = require( 'laravel-mix');
 require( 'laravel-mix-copy-watched' );
 require( 'laravel-mix-stylelint' );
 
 mix
     .sourceMaps()
-    .js('resources/scripts/app.jsx', 'public/scripts').react();
+    .js( 'resources/scripts/app.jsx', 'public/scripts').react();
 
 mix
-    .sourceMaps()
-    .sass('resources/styles/app.scss', 'public/styles' )
-    .sass('resources/styles/admin.scss', 'public/styles' )
     .options( {
         postCss: [
           require( 'autoprefixer' ),
@@ -17,6 +14,10 @@ mix
         processCssUrls: false,
         purifyCss: false
     })
+    //.sourceMaps(false, 'source-map')
+    .sass( 'resources/styles/app.scss', 'public/styles' )
+    .sass( 'resources/styles/admin.scss', 'public/styles' )
+    .sourceMaps();
 
 mix
     .copyWatched( 'node_modules/bootstrap/dist/js/bootstrap.min.js.map', 'public/scripts/library' )
@@ -26,7 +27,6 @@ mix
     .copyWatched( 'node_modules/popper.js/dist/popper.min.js', 'public/scripts/library' )
     .copyWatched( 'node_modules/@fortawesome/fontawesome-pro/webfonts/*', 'public/webfonts' )
     .copyWatched( 'resources/images/**', 'public/images' );
-
 
 mix.browserSync({
     proxy: process.env.APP_URL,

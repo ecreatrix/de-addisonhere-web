@@ -23,13 +23,12 @@
 				<!-- Material Icons -->
 				<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
 			@else
-				<link href="{{ asset('/styles/app.css.map') }}" rel="stylesheet" crossorigin="anonymous">
-				<link href="{{ asset('/styles/app.css') }}" rel="stylesheet" crossorigin="anonymous">
+				<link href="{{ asset('/styles/app.min.css') }}" rel="stylesheet" crossorigin="anonymous">
 
 				<link rel="shortcut icon" href="{{ mix('/images/favicon.png') }}">
 			@endif
 	</head>
-	<body class="d-flex flex-column h-100 @yield('page-class' ) @yield('slug', \Illuminate\Support\Str::slug( $__env->yieldContent( 'title' ) ) )@if( $__env->yieldContent( 'admin' ) ) admin @endif">
+	<body class="d-flex flex-column h-100 @yield('page-class' ) @yield('slug', \Illuminate\Support\Str::slug( $__env->yieldContent( 'title' ) ) )@if( $__env->yieldContent( 'admin' ) ) admin lock-sidebar @endif">
 			<div class="top-content flex-shrink-0">
 				@if ( $__env->yieldContent( 'admin' ) ) 
 					<x-navbar.dashboard></x-navbar.dashboard>

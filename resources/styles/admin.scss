@@ -24,16 +24,4 @@
 // Custom Variables
 //@import "material-dashboard/custom/styles";
 
-body.admin {
-	background-color: var( --#{ $prefix }gray-200 );
-
-	#navbar-header {
-		background-color: transparent;
-
-		.container {
-			max-width: none;
-		}
-	}
-}
-
 /*# sourceMappingURL=admin.css.map */

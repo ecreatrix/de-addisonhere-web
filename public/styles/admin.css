@@ -26864,7 +26864,6 @@ footer .links .row > div a {
   top: 0;
   bottom: 0;
   left: 0;
-  width: 260px;
   transition-property: top, bottom, width, background-image;
   transition-duration: 300.2s, 0.2s, 0.35s, 0.3s;
   transition-timing-function: linear, linear, ease, linear;
@@ -26919,16 +26918,15 @@ footer .links .row > div a {
   flex-direction: column;
   padding: 0;
 }
-.sidenav ul.navbar-nav .dropdown .nav-link, .sidenav ul.navbar-nav .nav-link span {
+.sidenav ul.navbar-nav .nav-link {
   align-items: center;
+  cursor: pointer;
   display: flex;
-}
-.sidenav ul.navbar-nav .dropdown .nav-link {
-  justify-content: space-between;
 }
 .sidenav ul.navbar-nav li.dropdown > .nav-link {
   transition: all 0.2s ease-in-out;
   font-weight: 900;
+  position: relative;
 }
 @media (prefers-reduced-motion: reduce) {
   .sidenav ul.navbar-nav li.dropdown > .nav-link {
@@ -26936,8 +26934,12 @@ footer .links .row > div a {
   }
 }
 .sidenav ul.navbar-nav li.dropdown > .nav-link:after {
-  font-family: "Font Awesome 6 Pro";
+  position: absolute;
+  top: 50%;
+  transform: translate(0, -50%);
   content: "\f107";
+  font-family: "Font Awesome 6 Pro";
+  right: 0;
 }
 .sidenav ul.navbar-nav li.dropdown > .nav-link[aria-expanded=true]:after {
   content: "\f106";
@@ -26976,6 +26978,9 @@ footer .links .row > div a {
   font-size: 1.5rem;
   padding-right: 0.75rem;
 }
+.sidenav ul.navbar-nav .nav-link span {
+  transition: transform 0.3s linear, opacity 0.3s linear;
+}
 .sidenav hr {
   background-image: linear-gradient(to right, rgba(255, 255, 255, 0), white, rgba(255, 255, 255, 0));
 }
@@ -26984,17 +26989,47 @@ footer .links .row > div a {
   .sidenav {
     display: block;
     font-weight: 200;
-    z-index: 9999;
-  }
-  .sidenav:hover {
     width: 260px;
+    z-index: 9999;
   }
   .sidenav .main-panel {
     width: calc(100% - 80px);
   }
+  body.admin:not(.lock-sidebar) .sidenav {
+    width: 65px;
+  }
+  body.admin:not(.lock-sidebar) .sidenav .navbar-brand svg {
+    max-width: 200px;
+  }
+  body.admin:not(.lock-sidebar) .sidenav .navbar-brand svg .letters, body.admin:not(.lock-sidebar) .sidenav .nav-link span, body.admin:not(.lock-sidebar) .sidenav .dropdownable-link:after {
+    transform: translate3d(-25px, 0, 0);
+    opacity: 0;
+  }
+  body.admin:not(.lock-sidebar) .sidenav:hover {
+    width: 260px;
+  }
+  body.admin:not(.lock-sidebar) .sidenav:hover .navbar-brand svg .letters, body.admin:not(.lock-sidebar) .sidenav:hover .nav-link span, body.admin:not(.lock-sidebar) .sidenav:hover .dropdownable-link:after {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+body.admin {
+  background-color: var(--wa-gray-200);
+}
+body.admin #navbar-header {
+  background-color: transparent;
+}
+body.admin #navbar-header .container {
+  max-width: none;
+}
+body.admin .navbar.user {
+  opacity: 0;
+}
+body.admin #main:not(.lock-sidebar) {
+  margin-left: 260px;
 }
 body.admin #main {
-  margin-left: 260px;
+  margin-left: 65px;
   padding-left: 2rem;
   padding-right: 2rem;
 }
@@ -27013,16 +27048,6 @@ body.admin #main .layout-item:not(:last-child) {
 body.admin #main form.d-flex {
   flex-direction: column;
   justify-content: space-between;
-}
-
-body.admin {
-  background-color: var(--wa-gray-200);
-}
-body.admin #navbar-header {
-  background-color: transparent;
-}
-body.admin #navbar-header .container {
-  max-width: none;
 }
 
 /*# sourceMappingURL=admin.css.map */

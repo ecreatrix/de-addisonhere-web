@@ -13,24 +13,24 @@
             <div class="links-container" id="navbar-dd47e21793c3e4493d24a10e132c93db">
                 <ul class="navbar-nav">
                     <li class="nav-item dropdown dashboard">
-                        <a class="nav-link dropdownanable-link" role="button" data-bs-target="#admin-overview" aria-expanded="true"><span><i class="fa-solid fa-grid-horizontal"></i>Dashboard</span></a>
+                        <a class="nav-link dropdownable-link" role="button" data-bs-target="#admin-overview" aria-expanded="true"><i class="fa-solid fa-grid-horizontal"></i><span>Dashboard</span></a>
                         <div id="submenu-dashboard" class="submenu dashboard collapse show" style=""><ul class="navbar-nav">
                             <li class="nav-item dropdown-item profile">
-                                <a class="nav-link dropdown-link collapsed" data-bs-target="#admin-profile"><span><i class="fa-solid fa-circle-user" ></i>Profile</span></a>
+                                <a class="nav-link dropdown-link collapsed" data-bs-target="#admin-profile"><i class="fa-solid fa-circle-user" ></i><span>Profile</span></a>
                             </li>
                             <li class="nav-item dropdown-item settings">
-                                <a class="nav-link dropdown-link collapsed" data-bs-target="#admin-settings"><span><i class="fa-solid fa-gear" ></i>Settings</span></a>
+                                <a class="nav-link dropdown-link collapsed" data-bs-target="#admin-settings"><i class="fa-solid fa-gear" ></i><span>Settings</span></a>
                             </li>
                             <li class="nav-item dropdown-item log-out">
-                                <a class="nav-link dropdown-link collapsed" data-bs-target="#logout"><span><i class="fa-solid fa-arrow-right-from-bracket"></i>Log Out</span></a>
+                                <a class="nav-link dropdown-link collapsed" data-bs-target="#logout"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Log Out</span></a>
                             </li>
                         </ul></div>
                     </li>
                     <li class="nav-item messages">
-                        <a class="nav-link collapsed" data-bs-target="#admin-messages"><span><i class="fa-solid fa-comment"></i>Messages</span></a>
+                        <a class="nav-link collapsed" data-bs-target="#admin-messages"><i class="fa-solid fa-comment"></i><span>Messages</span></a>
                     </li>
                     <li class="nav-item calendar">
-                        <a class="nav-link collapsed" data-bs-target="#admin-calendar"><span><i class="fa-solid fa-calendar"></i>Calendar</span></a>
+                        <a class="nav-link collapsed" data-bs-target="#admin-calendar"><i class="fa-solid fa-calendar"></i><span>Calendar</span></a>
                     </li>
                 </ul>
 
@@ -60,7 +60,7 @@
                       parent,
                     })
 
-                if( classes.contains( 'dropdownanable-link' ) ) {
+                if( classes.contains( 'dropdownable-link' ) ) {
                     // Opens submenu in sidebar
                     new bootstrap.Collapse('#submenu-dashboard', {
                       show: true,
