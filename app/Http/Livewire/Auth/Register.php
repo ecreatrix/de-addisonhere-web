@@ -85,10 +85,10 @@ class Register extends Component {
             'password'   => Hash::make( $data['password'] ),
         ];
 
-        clock( $data );
+        //clock( $data );
 
         $user = \App\Models\User::create( $user_info );
-        clock( $user );
+        //clock( $user );
 
         if ( $user ) {
             if ( 'tutor' === $data['category'] ) {
@@ -96,7 +96,7 @@ class Register extends Component {
             } else {
                 $submodel = \App\Models\Tutee::create( ['user_id' => $user->id] );
             }
-            clock( $submodel );
+            //clock( $submodel );
 
             session()->flash( 'message', 'Registration successful.' );
         } else {

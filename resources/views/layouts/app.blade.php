@@ -15,7 +15,6 @@
 			@livewireStyles
 
 			@if ( $__env->yieldContent( 'admin' ) ) 
-				<link href="{{ asset('/styles/admin.css.map') }}" rel="stylesheet" crossorigin="anonymous">
 				<link href="{{ asset('/styles/admin.css') }}" rel="stylesheet" crossorigin="anonymous">
 
 				<link rel="shortcut icon" href="{{ mix('/images/favicon-admin.png') }}">
@@ -23,7 +22,7 @@
 				<!-- Material Icons -->
 				<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
 			@else
-				<link href="{{ asset('/styles/app.min.css') }}" rel="stylesheet" crossorigin="anonymous">
+				<link href="{{ asset('/styles/app.css') }}" rel="stylesheet" crossorigin="anonymous">
 
 				<link rel="shortcut icon" href="{{ mix('/images/favicon.png') }}">
 			@endif

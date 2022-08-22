@@ -40,7 +40,6 @@ class ResetPassword extends Component {
 
         $status = Password::tokenExists( $user, $credentials['token'] );
 
-        clock( $credentials );
         if ( $status ) {
             $user->password = Hash::make( $credentials['password'] );
             //$user->password = $credentials['password'];
