@@ -2,23 +2,18 @@
 
 namespace App\Models;
 
+use App\Models\Admin;
 use App\Models\Tutee;
 use App\Models\Tutor;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Database\Eloquent\Model;
 
-class Account extends Pivot {
+class Message extends Model {
     use HasFactory;
 
-    public $table = "accounts";
-
-    protected $fillable = [
-        'tutor_id',
-        'tutee_id',
-        'cost',
-        'date',
-        'status',
-    ];
+    public function admin() {
+        return $this->belongsTo( Admin::class, 'admin_id', 'id' );
+    }
 
     public function tutee() {
         return $this->belongsTo( Tutee::class, 'tutee_id', 'id' );

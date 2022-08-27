@@ -82,7 +82,8 @@ class Profile extends Component {
     }
 
     public function profile() {
-        $user      = Auth::user();
+        $user = Auth::user();
+
         $validator = Validator::make( [
             'firstName'  => $this->firstName,
             'lastName'   => $this->lastName,
@@ -111,6 +112,7 @@ class Profile extends Component {
             session()->flash( 'alert-profile', 'Please fix above errors and try again.' );
             throw new ValidationException( $validator );
         }
+
         $this->resetErrorBag();
 
         $data = $validator->validate();

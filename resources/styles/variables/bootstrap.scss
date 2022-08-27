@@ -25,6 +25,7 @@ $theme-colors: (
   "success": $green,
 	"black": $black,
 	"gray-500": $gray-500,
+  "gray-200": $gray-200,
   "gray-100": $gray-100,
 );
 
@@ -36,26 +37,26 @@ $primary-gradient-state: darken($primary, .10);
 $secondary-gradient: $secondary;
 $secondary-gradient-state: darken($secondary, .10);
 
-$info-gradient:               #49a3f1 !default;
-$info-gradient-state:         #1A73E8 !default;
+$info-gradient:               #49a3f1;
+$info-gradient-state:         #1A73E8;
 
-$success-gradient:            #66BB6A !default;
-$success-gradient-state:      #43A047 !default;
+$success-gradient:            #66BB6A;
+$success-gradient-state:      #43A047;
 
-$danger-gradient:             #EF5350 !default;
-$danger-gradient-state:       #E53935 !default;
+$danger-gradient:             #EF5350;
+$danger-gradient-state:       #E53935;
 
-$warning-gradient:            #FFA726 !default;
-$warning-gradient-state:      #FB8C00 !default;
+$warning-gradient:            #FFA726;
+$warning-gradient-state:      #FB8C00;
 
-$dark-gradient:               #42424a !default;
-$dark-gradient-state:         #191919 !default;
+$dark-gradient:               #42424a;
+$dark-gradient-state:         #191919;
 
-$light-gradient:              #EBEFF4 !default;
-$light-gradient-state:        #CED4DA !default;
+$light-gradient:              #EBEFF4;
+$light-gradient-state:        #CED4DA;
 
-$dark-gradient-dark:          #323a54 !default;
-$dark-gradient-state-dark:    #1a2035 !default;
+$dark-gradient-dark:          #323a54;
+$dark-gradient-state-dark:    #1a2035;
 
 
 $theme-gradient-colors: (
@@ -117,12 +118,24 @@ $btn-hover-bg-shade-amount: 40%;
 $btn-hover-bg-tint-amount: 50%;
 
 // Utilities
+$font-sizes: (
+  1: $h1-font-size,
+  2: $h2-font-size,
+  3: $h3-font-size,
+  4: $h4-font-size,
+  5: $h5-font-size,
+  6: $h6-font-size,
+  'sm': $font-size-sm
+);
+
 $theme-colors-rgb: map-loop($theme-colors, to-rgb, "$value");
 $utilities-colors: $theme-colors-rgb;
 
 $utilities-text: map-merge(
   $utilities-colors,
   (
+    "black": to-rgb($black),
+    "white": to-rgb($white),
     "body": to-rgb($body-color)
   )
 );
@@ -131,10 +144,20 @@ $utilities-text-colors: map-loop($utilities-text, rgba-css-var, "$key", "text");
 $utilities-bg: map-merge(
   $utilities-colors,
   (
+    "black": to-rgb($black),
+    "white": to-rgb($white),
     "body": to-rgb($body-bg)
   )
 );
 $utilities-bg-colors: map-loop($utilities-bg, rgba-css-var, "$key", "bg");
+
+$utilities-border: map-merge(
+  $utilities-colors,
+  (
+    "white": to-rgb($white)
+  )
+);
+$utilities-border-colors: map-loop($utilities-border, rgba-css-var, "$key", "border");
 
 $utilities: (
   "background-color": (
@@ -148,6 +171,17 @@ $utilities: (
       (
         "transparent": transparent
       )
+    )
+  ),
+  "bg-opacity": (
+    css-var: true,
+    class: bg-opacity,
+    values: (
+      10: .1,
+      25: .25,
+      50: .5,
+      75: .75,
+      100: 1
     )
   ),
   "color": (
@@ -386,6 +420,75 @@ $utilities: (
     property: padding-left,
     class: ps,
     values: $spacers
+  ),
+  "border": (
+    property: border,
+    values: (
+      null: var(--#{$prefix}border-width) var(--#{$prefix}border-style) var(--#{$prefix}border-color),
+      0: 0,
+    )
+  ),
+  "border-color": (
+    property: border-color,
+    class: border,
+    local-vars: (
+      "border-opacity": 1
+    ),
+    values: $utilities-border-colors
+  ),
+  "border-width": (
+    css-var: true,
+    css-variable-name: border-width,
+    class: border,
+    values: $border-widths
+  ),
+  "border-opacity": (
+    css-var: true,
+    class: border-opacity,
+    values: (
+      10: .1,
+      25: .25,
+      50: .5,
+      75: .75,
+      100: 1
+    )
+  ),
+  "rounded": (
+    property: border-radius,
+    class: rounded,
+    values: (
+      null: var(--#{$prefix}border-radius),
+      0: 0,
+      1: var(--#{$prefix}border-radius-sm),
+      2: var(--#{$prefix}border-radius),
+      3: var(--#{$prefix}border-radius-lg),
+      4: var(--#{$prefix}border-radius-xl),
+      5: var(--#{$prefix}border-radius-2xl),
+      circle: 50%,
+      pill: var(--#{$prefix}border-radius-pill)
+    )
+  ),
+  "shadow": (
+    property: box-shadow,
+    class: shadow,
+    values: (
+      null: $box-shadow,
+      sm: $box-shadow-sm,
+      lg: $box-shadow-lg,
+      none: none,
+    )
+  ),
+  "cursor": (
+    property: cursor,
+    class: cursor,
+    responsive: true,
+    values: auto pointer grab,
+  ),
+  "font-size": (
+    rfs: true,
+    property: font-size,
+    class: fs,
+    values: $font-sizes
   ),
 );
 

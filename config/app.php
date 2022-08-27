@@ -54,7 +54,7 @@ return [
     |
      */
 
-    'url'             => env( 'APP_URL', 'http://localhost' ),
+    'url'             => env( 'APP_URL', 'http://addisonhere.ca' ),
 
     'asset_url'       => env( 'ASSET_URL' ),
 
@@ -69,7 +69,7 @@ return [
     |
      */
 
-    'timezone'        => 'UTC',
+    'timezone'        => 'America/Toronto',
 
     /*
     |--------------------------------------------------------------------------
@@ -195,6 +195,7 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
 
+        //\Wa\LivewireCalendar\LivewireCalendarServiceProvider::class,
     ],
 
     /*
@@ -210,8 +211,9 @@ return [
 
     'aliases'         => Facade::defaultAliases()->merge( [
         // 'ExampleClass' => App\Example\ExampleClass::class,
-        'Str'       => Illuminate\Support\Str::class,
-        'Clockwork' => Clockwork\Support\Laravel\Facade::class,
+        'Str'              => Illuminate\Support\Str::class,
+        'Clockwork'        => Clockwork\Support\Laravel\Facade::class,
+        "LivewireCalendar" => \Wa\LivewireCalendar\LivewireCalendarFacade::class,
     ] )->toArray(),
 
 ];

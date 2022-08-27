@@ -4,14 +4,14 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateAccountsTable extends Migration {
+class CreateLessonsTable extends Migration {
     /**
      * Reverse the migrations.
      *
      * @return void
      */
     public function down() {
-        Schema::dropIfExists( 'accounts' );
+        Schema::dropIfExists( 'lessons' );
     }
 
     /**
@@ -20,23 +20,24 @@ class CreateAccountsTable extends Migration {
      * @return void
      */
     public function up() {
-        Schema::create( 'accounts', function ( Blueprint $table ) {
+        Schema::create( 'lessons', function ( Blueprint $table ) {
             $table->id();
             $table->timestamps();
 
             $table->foreignId( 'tutor_id' )
-                  ->references( 'id' )->on( 'tutors' )
+                  ->references( 'id' )->on( 'users' )
                   ->onUpdate( 'cascade' )
                   ->onDelete( 'cascade' );
 
             $table->foreignId( 'tutee_id' )
-                  ->references( 'id' )->on( 'tutees' )
+                  ->references( 'id' )->on( 'users' )
                   ->onUpdate( 'cascade' )
                   ->onDelete( 'cascade' );
 
-            $table->dateTime( 'date' )->nullable();
+            $table->dateTime( 'timeslot' )->nullable();
             $table->integer( 'cost' )->nullable();
             $table->string( 'status' )->nullable();
+            $table->longText( 'description' )->nullable();
         } );
     }
 };

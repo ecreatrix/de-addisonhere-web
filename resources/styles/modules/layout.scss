@@ -261,6 +261,14 @@ footer {
 		.copyright {
 			text-transform: uppercase;
 		}
+
+		path {
+			fill: var( --#{ $prefix }white );
+		}
+
+		.addison path {
+			fill: var( --#{ $prefix }black );
+		}
 	}
 
 	.links {

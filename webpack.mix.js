@@ -4,7 +4,8 @@ require( 'laravel-mix-stylelint' );
 
 mix
     .sourceMaps()
-    .js( 'resources/scripts/app.jsx', 'public/scripts').react();
+    .js( 'resources/scripts/app.jsx', 'public/scripts').react()
+    .js( 'resources/scripts/admin.jsx', 'public/scripts').react();
 
 mix
     .options( {

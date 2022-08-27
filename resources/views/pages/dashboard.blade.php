@@ -33,8 +33,8 @@
                                 </li>
                             </ul></div>
                         </li>
-                        <li class="nav-item accounts">
-                            <a class="nav-link collapsed" data-bs-target="#admin-accounts"><i class="fa-solid fa-receipt"></i><span>Accounts</span></a>
+                        <li class="nav-item lessons">
+                            <a class="nav-link collapsed" data-bs-target="#admin-lessons"><i class="fa-solid fa-receipt"></i><span>Lessons</span></a>
                         </li>
                         <li class="nav-item calendar">
                             <a class="nav-link collapsed" data-bs-target="#admin-calendar"><i class="fa-solid fa-calendar"></i><span>Calendar</span></a>
@@ -52,63 +52,7 @@
     @livewire('dashboard.overview')
     @livewire('dashboard.profile')
     @livewire('dashboard.settings')
-    @livewire('dashboard.accounts')
-    @livewire('dashboard.messages')
+    @livewire('dashboard.lessons')
     @livewire('dashboard.calendar')
-
-    <script> 
-        // Only allow currently closed sections to be clickable
-        function handleClick(ev) {
-            var classes = this.classList
-            var target = this.getAttribute('data-bs-target')
-
-            if( classes.contains( 'collapsed' ) ) {
-                var parent = '#adminContent'
-
-                document.querySelectorAll( '.nav-link:not(.collapsed)' ).forEach( el=>el.classList.add( 'collapsed' ) )
-                this.classList.remove('collapsed')
-                    new bootstrap.Collapse(target, {
-                      toggle: true,
-                      parent,
-                    })
-
-                if( classes.contains( 'dropdownable-link' ) ) {
-                    // Opens submenu in sidebar
-                    new bootstrap.Collapse('#submenu-dashboard', {
-                      show: true,
-                    })
-                } else if( classes.contains( 'dropdown-link' ) ) {
-                    // From submenu
-                    //console.log('dropdown')
-
-                    //parent = false
-                    //target = '#submenu-dashboard'
-
-                    //new bootstrap.Collapse('#submenu-dashboard', {
-                    //  open: true,
-                    //})
-                    new bootstrap.Collapse('#submenu-dashboard', {
-                      show: true,
-                    })
-                } else {
-                }
-            }
-        }
-        
-        window.onload = function() {
-            var notCollapsed = document.querySelectorAll( '.nav-link:not(.collapsed)' )
-            var dropdown = document.querySelectorAll( '.dropdown-item .nav-link:not(.collapsed)' )
-            //console.log(notCollapsed)
-            //console.log(dropdown)
-
-            Array.prototype.forEach.call(document.querySelectorAll( '.nav-link' ), function(elem) { 
-                elem.onclick = handleClick; 
-            });
-
-            document.querySelectorAll( '.dropdown-item .nav-link:not(.collapsed)' ).forEach.call(dropdown, function(elem) { 
-                //elem.onclick = handleClick; 
-            });
-        }
-    </script>
 </div>
 @stop

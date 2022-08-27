@@ -1,13 +1,52 @@
 <?php
 
 namespace App\Http\Livewire\Dashboard;
-
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 
-class Settings extends Component
-{
-    public function render()
-    {
-        return view('livewire.dashboard.settings');
+class Settings extends Component {
+    public $weekStart = '';
+
+    protected $messages = [
+        'weekStart.required' => 'Please select a day.',
+    ];
+
+    public function mount() {
+        $user            = Auth::user();
+        $this->weekStart = $user->opt_calendar_start;
+    }
+
+    public function render() {
+        return view( 'livewire.dashboard.settings' );
+    }
+
+    public function settings() {
+        $user      = Auth::user();
+        $validator = Validator::make( [
+            'weekStart' => $this->weekStart,
+        ], [
+            'weekStart' => ['required', 'not_in:' . 'false'],
+        ] );
+
+        if ( $validator->fails() ) {
+            session()->flash( 'alert-settings', 'Please fix above errors and try again.' );
+            throw new ValidationException( $validator );
+        }
+        $this->resetErrorBag();
+
+        $data = $validator->validate();
+
+        $user->opt_calendar_start = $data['weekStart'];
+
+        $saved = $user->save();
+
+        if ( $saved ) {
+            $this->emitTo( 'dashboard.calendar', 'refreshCalendar' );
+            return session()->flash( 'message-settings', 'Update successful.' );
+        }
+
+        session()->flash( 'alert-settings', 'Update unsuccessful, please get in touch for help.' );
     }
 }

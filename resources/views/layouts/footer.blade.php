@@ -1,7 +1,7 @@
 <footer class="footer mt-auto"><div class="container">
     <div class="row">
         <div class="brand">
-            <x-icon-AddisonHere-horizontal-reversed-black/>
+            <x-icon-logo-horizontal />
 
             <span class="copyright">&copy; {{ date('Y') }} {{ str_replace(' ', '', env('APP_NAME', '') ) }}</span>
         </div>

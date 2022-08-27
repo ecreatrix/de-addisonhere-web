@@ -1,4 +1,4 @@
-<div id="admin-profile" class="collapse @if(session()->has('message-profile') || session()->has('message-password') || session()->has('alert-profile') || session()->has('alert-password')) show @endif">
+<div id="admin-profile" class="collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'profile')) show @endif">
 
     <div class="layout-item">
         <h4>Profile</h4>

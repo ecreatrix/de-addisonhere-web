@@ -87,7 +87,9 @@ class Register extends Component {
 
         //clock( $data );
 
-        $user = \App\Models\User::create( $user_info );
+        $user                     = \App\Models\User::create( $user_info );
+        $user->set_calendar_start = 'Mon';
+
         //clock( $user );
 
         if ( $user ) {

@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use App\Models\Account;
 use App\Models\Admin;
+use App\Models\Lesson;
 use App\Models\Tutee;
 use App\Models\Tutor;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -52,16 +52,6 @@ class User extends Authenticatable {
         'remember_token',
     ];
 
-    public function accounts() {
-        if ( $this->is_admin() ) {
-            return Account::all();
-        } else if ( $this->is_tutor() ) {
-            return $this->tutor->tutees;
-        } else if ( $this->is_tutee() ) {
-            return $this->tutee->tutors;
-        }
-    }
-
     public function admin() {
         return $this->hasOne( Admin::class );
     }
@@ -80,6 +70,26 @@ class User extends Authenticatable {
 
     public function is_tutor() {
         return $this->tutor()->exists();
+    }
+
+    public function lessons() {
+        if ( $this->is_admin() ) {
+            return Lesson::all();
+        } else if ( $this->is_tutor() ) {
+            return $this->tutor->tutees;
+        } else if ( $this->is_tutee() ) {
+            return $this->tutee->tutors;
+        }
+    }
+
+    public function messages() {
+        if ( $this->is_admin() ) {
+            return Message::all();
+        } else if ( $this->is_tutor() ) {
+            return $this->tutor->messages;
+        } else if ( $this->is_tutee() ) {
+            return $this->tutee->messages;
+        }
     }
 
     public function tutee() {

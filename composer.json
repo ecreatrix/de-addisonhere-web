@@ -8,6 +8,9 @@
 		{
 			"type": "vcs",
 			"url": "ssh://git@bitbucket.org/ecreatrix/larastrap.git"
+		},{
+			"type": "vcs",
+			"url": "ssh://git@bitbucket.org/ecreatrix/laracalendar.git"
 		}
 	],
 	"require": {
@@ -21,6 +24,7 @@
 		"laravel/sanctum": "^2.14.1",
 		"laravel/tinker": "^2.7",
 		"livewire/livewire": "^2.10",
+		"wa/laracalendar": "dev-master",
 		"wa/larastrap": "dev-master"
 	},
 	"require-dev": {
@@ -34,6 +38,7 @@
 	},
 	"autoload": {
 		"psr-4": {
+			"Wa\\": "wa/",
 			"App\\": "app/",
 			"Database\\Factories\\": "database/factories/",
 			"Database\\Seeders\\": "database/seeders/"
@@ -47,7 +52,8 @@
 	"scripts": {
 		"post-autoload-dump": [
 			"Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-			"@php artisan package:discover --ansi"
+			"@php artisan package:discover --ansi",
+            "@php artisan vendor:publish --force --tag=livewire:assets --ansi"
 		],
 		"post-update-cmd": [
 			"@php artisan vendor:publish --tag=laravel-assets --ansi --force"

@@ -49,11 +49,19 @@
 			@if ( !$__env->yieldContent( 'admin' ) ) 
 				@include('layouts.footer')
 				<script src="https://kit.fontawesome.com/5ef88b4d32.js" type="text/javascript"></script>
+
+				<script src="{{ mix('/scripts/app.js') }}" defer></script>
 			@endif
 
 			@livewireScripts
+
+			@if ( $__env->yieldContent( 'admin' ) ) 
+				@livewireCalendarScripts
+				
+				<script src="{{ mix('/scripts/admin.js') }}" defer></script>
+			@endif
+
 			<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-			<script src="{{ mix('/scripts/app.js') }}" defer></script>
 			<script src="{{ mix('/scripts/library/bootstrap.bundle.min.js') }}" defer></script>
 			<!-- <script src="{{ mix('/scripts/library/bootstrap.min.js') }}" defer></script> -->
 			
