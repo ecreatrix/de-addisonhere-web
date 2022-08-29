@@ -28139,8 +28139,15 @@ body.admin {
   }
 }
 
+.nav-item.messages {
+  display: none;
+}
+
 #admin-lessons .btn-group {
   text-align: right;
+}
+#admin-lessons .btn-group .dropdown-menu {
+  background-color: var(--wa-gray-200);
 }
 #admin-lessons .btn-group .dropdown-item:not(.collapsed) {
   display: none;

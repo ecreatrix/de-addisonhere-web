@@ -2,6 +2,10 @@
     <div class="layout-item">
         <h4>Home</h4>
 
+        <h6>Welcome, {{ Illuminate\Support\Facades\Auth::user()->full_name(); }}!</h6>
+
+        [Put in stats/general information]
+
         <x-form-alert tag="h6" alert="alert-overview" />
         <x-form-message tag="h6" message="message-overview" />
     </div>

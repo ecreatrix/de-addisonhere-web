@@ -92,9 +92,9 @@ class User extends Authenticatable {
         if ( $this->is_admin() ) {
             return Lesson::all();
         } else if ( $this->is_tutor() ) {
-            return $this->tutor->tutees;
+            return $this->tutor->lessons;
         } else if ( $this->is_tutee() ) {
-            return $this->tutee->tutors;
+            return $this->tutee->lessons;
         }
     }
 

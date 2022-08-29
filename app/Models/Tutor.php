@@ -16,8 +16,8 @@ class Tutor extends Model {
         'user_id',
     ];
 
-    public function tutees() {
-        return $this->belongsToMany( Tutee::class, 'lessons' )->withPivot( 'id', 'cost', 'timeslot', 'status', 'description' )->with( ['user:id,firstName,lastName'] );
+    public function lessons() {
+        return $this->hasMany( Lesson::class, 'tutor_id', 'id' );
     }
 
     public function user() {

@@ -67,11 +67,11 @@ class UserFactory extends Factory {
     public function testTutee() {
         return $this->state( function ( array $attributes ) {
             return [
-                'username'  => 'testTutee',
-                'firstName' => 'Tutee',
-                'lastName'  => 'Tester',
-                'email'     => 'tutee@test.ca',
-                'password'  => '$2y$10$a0e9bx5D01AZllscZyKdCOoWpGFDpTIWsZGltSbvADb7GG4DZnoCu', // password
+                'username' => 'testTutee',
+                                                                                              //'firstName' => 'Tutee',
+                                                                                              //'lastName'  => 'Tester',
+                                                                                              //'email'     => 'tutee@test.ca',
+                'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
             ];
         } );
     }
@@ -79,11 +79,11 @@ class UserFactory extends Factory {
     public function testTutor() {
         return $this->state( function ( array $attributes ) {
             return [
-                'username'  => 'testTutor',
-                'firstName' => 'Tutor',
-                'lastName'  => 'Tester',
-                'email'     => 'tutor@test.ca',
-                'password'  => '$2y$10$a0e9bx5D01AZllscZyKdCOoWpGFDpTIWsZGltSbvADb7GG4DZnoCu', // password
+                'username' => 'testTutor',
+                                                                                              //'firstName' => 'Tutor',
+                                                                                              //'lastName'  => 'Tester',
+                                                                                              //'email'     => 'tutor@test.ca',
+                'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
             ];
         } );
     }

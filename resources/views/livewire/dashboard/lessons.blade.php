@@ -36,11 +36,11 @@
                                     <div class="accordion-body">
 
                                         @foreach ( $user['items'] as $item )
-                                            <div class="single row status-{{ $item['info']['pivot']['status'] }}">
+                                            <div class="single row status-{{ $item['info']['status'] }}">
                                                 <div class="d-none num col-1">{{ $item['i'] }}</div>
-                                                <div class="date col-3">{{ date( 'd/m/Y', strtotime( $item['info']['pivot']['timeslot'] ) ) }}</div>
-                                                <div class="cost col-2">${{ $item['info']['pivot']['cost'] }}</div>
-                                                <div class="status col-3">{{ Illuminate\Support\Str::replace( '-', ' ', Illuminate\Support\Str::title( $item['info']['pivot']['status'] ) ) }}</div>
+                                                <div class="date col-3">{{ date( 'd/m/Y', strtotime( $item['info']['timeslot'] ) ) }}</div>
+                                                <div class="cost col-2">${{ $item['info']['cost'] }}</div>
+                                                <div class="status col-3">{{ Illuminate\Support\Str::replace( '-', ' ', Illuminate\Support\Str::title( $item['info']['status'] ) ) }}</div>
                                                 <div class="d-none icon col-1"><i class="fa-solid fa-ellipsis-vertical"></i></div>
                                             </div class="single">
                                         @endforeach
@@ -65,28 +65,28 @@
                     </div>
 
                     <div class="accordion" id="accordionLessons-{{ $status_block['camel'] }}">
-                        @foreach ( $status_block['users'] as $user_id => $user )
-                            <div class="accordion-item">
-                                <h2 class="accordion-header" id="lessons-heading-{{ $status_block['camel']  }}">
-                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#lessons-collapse-{{ $status_block['camel']  }}" aria-expanded="true" aria-controls="lessons-collapse-{{ $status_block['camel']  }}">
-                                        {{ $status_block['name'] }}
-                                    </button>
-                                </h2>
-                                <div id="lessons-collapse-{{ $status_block['camel'] }}" class="accordion-collapse collapse" aria-labelledby="lessons-heading-{{ $status_block['camel']  }}">
-                                    <div class="accordion-body">
-
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="lessons-heading-{{ $status_block['camel']  }}">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#lessons-collapse-{{ $status_block['camel']  }}" aria-expanded="true" aria-controls="lessons-collapse-{{ $status_block['camel']  }}">
+                                    {{ $status_block['name'] }}
+                                </button>
+                            </h2>
+                        
+                            <div id="lessons-collapse-{{ $status_block['camel'] }}" class="accordion-collapse collapse" aria-labelledby="lessons-heading-{{ $status_block['camel']  }}">
+                                <div class="accordion-body">
+                                    @foreach ( $status_block['users'] as $user_id => $user )
                                         @foreach ( $user['items'] as $item )
                                             <div class="single row status-{{ $status_block['slug'] }} user-{{ $user_id }}">
                                                 <div class="name col-3">{{ $user['name'] }}</div>
-                                                <div class="date col-3">{{ date( 'd/m/Y', strtotime( $item['pivot']['timeslot'] ) ) }}</div>
-                                                <div class="cost col-2">${{ $item['pivot']['cost'] }}</div>
+                                                <div class="date col-3">{{ date( 'd/m/Y', strtotime( $item['timeslot'] ) ) }}</div>
+                                                <div class="cost col-2">${{ $item['cost'] }}</div>
                                                 <div class="d-none icon col-1"><i class="fa-solid fa-ellipsis-vertical"></i></div>
                                             </div class="single">
                                         @endforeach
-                                    </div>
+                                    @endforeach
                                 </div>
                             </div>
-                        @endforeach
+                        </div>
                     </div>
                 </div>
             @endforeach

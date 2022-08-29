@@ -30,13 +30,18 @@ class Lessons extends Component {
         $previous_date   = '';
         $previous_status = '';
 
+        //clock( $lessons_array );
         foreach ( $lessons_array as $lesson ) {
             $i++;
-            $id            = $lesson['user_id'];
-            $date          = $lesson->pivot->timeslot;
-            $status        = $lesson->pivot->status;
+            $date          = $lesson->timeslot;
+            $status        = $lesson->status();
             $current_month = date( 'm, Y', strtotime( $date ) );
             $lesson_array  = $lesson->toArray();
+
+            $lesson_user = $lesson->lesson_user();
+
+            $user_id   = $lesson_user->id;
+            $user_name = $lesson_user->full_name();
 
             if ( $previous_date !== $current_month ) {
                 //New month
@@ -45,8 +50,8 @@ class Lessons extends Component {
 
                 $previous_date = $current_month;
 
-                $this->lessons_by_date[$set_by_date]['timeslot']           = date( 'F, Y', strtotime( $date ) );
-                $this->lessons_by_date[$set_by_date]['users'][$id]['name'] = $lesson->user->full_name();
+                $this->lessons_by_date[$set_by_date]['timeslot']                = date( 'F, Y', strtotime( $date ) );
+                $this->lessons_by_date[$set_by_date]['users'][$user_id]['name'] = $lesson_user->full_name();
             }
 
             //clock( $previous_status . ' ' . $status );
@@ -60,29 +65,30 @@ class Lessons extends Component {
             $this->lessons_by_status[$status]['name']  = Str::replace( '-', ' ', Str::title( $status ) );
             //}
 
-            if ( $previous_id !== $id ) {
+            if ( $previous_id !== $user_id ) {
                 //New user
-                $previous_id = $id;
+                $previous_id = $user_id;
                 $i           = 1;
 
-                $this->lessons_by_date[$set_by_date]['users'][$id]['name'] = $lesson->user->full_name();
+                $this->lessons_by_date[$set_by_date]['users'][$user_id]['name'] = $lesson_user->full_name();
             }
 
-            $this->lessons_by_date[$set_by_date]['users'][$id]['items'][strtotime( $date )] = [
+            $lesson_array['status'] = $status;
+
+            $this->lessons_by_date[$set_by_date]['users'][$user_id]['items'][strtotime( $date )] = [
                 'i'    => $i,
                 'info' => $lesson_array,
             ];
 
-            $this->lessons_by_status[$status]['users'][$id]['name']    = $lesson->user->full_name();
-            $this->lessons_by_status[$status]['users'][$id]['items'][] = $lesson_array;
+            $this->lessons_by_status[$status]['users'][$user_id]['name']    = $lesson_user->full_name();
+            $this->lessons_by_status[$status]['users'][$user_id]['items'][] = $lesson_array;
         }
 
-        krsort( $this->lessons_by_date );
+        ksort( $this->lessons_by_date );
         $this->lessons_by_date = array_values( $this->lessons_by_date );
 
         //clock( $this->lessons_by_status );
-        //ksort( $this->lessons_by_status );
-        clock( $this->lessons_by_status );
+        ksort( $this->lessons_by_status );
 
         $this->total_sets_by_date   = $set_no_by_date;
         $this->total_sets_by_status = $set_no_by_status;
@@ -91,39 +97,44 @@ class Lessons extends Component {
     public function nextSetByDate( $next ) {
         if ( $next <= $this->total_sets_by_date ) {
             $this->set_by_date = $next;
-            //clock( 'next: ' . $this->set_by_date );
 
             $this->previous_by_date = $this->set_by_date - 1;
             $this->next_by_date     = $this->set_by_date + 1;
+
         }
+        return session()->flash( 'updated-lessons', false );
     }
 
     public function nextSetByStatus( $next ) {
         if ( $next <= $this->total_sets_by_status ) {
             $this->set_by_status = $next;
-            //clock( 'next: ' . $this->set_by_date );
 
             $this->previous_by_date = $this->set_by_date - 1;
             $this->next_by_date     = $this->set_by_date + 1;
         }
+        return session()->flash( 'updated-lessons', false );
     }
 
     public function previousSetByDate( $previous ) {
-        if ( $previous > 0 ) {
+        if ( $previous >= 0 ) {
             $this->set_by_date = $previous;
 
             $this->previous_by_date = $this->set_by_date - 1;
             $this->next_by_date     = $this->set_by_date + 1;
         }
+
+        clock( $previous . ' ' . $this->set_by_date );
+        return session()->flash( 'updated-lessons', false );
     }
 
     public function previousSetByStatus( $previous ) {
-        if ( $previous > 0 ) {
+        if ( $previous >= 0 ) {
             $this->set_by_status = $previous;
 
             $this->previous_by_date = $this->set_by_date - 1;
             $this->next_by_date     = $this->set_by_date + 1;
         }
+        return session()->flash( 'updated-lessons', false );
     }
 
     public function render() {

@@ -12,7 +12,8 @@ class LessonSeeder extends Seeder {
      * @return void
      */
     public function run() {
-        \App\Models\Lesson::factory( 75 )->create()->each( function ( $lesson ) {
-        } );
+        \App\Models\Lesson::factory( 75 )->create();
+        \App\Models\Lesson::factory( 5 )->testTutor()->create();
+        \App\Models\Lesson::factory( 5 )->testTutee()->create();
     }
 }

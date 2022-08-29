@@ -1,4 +1,4 @@
-<div id="admin-calendar" class="collapse   @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'calendar')) show @endif">
+<div id="admin-calendar" class="collapse  @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'calendar')) show @endif">
     <div class="layout-item">
         <h4>Calendar</h4>
         <x-form-alert tag="h6" alert="alert-calendar" />

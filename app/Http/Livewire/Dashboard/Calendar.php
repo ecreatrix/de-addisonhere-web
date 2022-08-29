@@ -16,12 +16,15 @@ class Calendar extends LivewireCalendar {
         $lessons_array = $user->lessons();
 
         $calendar_events = [];
+
         foreach ( $lessons_array as $key => $lesson ) {
+            $lesson_user = $lesson->lesson_user();
+
             $calendar_events[] = [
-                'id'          => $lesson->pivot->id,
-                'title'       => $lesson->user->full_name(),
-                'description' => $lesson->pivot->description,
-                'date'        => Carbon::create( $lesson->pivot->timeslot ),
+                'id'          => $lesson->id,
+                'title'       => $lesson_user->full_name(),
+                'description' => $lesson->description,
+                'date'        => Carbon::create( $lesson->timeslot ),
             ];
         }
 
@@ -80,7 +83,8 @@ class Calendar extends LivewireCalendar {
     public function onEventClick( $eventId ) {
         $lesson_item = Lesson::find( $eventId );
 
-        clock( $lesson_item );
+        //clock( $lesson_item );
+        return session()->flash( 'calendar-lessons', false );
     }
 
     public function onEventDropped( $eventId, $dateString, $year, $month, $day ) {
@@ -95,19 +99,16 @@ class Calendar extends LivewireCalendar {
             // Event happened in the past, can't be moved
             clock( $original_timeslot < Carbon::now() );
             $this->dispatchBrowserEvent( 'toast-added', ['eventId' => $eventId, 'toastId' => '#past-event'] );
-
-            return session()->flash( 'updated-calendar', false );
         } else if ( $new_timeslot < $now ) {
             // Future event happened trying to be moved to past, can't be moved
             $this->dispatchBrowserEvent( 'toast-added', ['eventId' => $eventId, 'toastId' => '#move-past'] );
-
-            return session()->flash( 'updated-calendar', false );
         } else {
             $lesson_item->timeslot = $new_timeslot;
             $lesson_item->save();
 
-            return session()->flash( 'updated-calendar', true );
         }
+
+        return session()->flash( 'updated-calendar', true );
 
         //$this->events();
 

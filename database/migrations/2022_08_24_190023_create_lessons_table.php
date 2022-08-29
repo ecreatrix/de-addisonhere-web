@@ -24,12 +24,12 @@ class CreateLessonsTable extends Migration {
             $table->id();
 
             $table->foreignId( 'tutor_id' )
-                  ->references( 'id' )->on( 'users' )
+                  ->references( 'id' )->on( 'tutors' )
                   ->onUpdate( 'cascade' )
                   ->onDelete( 'cascade' );
 
             $table->foreignId( 'tutee_id' )
-                  ->references( 'id' )->on( 'users' )
+                  ->references( 'id' )->on( 'tutees' )
                   ->onUpdate( 'cascade' )
                   ->onDelete( 'cascade' );
 

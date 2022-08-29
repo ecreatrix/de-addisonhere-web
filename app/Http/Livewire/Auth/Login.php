@@ -24,7 +24,7 @@ class Login extends Component {
             return view( 'livewire.auth.log-in' );
             //return view( 'auth.sign-up', ['message' => $this->message] );
         } else {
-            return view( 'pages.dashboard' );
+            return view( 'dashboard' );
         }
     }
 
@@ -35,12 +35,11 @@ class Login extends Component {
         ] );
 
         $attempt = Auth::attempt( $credentials, $this->remember );
-        clock( $attempt );
-        //session()->flush();
+
         if ( $attempt ) {
             $request->session()->regenerate();
 
-            return redirect()->intended( 'pages.dashboard' );
+            return redirect()->intended( 'dashboard' );
         }
 
         session()->flash( 'alert', 'Login unsuccessful, these credentials do not match our records.' );
