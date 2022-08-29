@@ -10,7 +10,9 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Auth;
 use Laravel\Sanctum\HasApiTokens;
+use Wa\Laramessage\Models\Message;
 
 class User extends Authenticatable {
     use HasApiTokens, HasFactory, Notifiable;
@@ -56,8 +58,22 @@ class User extends Authenticatable {
         return $this->hasOne( Admin::class );
     }
 
+    public function all_messages() {
+        clock( $this->received_messages );
+        //$received_messages = $this->received_messages;
+        //$sent_messages     = $this->sent_messages;
+
+        //return $received_messages->merge( $sent_messages )->unique();
+    }
+
     public function full_name() {
         return $this->firstName . ' ' . $this->lastName;
+    }
+
+    public function get_id() {
+        $user = Auth::user();
+
+        return $user->id;
     }
 
     public function is_admin() {
@@ -82,14 +98,16 @@ class User extends Authenticatable {
         }
     }
 
-    public function messages() {
-        if ( $this->is_admin() ) {
-            return Message::all();
-        } else if ( $this->is_tutor() ) {
-            return $this->tutor->messages;
-        } else if ( $this->is_tutee() ) {
-            return $this->tutee->messages;
-        }
+    public function received_messages() {
+        return $this->hasMany( Message::class, 'receiver_id' );
+    }
+
+    public function send_message_o( $recipient, $message, $subject ) {
+        //App\Http\Controllers\MessagingController;
+    }
+
+    public function sent_messages() {
+        return $this->hasMany( Message::class, 'sender_id' );
     }
 
     public function tutee() {

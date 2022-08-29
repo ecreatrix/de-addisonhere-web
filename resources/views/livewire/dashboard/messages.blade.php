@@ -22,5 +22,7 @@
                 @endforeach
             </div>
         </div>
+
+        { Form::select('recipient', $users) }}
     </div>
 </div>

@@ -14,18 +14,23 @@ class Messages extends Component {
     public $messages = [], $users = [];
 
     public function mount() {
-        $user           = Auth::user();
-        $messages_array = $user->messages();
+        return;
+        $user = Auth::user();
+        //clock( $user->id );
+        $messages_array = $user->all_messages();
+        //clock( $messages_array );
 
         foreach ( $messages_array as $message ) {
-            $id            = $message['user_id'];
-            $message_array = $message->toArray();
+            $id           = $message['user_id'];
+            $single_array = $message->toArray();
 
-            $this->messages[$id][] = $message_array;
+            clock( $message->all_users() );
+
+            $this->messages[$id][] = $single_array;
 
             $this->users[$id] = [
-                'id'   => $id,
-                'name' => $message->user->full_name(),
+                'id' => $id,
+                //'name' => $message->user->full_name(),
             ];
         }
 

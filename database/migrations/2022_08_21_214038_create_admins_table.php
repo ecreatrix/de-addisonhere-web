@@ -22,12 +22,13 @@ class CreateAdminsTable extends Migration {
     public function up() {
         Schema::create( 'admins', function ( Blueprint $table ) {
             $table->id();
-            $table->timestamps();
 
             $table->foreignId( 'user_id' )
                   ->references( 'id' )->on( 'users' )
                   ->onUpdate( 'cascade' )
                   ->onDelete( 'cascade' );
+
+            $table->timestamps();
         } );
     }
 };

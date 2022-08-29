@@ -82,7 +82,7 @@ class Lessons extends Component {
 
         //clock( $this->lessons_by_status );
         //ksort( $this->lessons_by_status );
-        //clock( $this->lessons_by_status );
+        clock( $this->lessons_by_status );
 
         $this->total_sets_by_date   = $set_no_by_date;
         $this->total_sets_by_status = $set_no_by_status;

@@ -17,7 +17,7 @@ class LessonFactory extends Factory {
         return [
             'tutor_id'    => \App\Models\User::inRandomOrder()->first()->id,
             'tutee_id'    => \App\Models\User::inRandomOrder()->first()->id,
-            'timeslot'    => $this->faker->dateTime(),
+            'timeslot'    => $this->faker->dateTimeBetween( '-3 months', '+ 2 months' ),
             'cost'        => $this->faker->numberBetween( 100, 800 ),
             'status'      => array_rand( ['payment-pending', 'booked', 'no-payment', 'payment-received'] ),
             'description' => $this->faker->sentence(),

@@ -15,11 +15,9 @@ class MessageFactory extends Factory {
      */
     public function definition() {
         return [
-            'sender_id'   => \App\Models\User::inRandomOrder()->first()->id,
-            'receiver_id' => \App\Models\User::inRandomOrder()->first()->id,
-            'replied'     => $this->faker->dateTime(),
-            'subject'     => $this->faker->sentence(),
-            'body'        => $this->faker->sentence(),
+            'last_read' => $this->faker->dateTime(),
+            'subject'   => $this->faker->sentence(),
+            'body'      => $this->faker->sentence(),
         ];
     }
 }

@@ -4,14 +4,14 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateMessagesTable extends Migration {
+class CreateUsersMessagesTable extends Migration {
     /**
      * Reverse the migrations.
      *
      * @return void
      */
     public function down() {
-        Schema::dropIfExists( 'messages' );
+        Schema::dropIfExists( 'users_messages' );
     }
 
     /**
@@ -20,9 +20,8 @@ class CreateMessagesTable extends Migration {
      * @return void
      */
     public function up() {
-        Schema::create( 'messages', function ( Blueprint $table ) {
+        Schema::create( 'users_messages', function ( Blueprint $table ) {
             $table->id();
-            $table->timestamps();
 
             $table->foreignId( 'sender_id' )
                   ->references( 'id' )->on( 'users' )
@@ -34,10 +33,7 @@ class CreateMessagesTable extends Migration {
                   ->onUpdate( 'cascade' )
                   ->onDelete( 'cascade' );
 
-            $table->dateTime( 'replied' )->nullable();
-            $table->json( 'tags' )->nullable();
-            $table->longText( 'subject' )->nullable();
-            $table->longText( 'body' )->nullable();
+            $table->timestamps();
         } );
     }
 };

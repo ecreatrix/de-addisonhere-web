@@ -54,5 +54,6 @@
     @livewire('dashboard.settings')
     @livewire('dashboard.lessons')
     @livewire('dashboard.calendar')
+    <!--livewire('dashboard.messages') -->
 </div>
 @stop

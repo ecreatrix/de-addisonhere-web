@@ -11,6 +11,9 @@
 		},{
 			"type": "vcs",
 			"url": "ssh://git@bitbucket.org/ecreatrix/laracalendar.git"
+		},{
+			"type": "vcs",
+			"url": "ssh://git@bitbucket.org/ecreatrix/laramessage.git"
 		}
 	],
 	"require": {
@@ -25,6 +28,7 @@
 		"laravel/tinker": "^2.7",
 		"livewire/livewire": "^2.10",
 		"wa/laracalendar": "dev-master",
+		"wa/laramessage": "dev-master",
 		"wa/larastrap": "dev-master"
 	},
 	"require-dev": {

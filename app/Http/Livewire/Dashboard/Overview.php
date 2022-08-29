@@ -26,7 +26,7 @@ class Overview extends Component {
         } else if ( session()->has( 'updated-messages' ) || session()->has( 'message-messages' ) || session()->has( 'alert-messages' ) ) {
             return 'messages';
         } else {
-            return 'messages';
+            //return 'messages';
             return 'overview';
         }
     }

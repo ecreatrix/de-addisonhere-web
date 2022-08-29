@@ -22,7 +22,6 @@ class CreateLessonsTable extends Migration {
     public function up() {
         Schema::create( 'lessons', function ( Blueprint $table ) {
             $table->id();
-            $table->timestamps();
 
             $table->foreignId( 'tutor_id' )
                   ->references( 'id' )->on( 'users' )
@@ -38,6 +37,8 @@ class CreateLessonsTable extends Migration {
             $table->integer( 'cost' )->nullable();
             $table->string( 'status' )->nullable();
             $table->longText( 'description' )->nullable();
+
+            $table->timestamps();
         } );
     }
 };
