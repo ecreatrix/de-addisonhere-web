@@ -64,6 +64,30 @@ class UserFactory extends Factory {
         } );
     }
 
+    public function testTutee() {
+        return $this->state( function ( array $attributes ) {
+            return [
+                'username'  => 'testTutee',
+                'firstName' => 'Tutee',
+                'lastName'  => 'Tester',
+                'email'     => 'tutee@test.ca',
+                'password'  => '$2y$10$a0e9bx5D01AZllscZyKdCOoWpGFDpTIWsZGltSbvADb7GG4DZnoCu', // password
+            ];
+        } );
+    }
+
+    public function testTutor() {
+        return $this->state( function ( array $attributes ) {
+            return [
+                'username'  => 'testTutor',
+                'firstName' => 'Tutor',
+                'lastName'  => 'Tester',
+                'email'     => 'tutor@test.ca',
+                'password'  => '$2y$10$a0e9bx5D01AZllscZyKdCOoWpGFDpTIWsZGltSbvADb7GG4DZnoCu', // password
+            ];
+        } );
+    }
+
     /**
      * Indicate that the model's email address should be unverified.
      *

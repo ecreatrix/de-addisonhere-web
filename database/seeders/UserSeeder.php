@@ -21,6 +21,14 @@ class UserSeeder extends Seeder {
             \App\Models\Admin::factory()->for( $user )->create();
         } );
 
+        \App\Models\User::factory()->testTutor()->create()->each( function ( $user ) {
+            \App\Models\Tutor::factory()->for( $user )->create();
+        } );
+
+        \App\Models\User::factory()->testTutee()->create()->each( function ( $user ) {
+            \App\Models\Tutee::factory()->for( $user )->create();
+        } );
+
         \App\Models\User::factory( 15 )->unverified()->create()->each( function ( $user ) {
             $random_user_category = rand( 0, 1 );
 
