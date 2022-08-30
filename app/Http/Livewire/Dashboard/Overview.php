@@ -6,7 +6,7 @@ use Livewire\Component;
 
 class Overview extends Component {
     public function render() {
-        session()->flush();
+        //session()->flush();
         return view( 'livewire.dashboard.overview' );
 
         if ( \Auth::user()->is_tutor() ) {
@@ -17,15 +17,21 @@ class Overview extends Component {
     }
 
     public static function section_to_show() {
-        if ( session()->has( 'updated-profile' ) || session()->has( 'message-profile' ) || session()->has( 'message-profile' ) ||
-            session()->has( 'updated-password' ) || session()->has( 'alert-password' ) || session()->has( 'alert-password' ) ) {
+        clock( session()->all() );
+
+        if ( session()->has( 'dashboard-updated-profile' ) || session()->has( 'dashboard-message-profile' ) || session()->has( 'dashboard-alert-profile' ) ||
+            session()->has( 'dashboard-updated-password' ) || session()->has( 'dashboard-message-password' ) || session()->has( 'dashboard-alert-password' ) ) {
             return 'profile';
-        } else if ( session()->has( 'updated-lessons' ) || session()->has( 'message-lessons' ) || session()->has( 'alert-lessons' ) ) {
+        } else if ( session()->has( 'dashboard-updated-settings' ) || session()->has( 'dashboard-message-settings' ) || session()->has( 'dashboard-alert-settings' ) ) {
+            return 'settings';
+        } else if ( session()->has( 'dashboard-updated-lessons' ) || session()->has( 'dashboard-message-lessons' ) || session()->has( 'dashboard-alert-lessons' ) ) {
             return 'lessons';
-        } else if ( session()->has( 'updated-calendar' ) || session()->has( 'message-calendar' ) || session()->has( 'alert-calendar' ) ) {
+        } else if ( session()->has( 'updated-calendar' ) || session()->has( 'message-calendar' ) || session()->has( 'alert-calendar' ) || session()->has( 'dashboard-updated-calendar' ) || session()->has( 'dashboard-message-calendar' ) || session()->has( 'dashboard-alert-calendar' ) ) {
             return 'calendar';
-        } else if ( session()->has( 'updated-messages' ) || session()->has( 'message-messages' ) || session()->has( 'alert-messages' ) ) {
+        } else if ( session()->has( 'dashboard-updated-messages' ) || session()->has( 'dashboard-message-messages' ) || session()->has( 'dashboard-alert-messages' ) ) {
             return 'messages';
+        } else if ( session()->has( 'assessment-updated' ) || session()->has( 'assessment-message' ) || session()->has( 'assessment-alert' ) || session()->has( 'dashboard-updated-assessment' ) || session()->has( 'dashboard-message-assessment' ) || session()->has( 'dashboard-alert-assessment' ) ) {
+            return 'assessment';
         } else {
             //return 'calendar';
             return 'overview';

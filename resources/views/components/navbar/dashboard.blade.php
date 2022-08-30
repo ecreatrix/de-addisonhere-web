@@ -3,7 +3,7 @@
         'Dashboard' => ['slug' => '/dashboard'],
         'Profile' => ['slug' => '/dashboard#profile'],
         'Settings' => ['slug' => '/dashboard#settings'],
-        'Log Out' => ['slug' => '/dashboard#logout'],
+        'Log Out' => ['slug' => '/logout'],
     ],
     ],
 ]" />

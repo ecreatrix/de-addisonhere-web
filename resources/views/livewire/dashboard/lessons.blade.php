@@ -10,8 +10,8 @@
             </div>
         </div>
 
-        <x-form-alert tag="h6" alert="alert-lessons" />
-        <x-form-message tag="h6" message="message-lessons" />
+        <x-form-alert tag="h6" alert="dashboard-alert-lessons" />
+        <x-form-message tag="h6" message="dashboard-message-lessons" />
 
         <div id="block-by-date" class="collapse show" data-bs-parent="#admin-lessons">
             <h4 class="">Lessons By Date</h4>

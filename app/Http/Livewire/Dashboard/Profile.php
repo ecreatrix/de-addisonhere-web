@@ -63,7 +63,7 @@ class Profile extends Component {
         ] );
 
         if ( $validator->fails() ) {
-            session()->flash( 'alert-password', 'Please fix above errors and try again.' );
+            session()->flash( 'dashboard-alert-password', 'Please fix above errors and try again.' );
             throw new ValidationException( $validator );
         }
         $this->resetErrorBag();
@@ -75,10 +75,10 @@ class Profile extends Component {
         $saved = $user->save();
 
         if ( $saved ) {
-            return session()->flash( 'message-password', 'Update successful.' );
+            return session()->flash( 'dashboard-message-password', 'Update successful.' );
         }
 
-        return session()->flash( 'alert-password', 'Update unsuccessful, please get in touch for help.' );
+        return session()->flash( 'dashboard-alert-password', 'Update unsuccessful, please get in touch for help.' );
     }
 
     public function profile() {
@@ -109,7 +109,7 @@ class Profile extends Component {
         ] );
 
         if ( $validator->fails() ) {
-            session()->flash( 'alert-profile', 'Please fix above errors and try again.' );
+            session()->flash( 'dashboard-alert-profile', 'Please fix above errors and try again.' );
             throw new ValidationException( $validator );
         }
 
@@ -142,10 +142,10 @@ class Profile extends Component {
         $saved = $user->save();
 
         if ( $saved ) {
-            return session()->flash( 'message-profile', 'Update successful.' );
+            return session()->flash( 'dashboard-message-profile', 'Update successful.' );
         }
 
-        session()->flash( 'alert-profile', 'Update unsuccessful, please get in touch for help.' );
+        session()->flash( 'dashboard-alert-profile', 'Update unsuccessful, please get in touch for help.' );
     }
 
     public function render() {

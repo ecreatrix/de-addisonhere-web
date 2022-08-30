@@ -23,10 +23,9 @@
             </div>
             <div class="d-grid">
                 <button type="submit" class="btn btn-lg btn-outline-secondary">Update settings</button>
-                <x-form-alert tag="h3" />
             </div>
         </form>
-        <x-form-alert tag="h6" alert="alert-settings" />
-        <x-form-message tag="h6" message="message-settings" />
+        <x-form-alert tag="h6" alert="dashboard-alert-settings" />
+        <x-form-message tag="h6" message="dashboard-message-settings" />
     </div>
 </div>

@@ -11147,6 +11147,7 @@ img, svg {
 .assessment .section-heading {
   font-weight: 400;
   margin-bottom: 1rem;
+  padding-bottom: 0 !important;
 }
 .assessment .question {
   margin-bottom: 0.25rem;

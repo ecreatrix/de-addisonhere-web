@@ -28,8 +28,11 @@
                                 <li class="nav-item dropdown-item settings">
                                     <a class="nav-link dropdown-link collapsed" data-bs-target="#admin-settings"><i class="fa-solid fa-gear" ></i><span>Settings</span></a>
                                 </li>
+                                <!--<li class="nav-item dropdown-item assessment">
+                                    <a class="nav-link dropdown-link collapsed" data-bs-target="#admin-assessment"><i class="fa-solid fa-gear" ></i><span>Assessment</span></a>
+                                </li> -->
                                 <li class="nav-item dropdown-item log-out">
-                                    <a class="nav-link dropdown-link collapsed" data-bs-target="#logout"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Log Out</span></a>
+                                    <a class="nav-link dropdown-link collapsed" href="/logout"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Log Out</span></a>
                                 </li>
                             </ul></div>
                         </li>
@@ -39,9 +42,9 @@
                         <li class="nav-item calendar">
                             <a class="nav-link collapsed" data-bs-target="#admin-calendar"><i class="fa-solid fa-calendar"></i><span>Calendar</span></a>
                         </li>
-                        <li class="nav-item messages">
+                        <!--<li class="nav-item messages">
                             <a class="nav-link collapsed" data-bs-target="#admin-messages"><i class="fa-solid fa-comment"></i><span>Messages</span></a>
-                        </li>
+                        </li> -->
                     </ul>
 
                 </div>
@@ -55,5 +58,14 @@
     @livewire('dashboard.lessons')
     @livewire('dashboard.calendar')
     <!--livewire('dashboard.messages') -->
+
+    <!--<div id="admin-assessment" class="collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'assessment')) show @endif">
+        <div class="layout-item">
+            <h4>Assement</h4>
+
+           @livewire('tutor-assessment')
+        </div>
+    </div> -->
+
 </div>
 @stop

@@ -9,14 +9,6 @@ use Illuminate\Support\Str;
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
  */
 class UserFactory extends Factory {
-    public function admin( $id ) {
-        return $this->state( function ( array $attributes ) {
-            //\App\Models\Admin::create( ['user_id' => $id] );
-            return false;
-        } );
-
-    }
-
     public function alyx() {
         return $this->state( function ( array $attributes ) {
             return [
@@ -35,6 +27,7 @@ class UserFactory extends Factory {
      * @return array<string, mixed>
      */
     public function definition() {
+        $weekStart = ['MONDAY', 'SUNDAY', 'FRIDAY', 'SATURDAY'];
         return [
             'username'           => $this->faker->username(),
             'firstName'          => $this->faker->name(),
@@ -47,7 +40,7 @@ class UserFactory extends Factory {
             'city'               => $this->faker->city(),
             'province'           => $this->faker->state(),
             'postalCode'         => $this->faker->postcode(),
-            'opt_calendar_start' => array_rand( ['MONDAY', 'SUNDAY', 'FRIDAY', 'SATURDAY'] ),
+            'opt_calendar_start' => $weekStart[array_rand( $weekStart )],
             'remember_token'     => Str::random( 10 ),
         ];
     }
@@ -68,9 +61,6 @@ class UserFactory extends Factory {
         return $this->state( function ( array $attributes ) {
             return [
                 'username' => 'testTutee',
-                                                                                              //'firstName' => 'Tutee',
-                                                                                              //'lastName'  => 'Tester',
-                                                                                              //'email'     => 'tutee@test.ca',
                 'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
             ];
         } );
@@ -80,9 +70,6 @@ class UserFactory extends Factory {
         return $this->state( function ( array $attributes ) {
             return [
                 'username' => 'testTutor',
-                                                                                              //'firstName' => 'Tutor',
-                                                                                              //'lastName'  => 'Tester',
-                                                                                              //'email'     => 'tutor@test.ca',
                 'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
             ];
         } );

@@ -35,9 +35,9 @@ class ForgotPassword extends Component {
             $token = Password::createToken( $user );
             $link  = url( 'reset-password/' . $token );
 
-            clock( $link );
+            //clock( $link );
 
-            $send = Mail::to( 'setarei@gmail.com' )->send( new SendForgotPassword( $name, $link ) );
+            $send = Mail::to( env( 'MAIL_FROM_ADDRESS', 'hello@addisonhere.com' ) )->send( new SendForgotPassword( $name, $link ) );
 
             session()->flash( 'message', 'We have sent a password reset link to your email address, if you need further help, feel free to <a class="text-red" href="/contact-us">get in touch</a>.' );
 

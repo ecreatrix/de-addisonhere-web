@@ -28294,4 +28294,27 @@ body.admin {
   border-left-color: var(--wa-primary);
 }
 
+.assessment .section {
+  margin-top: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+.assessment .section-heading {
+  font-weight: 400;
+  margin-bottom: 1rem;
+  padding-bottom: 0 !important;
+}
+.assessment .question {
+  margin-bottom: 0.25rem;
+}
+.assessment .section:not(.profile) .part:not(:first-child) {
+  margin-top: 1.5rem;
+}
+.assessment .part:not(:last-child) {
+  margin-bottom: 1rem;
+}
+.assessment .extra.row {
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
 /*# sourceMappingURL=admin.css.map */

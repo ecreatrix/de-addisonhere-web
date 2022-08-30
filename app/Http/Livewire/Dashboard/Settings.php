@@ -31,7 +31,7 @@ class Settings extends Component {
         ] );
 
         if ( $validator->fails() ) {
-            session()->flash( 'alert-settings', 'Please fix above errors and try again.' );
+            session()->flash( 'dashboard-alert-settings', 'Please fix above errors and try again.' );
             throw new ValidationException( $validator );
         }
         $this->resetErrorBag();
@@ -44,9 +44,9 @@ class Settings extends Component {
 
         if ( $saved ) {
             $this->emitTo( 'dashboard.calendar', 'refreshCalendar' );
-            return session()->flash( 'message-settings', 'Update successful.' );
+            return session()->flash( 'dashboard-message-settings', 'Update successful.' );
         }
 
-        session()->flash( 'alert-settings', 'Update unsuccessful, please get in touch for help.' );
+        session()->flash( 'dashboard-alert-settings', 'Update unsuccessful, please get in touch for help.' );
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Http\Livewire;
 
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
 use \App\Models\Tutor as AssessmentModel;
@@ -237,7 +239,7 @@ class TutorAssessment extends Component {
 
     public function render() {
         if ( count( $this->getErrorBag()->all() ) > 0 ) {
-            session()->flash( 'alert', 'Submission unsuccessful, look for errors in the form above.' );
+            session()->flash( 'assessment-alert', 'Submission unsuccessful, look for errors in the form above.' );
         }
 
         return view( 'livewire.tutor-assessment' );
@@ -257,8 +259,123 @@ class TutorAssessment extends Component {
     }
 
     public function store() {
-        $validated = $this->validate();
         $user      = auth()->user();
+        $validator = Validator::make( [
+            'firstName'                        => $this->firstName,
+            'lastName'                         => $this->lastName,
+
+            'phone'                            => $this->phone,
+            'email'                            => $this->email,
+
+            'address'                          => $this->address,
+            'city'                             => $this->city,
+            'province'                         => $this->province,
+            'postalCode'                       => $this->postalCode,
+
+            'gender'                           => $this->gender,
+            'age'                              => $this->age,
+            'education'                        => $this->education,
+            'availability'                     => $this->availability,
+            'travel'                           => $this->travel,
+            'nativeLanguage'                   => $this->nativeLanguage,
+
+            'languages'                        => $this->languages,
+
+            'devices'                          => $this->devices,
+
+            'internetProficiency'              => $this->internetProficiency,
+
+            'techTime'                         => $this->techTime,
+
+            'software'                         => $this->software,
+            'otherSoftware'                    => $this->otherSoftware,
+
+            'app'                              => $this->app,
+            'otherApp'                         => $this->otherApp,
+
+            'appsUsed'                         => $this->appsUsed,
+            'otherAppsUsed'                    => $this->otherAppsUsed,
+
+            'internetSolutions'                => $this->internetSolutions,
+            'internetSolutionsExtra'           => $this->internetSolutionsExtra,
+
+            'printerExperience'                => $this->printerExperience,
+            'printerExperienceExtra'           => $this->printerExperienceExtra,
+
+            'tutoringExperience'               => $this->tutoringExperience,
+            'tutoringExperienceExtra'          => $this->tutoringExperienceExtra,
+
+            'assistedRelativesExperience'      => $this->assistedRelativesExperience,
+            'assistedRelativesExperienceExtra' => $this->assistedRelativesExperienceExtra,
+
+            'comments'                         => $this->comments,
+        ], [
+            'firstName'                        => 'required|string',
+            'lastName'                         => 'required|string',
+
+            'phone'                            => 'required|digits:10',
+            'email'                            => 'required|string|email|max:255|unique:users,email,' . $user->id,
+
+            'address'                          => 'required',
+            'city'                             => 'required|string',
+            'province'                         => 'required',
+            'postalCode'                       => 'required',
+
+            'gender'                           => 'required|string',
+            'age'                              => 'required|string',
+            'education'                        => 'required|string',
+            'availability'                     => 'required|string',
+            'travel'                           => 'required|string',
+            'nativeLanguage'                   => 'required|string',
+
+            //'languageName.0'                   => 'required',
+            //'languageProficiency.0'            => 'required',
+            //'languageName.*'                   => 'required',
+            //'languageProficiency.*'            => 'required',
+
+            //'deviceName.0'                     => 'required',
+            //'deviceProficiency.0'              => 'required',
+            //'deviceName.*'                     => 'required',
+            //'deviceProficiency.*'              => 'required',
+
+            'internetProficiency'              => 'required|string',
+
+            'techTime'                         => 'required|string',
+
+            //'software'                         => 'required|array',
+            'otherSoftware'                    => 'required_if:software.other,other',
+
+            //'app'                              => 'required|array',
+            'otherApp'                         => 'required_if:app.other,other',
+
+            //'appsUsed'                         => 'required|array',
+            'otherAppsUsed'                    => 'required_if:appsUsed.other,other',
+
+            //'internetSolutions'                => '',
+            'internetSolutionsExtra'           => 'required_with:internetSolutions',
+
+            'printerExperience'                => '',
+            'printerExperienceExtra'           => 'required_with:printerExperience',
+
+            'tutoringExperience'               => '',
+            'tutoringExperienceExtra'          => 'required_with:tutoringExperience',
+
+            'assistedRelativesExperience'      => '',
+            'assistedRelativesExperienceExtra' => 'required_with:assistedRelativesExperience',
+
+            'comments'                         => '',
+        ] );
+
+        if ( $validator->fails() ) {
+            session()->flash( 'assessment-alert', 'Please fix above errors and try again.' );
+            throw new ValidationException( $validator );
+        }
+
+        $this->resetErrorBag();
+
+        $validated = $validator->validate();
+
+        $user = auth()->user();
 
         $assessment      = AssessmentModel::firstOrNew( ['user_id' => $user->id] );
         $user->firstName = $this->firstName;
@@ -314,7 +431,7 @@ class TutorAssessment extends Component {
 
         $assessment->save();
 
-        session()->flash( 'message', 'Your assessment has been submitted successfully.' );
+        session()->flash( 'assessment-message', 'Your assessment has been submitted successfully.' );
     }
 
     protected function rules() {

@@ -84,7 +84,7 @@ class Calendar extends LivewireCalendar {
         $lesson_item = Lesson::find( $eventId );
 
         //clock( $lesson_item );
-        return session()->flash( 'calendar-lessons', false );
+        return session()->flash( 'dashboard-updated-calendar', true );
     }
 
     public function onEventDropped( $eventId, $dateString, $year, $month, $day ) {
@@ -108,7 +108,7 @@ class Calendar extends LivewireCalendar {
 
         }
 
-        return session()->flash( 'updated-calendar', true );
+        return session()->flash( 'dashboard-updated-calendar', true );
 
         //$this->events();
 

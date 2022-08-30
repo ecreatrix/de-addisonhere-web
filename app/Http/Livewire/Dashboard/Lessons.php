@@ -102,7 +102,7 @@ class Lessons extends Component {
             $this->next_by_date     = $this->set_by_date + 1;
 
         }
-        return session()->flash( 'updated-lessons', false );
+        return session()->flash( 'dashboard-updated-lessons', false );
     }
 
     public function nextSetByStatus( $next ) {
@@ -112,7 +112,7 @@ class Lessons extends Component {
             $this->previous_by_date = $this->set_by_date - 1;
             $this->next_by_date     = $this->set_by_date + 1;
         }
-        return session()->flash( 'updated-lessons', false );
+        return session()->flash( 'dashboard-updated-lessons', false );
     }
 
     public function previousSetByDate( $previous ) {
@@ -124,7 +124,7 @@ class Lessons extends Component {
         }
 
         clock( $previous . ' ' . $this->set_by_date );
-        return session()->flash( 'updated-lessons', false );
+        return session()->flash( 'dashboard-updated-lessons', false );
     }
 
     public function previousSetByStatus( $previous ) {
@@ -134,7 +134,7 @@ class Lessons extends Component {
             $this->previous_by_date = $this->set_by_date - 1;
             $this->next_by_date     = $this->set_by_date + 1;
         }
-        return session()->flash( 'updated-lessons', false );
+        return session()->flash( 'dashboard-updated-lessons', false );
     }
 
     public function render() {
