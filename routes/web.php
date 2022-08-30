@@ -59,6 +59,14 @@ Route::group( [], function () {
         return view( 'pages/money-tutee' );
     } );
 
+    Route::get( 'dashboard', function () {
+        if ( Auth::check() ) {
+            return view( 'pages/dashboard' );
+        } else {
+            return view( 'auth/login' );
+        }
+    } )->name( 'dashboard' );
+
     //Route::match( 'get', '/sign-up', function () {
     //    return view( 'auth/sign-up' );
     //} );
@@ -83,10 +91,6 @@ Route::group( [], function () {
 } );
 
 Route::middleware( 'auth' )->group( function () {
-    Route::get( 'dashboard', function () {
-        return view( 'pages/dashboard' );
-    } )->name( 'dashboard' );
-
     //Route::get( 'profile', Dashboard::class )->name( 'profile' );
     //Route::get( 'settings', Dashboard::class )->name( 'settings' );
     //Route::get( 'messages', Dashboard::class )->name( 'messages' );
