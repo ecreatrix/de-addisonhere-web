@@ -7,22 +7,22 @@
             @csrf
             <x-form-loading />
             <div class="mb-3 row"> 
-                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="firstName" label="First Name" wire:model.defer="firstName" value="{{ $firstName }}"></x-larastrap::text>
-                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6" id="lastName" label="Last Name" wire:model.defer="lastName" value="{{ $lastName }}"></x-larastrap::text>
+                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6 required" id="firstName" label="First Name" wire:model.defer="firstName" value="{{ $firstName }}"></x-larastrap::text>
+                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6" id="lastName" label="Last Name" wire:model.defer="lastName" value="{{ $lastName }}"></x-larastrap::text>
             </div>
             
             <div class="mb-3 row"> 
-                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="phone" label="Mobile" wire:model.defer="phone" value="{{ $phone }}"></x-larastrap::text>
-                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="email" label="Email" wire:model.defer="email" value="{{ $email }}"></x-larastrap::text>
+                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6 required" id="phone" label="Mobile" wire:model.defer="phone" value="{{ $phone }}"></x-larastrap::text>
+                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6 required" id="email" label="Email" wire:model.defer="email" value="{{ $email }}"></x-larastrap::text>
             </div>
 
             <div class="mb-3 row"> 
-                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="address" label="Address" wire:model.defer="address" value="{{ $address }}"></x-larastrap::text>
-                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="city" label="City/Town" wire:model.defer="city" value="{{ $city }}"></x-larastrap::text>
+                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6 required" id="address" label="Address" wire:model.defer="address" value="{{ $address }}"></x-larastrap::text>
+                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6 required" id="city" label="City/Town" wire:model.defer="city" value="{{ $city }}"></x-larastrap::text>
             </div>
             
             <div class="mb-3 row"> 
-                <x-larastrap::select error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="province" label="Province" wire:model.defer="province" value="{{ $province }}" :options="[
+                <x-larastrap::select error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6 required" id="province" label="Province" wire:model.defer="province" value="{{ $province }}" :options="[
                     'AB' => 'Alberta',
                     'BC' => 'British Columbia',
                     'MB' => 'Manitoba',
@@ -38,7 +38,7 @@
                     'YT' => 'Yukon',
                     ]">
                 </x-larastrap::select>
-                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="postalCode" label="Postal Code" wire:model.defer="postalCode" value="{{ $postalCode }}"></x-larastrap::text>
+                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6 required" id="postalCode" label="Postal Code" wire:model.defer="postalCode" value="{{ $postalCode }}"></x-larastrap::text>
             </div>
             <div class="d-grid">
                 <button type="submit" class="btn btn-lg btn-outline-secondary">Save changes</button>

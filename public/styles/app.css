@@ -10570,6 +10570,11 @@ form .password {
 form .password + .input-group-text svg {
   width: 1rem;
 }
+@media (max-width: 767.98px) {
+  form .col-12 {
+    margin-bottom: 1rem !important;
+  }
+}
 
 .row > .form-floating > label {
   left: unset;

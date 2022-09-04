@@ -24,6 +24,7 @@ class UserSeeder extends Seeder {
         \App\Models\User::factory( 30 )->unverified()->create();
 
         $users = \App\Models\User::all();
+
         foreach ( $users as $user ) {
             $random_user_category = rand( 0, 1 );
 

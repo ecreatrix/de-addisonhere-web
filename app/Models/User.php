@@ -13,6 +13,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Sanctum\HasApiTokens;
 use Wa\Laramessage\Models\Message;
+use Wa\Laramessage\Models\MessageMeta;
 
 class User extends Authenticatable {
     use HasApiTokens, HasFactory, Notifiable;
@@ -59,11 +60,12 @@ class User extends Authenticatable {
     }
 
     public function all_messages() {
-        clock( $this->received_messages );
-        //$received_messages = $this->received_messages;
-        //$sent_messages     = $this->sent_messages;
+        return;
+        //clock( $this->received_messages );
+        $received_messages = $this->received_messages;
+        $sent_messages     = $this->sent_messages;
 
-        //return $received_messages->merge( $sent_messages )->unique();
+        return $received_messages->merge( $sent_messages )->unique();
     }
 
     public function full_name() {
@@ -99,7 +101,7 @@ class User extends Authenticatable {
     }
 
     public function received_messages() {
-        return $this->hasMany( Message::class, 'receiver_id' );
+        return $this->hasMany( MessageMeta::class, 'receiver_id', 'id' );
     }
 
     public function send_message_o( $recipient, $message, $subject ) {
@@ -107,7 +109,7 @@ class User extends Authenticatable {
     }
 
     public function sent_messages() {
-        return $this->hasMany( Message::class, 'sender_id' );
+        return $this->hasMany( MessageMeta::class, 'sender_id', 'id' );
     }
 
     public function tutee() {

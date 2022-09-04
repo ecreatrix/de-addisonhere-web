@@ -27639,6 +27639,11 @@ form .password {
 form .password + .input-group-text svg {
   width: 1rem;
 }
+@media (max-width: 767.98px) {
+  form .col-12 {
+    margin-bottom: 1rem !important;
+  }
+}
 
 .row > .form-floating > label {
   left: unset;
@@ -28117,6 +28122,7 @@ body.admin {
   box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.14);
   padding: 1rem;
   position: relative;
+  overflow: none;
 }
 #main .layout-item h4, #main .layout-item .h4 {
   padding-bottom: 1rem;
@@ -28137,10 +28143,6 @@ body.admin {
   #main {
     margin-left: 260px;
   }
-}
-
-.nav-item.messages {
-  display: none;
 }
 
 #admin-lessons .btn-group {
@@ -28205,6 +28207,14 @@ body.admin {
   border-left-color: var(--wa-primary);
 }
 
+@media (max-width: 767.98px) {
+  #admin-calendar .month-info, #admin-calendar .current-month {
+    display: none !important;
+  }
+  #admin-calendar .layout-item:after {
+    content: "Please view on larger device";
+  }
+}
 #admin-calendar .month-info {
   --wa-gutter-x: 15px;
   --wa-gutter-y: 0;
@@ -28278,19 +28288,21 @@ body.admin {
 #admin-messages .users, #admin-messages .all-messages {
   background: rgba(var(--wa-gray-500-rgb), 0.7);
 }
-#admin-messages .single {
+#admin-messages .accordion-button {
   background-color: var(--wa-white);
   border-left-width: 1rem;
   border-left-style: solid;
   border-left-color: var(--wa-gray-700);
+  margin-top: calc(var(--wa-gutter-x) * 0.5);
+  margin-bottom: calc(var(--wa-gutter-x) * 0.5);
   margin-left: 0;
   padding: 0.5rem;
   width: 100%;
 }
-#admin-messages .single:not(:last-child) {
+#admin-messages:not(:last-child) {
   margin-bottom: 1rem;
 }
-#admin-messages .single.status-replied {
+#admin-messages.status-replied {
   border-left-color: var(--wa-primary);
 }
 

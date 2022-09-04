@@ -13,7 +13,7 @@ class LessonSeeder extends Seeder {
      */
     public function run() {
         \App\Models\Lesson::factory( 75 )->create();
-        \App\Models\Lesson::factory( 5 )->testTutor()->create();
-        \App\Models\Lesson::factory( 5 )->testTutee()->create();
+        \App\Models\Lesson::factory( 10 )->testTutor()->create();
+        \App\Models\Lesson::factory( 10 )->testTutee()->create();
     }
 }

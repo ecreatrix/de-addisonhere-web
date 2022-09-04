@@ -12,7 +12,7 @@ class CreateMessagesTable extends Migration {
      * @return void
      */
     public function down() {
-        Schema::dropIfExists( Models::table( 'messages' ) );
+        Schema::dropIfExists( 'messages' );
     }
 
     /**
@@ -24,13 +24,15 @@ class CreateMessagesTable extends Migration {
         Schema::create( 'messages', function ( Blueprint $table ) {
             $table->id();
 
-            $table->dateTime( 'last_read' )->nullable();
-            $table->json( 'tags' )->nullable();
+            $table->foreignId( 'user_id' )
+                  ->references( 'id' )->on( 'users' )
+                  ->onUpdate( 'cascade' )
+                  ->onDelete( 'cascade' );
+
             $table->longText( 'subject' )->nullable();
             $table->longText( 'body' )->nullable();
 
-            $table->dateTime( 'deleted' )->nullable();
-
+            $table->softDeletes();
             $table->timestamps();
         } );
     }

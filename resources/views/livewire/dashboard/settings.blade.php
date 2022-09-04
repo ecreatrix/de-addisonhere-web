@@ -8,8 +8,8 @@
             <div class="mt-4 mb-3 row"> 
                 <h6 class="col-3">Calendar</h6>
 
-                <div class="col-9">
-                        <x-larastrap::select error_object="{{ $errors->__toString() }}" container_classes="col-6" id="weekStart" label="Start of Week" wire:model.defer="weekStart" :options="[
+                <div class="col-12 col-md-9">
+                        <x-larastrap::select error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6" id="weekStart" label="Start of Week" wire:model.defer="weekStart" :options="[
                         'MONDAY' => 'Monday',
                         'TUESDAY' => 'Tuesday',
                         'WEDNESDAY' => 'Wednesday',

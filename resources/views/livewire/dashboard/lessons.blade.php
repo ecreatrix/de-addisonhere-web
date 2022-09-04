@@ -38,9 +38,9 @@
                                         @foreach ( $user['items'] as $item )
                                             <div class="single row status-{{ $item['info']['status'] }}">
                                                 <div class="d-none num col-1">{{ $item['i'] }}</div>
-                                                <div class="date col-3">{{ date( 'd/m/Y', strtotime( $item['info']['timeslot'] ) ) }}</div>
-                                                <div class="cost col-2">${{ $item['info']['cost'] }}</div>
-                                                <div class="status col-3">{{ Illuminate\Support\Str::replace( '-', ' ', Illuminate\Support\Str::title( $item['info']['status'] ) ) }}</div>
+                                                <div class="date col-12 col-md-3">{{ date( 'd/m/Y', strtotime( $item['info']['timeslot'] ) ) }}</div>
+                                                <div class="cost col-6 col-md-2">${{ $item['info']['cost'] }}</div>
+                                                <div class="status col-6 col-md-3">{{ Illuminate\Support\Str::replace( '-', ' ', Illuminate\Support\Str::title( $item['info']['status'] ) ) }}</div>
                                                 <div class="d-none icon col-1"><i class="fa-solid fa-ellipsis-vertical"></i></div>
                                             </div class="single">
                                         @endforeach
@@ -77,9 +77,9 @@
                                     @foreach ( $status_block['users'] as $user_id => $user )
                                         @foreach ( $user['items'] as $item )
                                             <div class="single row status-{{ $status_block['slug'] }} user-{{ $user_id }}">
-                                                <div class="name col-3">{{ $user['name'] }}</div>
-                                                <div class="date col-3">{{ date( 'd/m/Y', strtotime( $item['timeslot'] ) ) }}</div>
-                                                <div class="cost col-2">${{ $item['cost'] }}</div>
+                                                <div class="name col-12 col-md-3">{{ $user['name'] }}</div>
+                                                <div class="date col-6 col-md-3">{{ date( 'd/m/Y', strtotime( $item['timeslot'] ) ) }}</div>
+                                                <div class="cost col-6 col-md-2">${{ $item['cost'] }}</div>
                                                 <div class="d-none icon col-1"><i class="fa-solid fa-ellipsis-vertical"></i></div>
                                             </div class="single">
                                         @endforeach

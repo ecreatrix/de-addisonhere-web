@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 |
  */
 
-Route::group( [], function () {
+Route::middleware( 'web' )->group( function () {
     Route::match( 'get', '/', function () {
         return view( 'pages/home' );
     } );
@@ -66,6 +66,38 @@ Route::group( [], function () {
             return view( 'auth/login' );
         }
     } )->name( 'dashboard' );
+
+    Route::get( 'register', function () {
+        return view( 'auth/register' );
+    } )->name( 'register' );
+
+    //Route::post( 'register', function () {
+    //    return view( 'auth/register' );
+    //} );
+
+    Route::get( 'login', function () {
+        return view( 'auth/login' );
+    } )->name( 'login' );
+
+    //Route::post( 'login', function () {
+    //    return view( 'auth/login' );
+    //} );
+
+    Route::get( 'forgot-password', function () {
+        return view( 'auth/forgot-password' );
+    } )->name( 'password.request' );
+
+    //Route::post( 'forgot-password', function () {
+    //    return view( 'auth/forgot-password' );
+    //} )->name( 'password.email' );
+
+    Route::get( 'reset-password/{token}', function () {
+        return view( 'auth/reset-password' );
+    } )->name( 'password.reset' );
+
+    //Route::post( 'reset-password', function () {
+    //    return view( 'auth/reset-password' );
+    //} )->name( 'password.update' );
 
     //Route::match( 'get', '/sign-up', function () {
     //    return view( 'auth/sign-up' );

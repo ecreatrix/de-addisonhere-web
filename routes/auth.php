@@ -6,40 +6,6 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware( 'guest' )->group( function () {
-    Route::get( 'register', function () {
-        return view( 'auth/register' );
-    } )->name( 'register' );
-
-    //Route::post( 'register', function () {
-    //    return view( 'auth/register' );
-    //} );
-
-    Route::get( 'login', function () {
-        return view( 'auth/login' );
-    } )->name( 'login' );
-
-    //Route::post( 'login', function () {
-    //    return view( 'auth/login' );
-    //} );
-
-    Route::get( 'forgot-password', function () {
-        return view( 'auth/forgot-password' );
-    } )->name( 'password.request' );
-
-    //Route::post( 'forgot-password', function () {
-    //    return view( 'auth/forgot-password' );
-    //} )->name( 'password.email' );
-
-    Route::get( 'reset-password/{token}', function () {
-        return view( 'auth/reset-password' );
-    } )->name( 'password.reset' );
-
-    //Route::post( 'reset-password', function () {
-    //    return view( 'auth/reset-password' );
-    //} )->name( 'password.update' );
-} );
-
 Route::middleware( 'auth' )->group( function () {
     Route::get( 'verify-email', function () {
         return view( 'auth/verify-email' );

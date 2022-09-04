@@ -4,25 +4,21 @@
 
         <div class="row">
             <div class="col-4 users">
-                @foreach($users as $user)
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#messages-collapse-{{ $user['id'] }}" aria-expanded="true" aria-controls="messages-collapse-{{ $user['id'] }}">{{ $user['name'] }}</button>
+                @foreach($users as $user_id => $user)
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#messages-collapse-{{ $user_id }}" aria-expanded="true" aria-controls="messages-collapse-{{ $user_id }}">{{ $user['name'] }}</button>
                 @endforeach
             </div>
             <div class="col-8 all-messages">
                 @foreach($messages as $user_id => $user)
-                    <div id="messages-collapse-{{ $user_id }}" class="messages collapse" data-bs-parent="#admin-messages">
+                    <div id="messages-collapse-{{ $user_id }}" class="messages collapse" data-bs-parent="#admin-messages"><div class="messages">
                         @foreach($user as $message)
-                            <div class="messages">
-                                <div class="single @if($message['pivot']['replied']) replied @endif">
-                                    {{ $message['pivot']['description'] }}
-                                </div>
+                            <div class="{{ $message['classes'] }}">
+                                {{ $message['obj']->body }}
                             </div>
                         @endforeach
-                    </div>
+                    </div></div>
                 @endforeach
             </div>
         </div>
-
-        { Form::select('recipient', $users) }}
     </div>
 </div>

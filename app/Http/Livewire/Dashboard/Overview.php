@@ -17,7 +17,7 @@ class Overview extends Component {
     }
 
     public static function section_to_show() {
-        clock( session()->all() );
+        return 'messages';
 
         if ( session()->has( 'dashboard-updated-profile' ) || session()->has( 'dashboard-message-profile' ) || session()->has( 'dashboard-alert-profile' ) ||
             session()->has( 'dashboard-updated-password' ) || session()->has( 'dashboard-message-password' ) || session()->has( 'dashboard-alert-password' ) ) {
@@ -33,7 +33,6 @@ class Overview extends Component {
         } else if ( session()->has( 'assessment-updated' ) || session()->has( 'assessment-message' ) || session()->has( 'assessment-alert' ) || session()->has( 'dashboard-updated-assessment' ) || session()->has( 'dashboard-message-assessment' ) || session()->has( 'dashboard-alert-assessment' ) ) {
             return 'assessment';
         } else {
-            //return 'calendar';
             return 'overview';
         }
     }
