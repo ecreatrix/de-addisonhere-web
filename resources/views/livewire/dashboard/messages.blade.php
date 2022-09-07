@@ -1,22 +1,30 @@
-<div id="admin-messages" class="collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'messages')) show @endif">
+<div id="admin-messages" class="collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'messages') show @endif">
     <div class="layout-item">
         <h4>Messages</h4>
 
         <div class="row">
-            <div class="col-4 users">
-                @foreach($users as $user_id => $user)
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#messages-collapse-{{ $user_id }}" aria-expanded="true" aria-controls="messages-collapse-{{ $user_id }}">{{ $user['name'] }}</button>
+            <div class="col-4 all-messages">
+                @foreach($messages as $info)
+                    <div id="button-{{ $info['message']->id }}" class="{{ $info['classes'] }}"  data-bs-toggle="collapse" data-bs-target="#detailed-{{ $info['message']->id }}" aria-expanded="true" aria-controls="detailed-{{ $info['message']->id }}">
+                        <div class="row intro">
+                            <div class="sender col">{{ $info['message']->sender->full_name() }}</div> 
+                            <div class="date col">{{ $info['message']->created_at->format( 'M d, Y' ) }}</div>
+                        </div>
+                        <div class="subject">{{ \Illuminate\Support\Str::limit( $info['message']->subject, 40 ) }}</div> 
+                        <div class="body">{{ \Illuminate\Support\Str::limit( $info['message']->body, 30 ) }}</div> 
+                    </div>
                 @endforeach
             </div>
-            <div class="col-8 all-messages">
-                @foreach($messages as $user_id => $user)
-                    <div id="messages-collapse-{{ $user_id }}" class="messages collapse" data-bs-parent="#admin-messages"><div class="messages">
-                        @foreach($user as $message)
-                            <div class="{{ $message['classes'] }}">
-                                {{ $message['obj']->body }}
-                            </div>
-                        @endforeach
-                    </div></div>
+            <div class="col detailed">
+                @foreach($messages as $info)
+                    <div id="detailed-{{ $info['message']->id }}" class="single collapse" data-bs-parent="#admin-messages">
+                        <div class="subject">{{ $info['message']->subject }}</div> 
+                        <div class="intro">
+                            <div class="sender">{{ $info['message']->sender->full_name() }}</div> 
+                            <div class="date">{{ $info['message']->created_at->format( 'M d, Y' ) }} {{ $info['message']->created_at->format( 'g:i A' ) }}</div>
+                        </div>
+                        <div class="body">{{ $info['message']->body }}</div> 
+                    </div>
                 @endforeach
             </div>
         </div>

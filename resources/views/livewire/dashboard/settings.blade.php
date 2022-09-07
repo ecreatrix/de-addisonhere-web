@@ -1,4 +1,4 @@
-<div id="admin-settings" class="collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'settings')) show @endif">
+<div id="admin-settings" class="collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'settings') show @endif">
     <div class="layout-item">
         <h4>Settings</h4>
 

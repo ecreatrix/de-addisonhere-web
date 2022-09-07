@@ -1,4 +1,4 @@
-<div id="admin-overview" class="submenu dashboard collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'overview')) show @endif">
+<div id="admin-overview" class="submenu dashboard collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'overview') show @endif">
     <div class="layout-item">
         <h4>Home</h4>
 

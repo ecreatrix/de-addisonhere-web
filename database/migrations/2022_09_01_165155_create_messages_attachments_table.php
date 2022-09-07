@@ -29,8 +29,8 @@ class CreateMessagesAttachmentsTable extends Migration {
                   ->onUpdate( 'cascade' )
                   ->onDelete( 'cascade' );
 
-            $table->string( 'name' )->nullable();
-            $table->string( 'file_path' )->nullable();
+            $table->string( 'filename' )->nullable();
+            $table->string( 'filepath' )->nullable();
 
             $table->timestamps();
         } );

@@ -28281,29 +28281,82 @@ body.admin {
   display: flex;
   justify-content: center;
 }
+#admin-calendar .toast-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
 #admin-calendar .toast-container .toast {
   background-color: var(--wa-secondary);
 }
 
-#admin-messages .users, #admin-messages .all-messages {
-  background: rgba(var(--wa-gray-500-rgb), 0.7);
+#admin-messages .layout-item > .row {
+  margin: 0;
 }
-#admin-messages .accordion-button {
+#admin-messages .all-messages, #admin-messages .detailed {
+  background-color: var(--wa-gray-300);
+  padding: 1rem;
+}
+#admin-messages .all-messages .sender, #admin-messages .detailed .sender {
+  font-weight: 600;
+  text-transform: uppercase;
+}
+#admin-messages .all-messages .sender, #admin-messages .all-messages .date, #admin-messages .detailed .sender, #admin-messages .detailed .date {
+  font-size: 0.8rem;
+}
+#admin-messages .all-messages {
+  height: 95vh;
+  overflow-y: scroll;
+}
+#admin-messages .all-messages .single {
   background-color: var(--wa-white);
+  border: 1px solid var(--wa-gray-300);
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  position: relative;
+}
+#admin-messages .all-messages .single:before {
+  border-left-color: var(--wa-black);
   border-left-width: 1rem;
   border-left-style: solid;
+  bottom: 0;
+  content: "";
+  left: 0;
+  position: absolute;
+  top: 0;
+}
+#admin-messages .all-messages .single.has-next:before {
+  border-left-color: var(--wa-tertiary);
+}
+#admin-messages .all-messages .single.read:before {
   border-left-color: var(--wa-gray-700);
-  margin-top: calc(var(--wa-gutter-x) * 0.5);
-  margin-bottom: calc(var(--wa-gutter-x) * 0.5);
-  margin-left: 0;
-  padding: 0.5rem;
-  width: 100%;
 }
-#admin-messages:not(:last-child) {
-  margin-bottom: 1rem;
+#admin-messages .all-messages .single:not(.collapsed) {
+  border-color: var(--wa-black);
 }
-#admin-messages.status-replied {
-  border-left-color: var(--wa-primary);
+#admin-messages .all-messages .single > div:not(:last-child) {
+  padding-bottom: 0.5rem;
+}
+#admin-messages .all-messages .intro {
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+}
+#admin-messages .all-messages .date, #admin-messages .all-messages .body {
+  color: var(--wa-gray-500);
+}
+#admin-messages .all-messages .date {
+  text-align: right;
+}
+#admin-messages .detailed {
+  margin-left: 3%;
+}
+#admin-messages .detailed .intro {
+  padding: 1rem 0;
+}
+#admin-messages .detailed .body {
+  background-color: var(--wa-white);
+  padding: 1rem;
 }
 
 .assessment .section {

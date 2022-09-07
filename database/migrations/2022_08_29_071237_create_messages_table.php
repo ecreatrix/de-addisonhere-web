@@ -24,7 +24,7 @@ class CreateMessagesTable extends Migration {
         Schema::create( 'messages', function ( Blueprint $table ) {
             $table->id();
 
-            $table->foreignId( 'user_id' )
+            $table->foreignId( 'user_id' ) // sender
                   ->references( 'id' )->on( 'users' )
                   ->onUpdate( 'cascade' )
                   ->onDelete( 'cascade' );

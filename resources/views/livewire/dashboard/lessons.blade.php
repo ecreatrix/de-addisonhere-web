@@ -1,4 +1,4 @@
-<div id="admin-lessons" class="submenu dashboard collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'lessons')) show @endif">
+<div id="admin-lessons" class="submenu dashboard collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'lessons') show @endif">
     <div class="layout-item">
         <div class="row justify-content-between">
             <div class="btn-group d-inline col">

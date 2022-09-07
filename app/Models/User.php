@@ -60,8 +60,6 @@ class User extends Authenticatable {
     }
 
     public function all_messages() {
-        return;
-        //clock( $this->received_messages );
         $received_messages = $this->received_messages;
         $sent_messages     = $this->sent_messages;
 
@@ -101,7 +99,8 @@ class User extends Authenticatable {
     }
 
     public function received_messages() {
-        return $this->hasMany( MessageMeta::class, 'receiver_id', 'id' );
+        //return $this->hasMany( MessageMeta::class );
+        return $this->hasMany( MessageMeta::class )->whereNull( 'previous_id' );
     }
 
     public function send_message_o( $recipient, $message, $subject ) {
@@ -109,7 +108,8 @@ class User extends Authenticatable {
     }
 
     public function sent_messages() {
-        return $this->hasMany( MessageMeta::class, 'sender_id', 'id' );
+        //return $this->hasMany( MessageMeta::class );
+        return $this->hasMany( MessageMeta::class )->whereNull( 'previous_id' );
     }
 
     public function tutee() {
