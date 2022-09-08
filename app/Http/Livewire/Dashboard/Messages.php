@@ -17,65 +17,123 @@ use Wa\Laramessage\Models\MessageRecipient;
 class Messages extends Component {
     public $messages = [], $users = [];
 
+    public function get_info( $message, $user ) {
+        $message_id = $message->id;
+        $sender     = $message->user;
+        $recipients = $message->recipients;
+        $created_at = $message->created_at->getTimestamp();
+        $parent     = $message->parent;
+        $meta       = $message->metas();
+
+        $classes = ['single', 'message-' . $message_id, 'collapsed'];
+        //clock( $recipients );
+
+        $array_key = $message_id;
+        if ( $parent ) {
+            $classes[] = 'has-parent';
+            $array_key = $parent->id;
+        }
+
+        //clock( $meta );
+        if ( NULL != $meta->last_read_at ) {
+            $classes[] = 'read';
+        }
+
+        if ( $sender->user_id === $user->id ) {
+            $classes[] = 'sender';
+        } else {
+            $classes[] = 'recipient';
+        }
+
+        //foreach ( $message_recipients as $recipient_object ) {
+        //$recipient    = $recipient_object->recipient;
+        //$recipients[] = $recipient;
+
+        //$this->users[$recipient->id] = $recipient;
+        //}
+
+        return [
+            'message'    => $message,
+            'meta'       => $meta,
+            'sender'     => $sender,
+            'recipients' => $recipients,
+            'classes'    => implode( ' ', $classes ),
+        ];
+    }
+
     public function mount() {
-        $test = MessageMeta::where( [['message_id', '=', 1], ['user_id', '=', 1]] )->get()->first();
+        $user = auth()->user();
+
+        $messages_array = $user->all_messages();
+        /*clock( $messages_array );
+        foreach ( $messages_array as $test ) {
         clock( $test->id );
-        return;
+        }
 
-        $user_messages_array = $user->all_messages();
+        clock( 'received:' );
+        $a = $user->received_messages()->get();
+        clock( $a );
+        foreach ( $a as $test ) {
+        clock( $test->id );
+        }
 
-        foreach ( $user_messages_array as $user_message ) {
-            $message = $user_message->message;
+        clock( 'sent:' );
+        $a = $user->sent_messages()->get();
+        clock( $a );
+        foreach ( $a as $test ) {
+        clock( $test->id );
+        }*/
+        $users = User::where( 'id', 3 )->orWhere( 'id', 1 )->get();
 
-            $message_id         = $message->id;
-            $sender             = $message->sender;
-            $message_recipients = $message->recipients;
-            $created_at         = $message->created_at->getTimestamp();
+        // Randomize message creation by user
+        //$messages_collection = collect( [] );
+        //foreach ( $users as $sender ) {
+        //    $messages_collection = $messages_collection->add( Message::factory( 2 )->set( 'sender_id', $sender )->create()->first() );
+        //}
 
-            $recipients               = [];
-            $this->users[$sender->id] = $sender;
+        //$messages_collection = $messages_collection->all();
+        //clock( $messages_collection );
+        //foreach ( $messages_collection as $message ) {
+        //    clock( $message );
+        //}
 
-            $classes = ['single', 'message-' . $message_id, 'collapsed'];
+        //return;
+        $messages = [];
+        foreach ( $messages_array as $message ) {
+            $message_id = $message->id;
+            $parent     = $message->parent;
+            clock( $message_id );
+            //clock( $message->recipients->first()->recipient );
+            continue;
 
-            clock( $user_message->next );
-            if ( $user_message->next ) {
-                $classes[] = 'has-next';
-                //clock( $user_message->next );
-                clock( 'message: ' . $message_id . ', next: ' . $user_message->next->message_id );
+            $info = $this->get_info( $message, $user );
+            //$messages[$message_id] = $info;
+
+            $array_key = $message_id;
+            if ( $parent ) {
+                $array_key = $parent->id;
             }
 
-            if ( NULL != $user_message->last_read_at ) {
-                $classes[] = 'read';
-            }
-
-            if ( $message->user_id === $user->id ) {
-                $classes[] = 'sender';
+            if ( $parent ) {
+                $messages[$array_key]['children'][$message_id] = $info;
+                //$messages[$array_key]['parent'][$parent->id]   = $this->get_info( $parent, $user );
             } else {
-                $classes[] = 'recipient';
+                //$message = Message::where( 'id', 3 )
+                $messages[$message_id]['parent'] = $this->get_info( $message, $user );
             }
-
-            foreach ( $message_recipients as $recipient_object ) {
-                $recipient    = $recipient_object->recipient;
-                $recipients[] = $recipient;
-
-                $this->users[$recipient->id] = $recipient;
-            }
-
-            $this->messages[$created_at] = [
-                'message'    => $message,
-                'meta'       => $user_message,
-                'sender'     => $sender,
-                'recipients' => $recipients,
-                'classes'    => implode( ' ', $classes ),
-            ];
         }
 
         //clock( $this->messages );
-        ksort( $this->messages );
+
+        //ksort( $this->messages );
+        //$this->messages = array_values( $messages );
+        $this->messages = $messages;
+
         //clock( $this->messages );
     }
 
     public function render() {
+        $this->messages = [];
         return view( 'livewire.dashboard.messages' );
     }
 }

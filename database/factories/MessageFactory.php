@@ -17,7 +17,7 @@ class MessageFactory extends Factory {
 
         return [
             'created_at' => $created,
-            'user_id'    => \App\Models\User::inRandomOrder()->first()->id,
+            'sender_id'  => \App\Models\User::inRandomOrder()->first()->id,
             'subject'    => implode( ' ', $this->faker->words( 5 ) ),
             'body'       => $this->faker->paragraph(),
         ];

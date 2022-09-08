@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Laravel\Sanctum\HasApiTokens;
 use Wa\Laramessage\Models\Message;
 use Wa\Laramessage\Models\MessageMeta;
+use Wa\Laramessage\Models\MessageRecipient;
 
 class User extends Authenticatable {
     use HasApiTokens, HasFactory, Notifiable;
@@ -60,10 +61,10 @@ class User extends Authenticatable {
     }
 
     public function all_messages() {
-        $received_messages = $this->received_messages;
-        $sent_messages     = $this->sent_messages;
+        $received_messages = $this->received_messages();
+        $sent_messages     = $this->sent_messages();
 
-        return $received_messages->merge( $sent_messages )->unique();
+        return $received_messages->merge( $sent_messages )->sortBy( 'created_at' );
     }
 
     public function full_name() {
@@ -100,16 +101,13 @@ class User extends Authenticatable {
 
     public function received_messages() {
         //return $this->hasMany( MessageMeta::class );
-        return $this->hasMany( MessageMeta::class )->whereNull( 'previous_id' );
-    }
-
-    public function send_message_o( $recipient, $message, $subject ) {
-        //App\Http\Controllers\MessagingController;
+        //return $this->belongsToMany( MessageRecipient::class, 'recipient_id', 'id' );
+        return $this->hasManyThrough( Message::class, MessageRecipient::class, 'recipient_id', 'id', 'id', 'message_id' )->get()->sortBy( 'created_at' );
     }
 
     public function sent_messages() {
         //return $this->hasMany( MessageMeta::class );
-        return $this->hasMany( MessageMeta::class )->whereNull( 'previous_id' );
+        return $this->hasMany( Message::class, 'sender_id', 'id' )->get()->sortBy( 'created_at' );
     }
 
     public function tutee() {

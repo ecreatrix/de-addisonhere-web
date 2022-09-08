@@ -24,10 +24,13 @@ class CreateMessagesTable extends Migration {
         Schema::create( 'messages', function ( Blueprint $table ) {
             $table->id();
 
-            $table->foreignId( 'user_id' ) // sender
+            $table->foreignId( 'sender_id' ) // sender
                   ->references( 'id' )->on( 'users' )
                   ->onUpdate( 'cascade' )
                   ->onDelete( 'cascade' );
+
+            $table->foreignId( 'parent_id' )->nullable() // for threading
+                  ->references( 'id' )->on( 'messages' );
 
             $table->longText( 'subject' )->nullable();
             $table->longText( 'body' )->nullable();
