@@ -27279,6 +27279,28 @@ readers do not read off random characters that represent icons */
   font-weight: 900;
 }
 
+/*!
+ * Font Awesome Pro 6.1.2 by @fontawesome - https://fontawesome.com
+ * License - https://fontawesome.com/license (Commercial License)
+ * Copyright 2022 Fonticons, Inc.
+ */
+:root, :host {
+  --fa-font-light: normal 300 1em/1 "Font Awesome 6 Pro";
+}
+
+@font-face {
+  font-family: "Font Awesome 6 Pro";
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+  src: url("../webfonts/fa-light-300.woff2") format("woff2"), url("../webfonts/fa-light-300.ttf") format("truetype");
+}
+.fal,
+.fa-light {
+  font-family: "Font Awesome 6 Pro";
+  font-weight: 300;
+}
+
 @media (min-width: 576px) {
   #main p:not(.alignfull) {
     max-width: 540px;
@@ -28352,11 +28374,29 @@ body.admin {
   margin-left: 3%;
 }
 #admin-messages .detailed .intro {
-  padding: 1rem 0;
+  padding-bottom: 1rem;
+  position: relative;
+}
+#admin-messages .detailed .subject {
+  font-weight: 600;
 }
 #admin-messages .detailed .body {
   background-color: var(--wa-white);
   padding: 1rem;
+}
+#admin-messages .detailed .children .single {
+  border-top: 2px solid var(--wa-gray-800);
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+}
+#admin-messages .detailed .actions {
+  text-align: right;
+}
+#admin-messages .detailed .actions .buttons {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .assessment .section {

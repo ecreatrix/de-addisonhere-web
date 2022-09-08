@@ -5,7 +5,7 @@
         <div class="row">
             <div class="col-4 all-messages">
                 @foreach($messages as $info)
-                    <div id="button-{{ $info['parent']['message']->id }}" class="{{ $info['parent']['classes'] }}"  data-bs-toggle="collapse" data-bs-target="#detailed-{{ $info[0]['message']->id }}" aria-expanded="true" aria-controls="detailed-{{ $info['parent']['message']->id }}">
+                    <div id="button-{{ $info['parent']['message']->id }}" class="{{ $info['parent']['classes'] }}"  data-bs-toggle="collapse" data-bs-target="#detailed-{{ $info['parent']['message']->id }}" aria-expanded="true" aria-controls="detailed-{{ $info['parent']['message']->id }}">
                         <div class="row intro">
                             <div class="sender col">{{ $info['parent']['sender']->full_name() }}</div> 
                             <div class="date col">{{ $info['parent']['message']->created_at->format( 'M d, Y' ) }}</div>
@@ -16,17 +16,16 @@
                 @endforeach
             </div>
             <div class="col detailed">
-                @foreach($messages as $single)
-                    @foreach($single as $info)
-                        <div id="detailed-{{ $info['message']->id }}" class="single collapse" data-bs-parent="#admin-messages">
-                            <div class="subject">{{ $info['message']->subject }}</div> 
-                            <div class="intro">
-                                <div class="sender">{{ $info['sender']->full_name() }}</div> 
-                                <div class="date">{{ $info['message']->created_at->format( 'M d, Y' ) }} {{ $info['message']->created_at->format( 'g:i A' ) }}</div>
-                            </div>
-                            <div class="body">{{ $info['message']->body }}</div> 
-                        </div>
-                    @endforeach
+                @foreach($messages as $info)
+                    <div id="detailed-{{ $info['parent']['message']->id }}" class="single collapse {{ $info['parent']['classes'] }}" data-bs-parent="#admin-messages">
+                        <x-admin.message :info="$info['parent']"/>
+
+                        @if(array_key_exists('children', $info))
+                            <div class="children">@foreach($info['children'] as $child)
+                                <x-admin.message :info="$child"/>
+                            @endforeach</div>
+                        @endif
+                    </div>
                 @endforeach
             </div>
         </div>

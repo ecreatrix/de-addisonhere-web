@@ -35,12 +35,12 @@ class MessageSeeder extends Seeder {
 
     public function run() {
         $users = User::all();
-        $users = User::where( 'id', 3 )->orWhere( 'id', 1 )->orWhere( 'id', 10 )->orWhere( 'id', 5 )->get();
-        $users = User::where( 'id', 3 )->get();
+        //$users = User::where( 'id', 3 )->orWhere( 'id', 1 )->orWhere( 'id', 10 )->orWhere( 'id', 5 )->get();
+        //$users = User::where( 'id', 3 )->get();
 
         // Randomize message creation by user
         foreach ( $users as $sender ) {
-            $messages = Message::factory( 2 )->set( 'sender_id', $sender )->create();
+            $messages = Message::factory( 5 )->set( 'sender_id', $sender )->create();
 
             foreach ( $messages as $message ) {
                 $recipient          = User::whereNot( 'id', $sender->id )->inRandomOrder()->first();
@@ -87,45 +87,42 @@ class MessageSeeder extends Seeder {
                         $has_next = true;
                     } else if ( $message_chain_type < 50 ) {
                         // Has previous message
-                        //$has_previous = true;
+                        $has_previous = true;
                     } else if ( $message_chain_type < 65 ) {
                         // Has next and previous message
-                        $has_next = true;
-                        //$has_previous = true;
+                        $has_next     = true;
+                        $has_previous = true;
                     }
 
-                    $has_next = true;
+                    //$has_next = true;
+                    //$has_previous = true;
 
+                    $reply_date = $message_created_at->addDays( rand( 1, 8 ) );
                     if ( $has_next ) {
                         $message_recipient = $message->recipients->first()->recipient;
-                        //$random              = $this->helper_random_users( $sender, $recipient );
-                        //$random_user = User::whereNot( 'id', $sender->id )->inRandomOrder()->first();
-                        //$sender2             = $random['sender'];
-                        //$recipient2          = $random['recipient'];
-                        $message2            = Message::factory( 1 )->set( 'sender_id', $message_recipient )->set( 'parent_id', $message->id )->create()->first();
-                        $message2_created_at = $message2->created_at;
 
-                        $meta_sender2    = MessageMeta::factory( 1 )->for( $message2 )->for( $sender )->create();
-                        $meta_recipient2 = MessageMeta::factory( 1 )->for( $message2 )->for( $message_recipient )->create();
+                        $message2 = Message::factory( 1 )->set( 'sender_id', $message_recipient )->set( 'parent_id', $message->id )->set( 'created_at', $reply_date )->create()->first();
 
-                        MessageRecipient::factory( 1 )->for( $message2 )->set( 'recipient_id', $sender )->set( 'created_at', $message2_created_at )->create();
+                        $meta_sender2    = MessageMeta::factory( 1 )->for( $message2 )->for( $sender )->set( 'created_at', $reply_date )->create();
+                        $meta_recipient2 = MessageMeta::factory( 1 )->for( $message2 )->for( $message_recipient )->set( 'created_at', $reply_date )->create();
+
+                        MessageRecipient::factory( 1 )->for( $message2 )->set( 'recipient_id', $sender )->set( 'created_at', $reply_date )->create();
                     }
 
                     if ( $has_previous ) {
-                        //$random              = $this->helper_random_users( $sender, $recipient );
-                        $random_user = User::whereNot( 'id', $sender->id )->inRandomOrder()->first();
-                        //$sender2             = $random['sender'];
-                        //$recipient2          = $random['recipient'];
-                        $message2            = Message::factory( 1 )->set( 'sender_id', $sender )->create()->first();
-                        $message2_created_at = $message2->created_at;
+                        $message_recipient = $message->recipients->first()->recipient;
 
-                        $meta_sender2 = MessageMeta::factory( 1 )->for( $message2 )->for( $sender )->create();
+                        $message2   = Message::factory( 1 )->set( 'sender_id', $message_recipient )->create()->first();
+                        $reply_date = $message2->created_at->addDays( 4 );
 
-                        $meta_recipient2 = MessageMeta::factory( 1 )->for( $message2 )->for( $random_user )->create();
+                        $meta_sender2    = MessageMeta::factory( 1 )->for( $message2 )->for( $sender )->set( 'created_at', $reply_date )->create();
+                        $meta_recipient2 = MessageMeta::factory( 1 )->for( $message2 )->for( $message_recipient )->set( 'created_at', $reply_date )->create();
 
-                        MessageRecipient::factory( 1 )->for( $message2 )->set( 'recipient_id', $random_user->id )->set( 'created_at', $message2_created_at )->create();
+                        MessageRecipient::factory( 1 )->for( $message2 )->set( 'recipient_id', $sender )->set( 'created_at', $reply_date )->create();
 
-                        $message->parent_id = $message2->id;
+                        $message->parent_id                      = $message2->id;
+                        $message->created_at                     = $reply_date;
+                        $message->recipients->first()->recipient = $sender->id;
                         $message->save();
                     }
                 }

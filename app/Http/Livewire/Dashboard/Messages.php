@@ -17,12 +17,32 @@ use Wa\Laramessage\Models\MessageRecipient;
 class Messages extends Component {
     public $messages = [], $users = [];
 
-    public function get_info( $message, $user ) {
+    public function get_children( $user, $message, &$children ) {
+        $child = $message->child;
+        //clock( $child );
+        if ( null == $child ) {
+            // Stop searching for more
+
+            return $children;
+        } else {
+            // Get next child
+            $message_id = $child->id;
+            $created_at = $child->created_at->getTimestamp();
+            $key        = $created_at;
+            //$key        = $message_id;
+            //clock( $key );
+
+            $children[] = $this->get_info( $user, $child );
+            return $this->get_children( $user, $child, $children );
+        }
+    }
+
+    public function get_info( $user, $message ) {
         $message_id = $message->id;
         $sender     = $message->user;
         $recipients = $message->recipients;
-        $created_at = $message->created_at->getTimestamp();
         $parent     = $message->parent;
+        $child      = $message->child;
         $meta       = $message->metas();
 
         $classes = ['single', 'message-' . $message_id, 'collapsed'];
@@ -30,8 +50,11 @@ class Messages extends Component {
 
         $array_key = $message_id;
         if ( $parent ) {
-            $classes[] = 'has-parent';
-            $array_key = $parent->id;
+            $classes[] = 'has-parent parent-' . $parent->id;
+        }
+
+        if ( $child ) {
+            $classes[] = 'has-child child-' . $child->id;
         }
 
         //clock( $meta );
@@ -52,25 +75,27 @@ class Messages extends Component {
         //$this->users[$recipient->id] = $recipient;
         //}
 
-        return [
-            'message'    => $message,
-            'meta'       => $meta,
-            'sender'     => $sender,
-            'recipients' => $recipients,
-            'classes'    => implode( ' ', $classes ),
-        ];
+        //clock( $message_id . ' ' . $message->user_permitted( $user ) . ' ' . $user === $sender );
+        if ( $message->user_permitted( $user ) ) {
+            return [
+                'message'    => $message,
+                'meta'       => $meta,
+                'sender'     => $sender,
+                'recipients' => $recipients,
+                'classes'    => implode( ' ', $classes ),
+            ];
+        }
     }
 
     public function mount() {
         $user = auth()->user();
 
         $messages_array = $user->all_messages();
-        /*clock( $messages_array );
         foreach ( $messages_array as $test ) {
-        clock( $test->id );
+            //clock( $test->id );
         }
 
-        clock( 'received:' );
+        /*clock( 'received:' );
         $a = $user->received_messages()->get();
         clock( $a );
         foreach ( $a as $test ) {
@@ -102,24 +127,21 @@ class Messages extends Component {
         foreach ( $messages_array as $message ) {
             $message_id = $message->id;
             $parent     = $message->parent;
-            clock( $message_id );
-            //clock( $message->recipients->first()->recipient );
-            continue;
+            $child      = $message->child;
+            $created_at = $message->created_at->getTimestamp();
+            //clock( $message_id );
 
-            $info = $this->get_info( $message, $user );
-            //$messages[$message_id] = $info;
+            $info = $this->get_info( $user, $message );
+            $key  = $created_at;
+            //$key  = $message_id;
 
-            $array_key = $message_id;
-            if ( $parent ) {
-                $array_key = $parent->id;
-            }
+            $messages[$key]['parent'] = $info;
+            if ( $child ) {
+                // Conversation
+                //clock( 'message: ' . $message->id . ' by: ' . $message->sender_id . ' at: ' . $message->created_at->getTimestamp() . ' -> message ' . $child->id . ' by: ' . $child->sender_id . ' at: ' . $child->created_at->getTimestamp() );
 
-            if ( $parent ) {
-                $messages[$array_key]['children'][$message_id] = $info;
-                //$messages[$array_key]['parent'][$parent->id]   = $this->get_info( $parent, $user );
-            } else {
-                //$message = Message::where( 'id', 3 )
-                $messages[$message_id]['parent'] = $this->get_info( $message, $user );
+                $children                   = [];
+                $messages[$key]['children'] = $this->get_children( $user, $message, $children );
             }
         }
 
@@ -128,12 +150,12 @@ class Messages extends Component {
         //ksort( $this->messages );
         //$this->messages = array_values( $messages );
         $this->messages = $messages;
-
         //clock( $this->messages );
+
     }
 
     public function render() {
-        $this->messages = [];
+        //$this->messages = [];
         return view( 'livewire.dashboard.messages' );
     }
 }
