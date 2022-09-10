@@ -15,7 +15,70 @@ use Wa\Laramessage\Models\MessageMeta;
 use Wa\Laramessage\Models\MessageRecipient;
 
 class Messages extends Component {
-    public $messages = [], $users = [];
+    public $messages = [], $users = [], $active_chain = false, $active_message = false;
+
+    public function actions_activate( $top_id, $id ) {
+        $this->active_message = $id;
+        $this->active_chain   = $top_id;
+
+        $this->initial_render = false;
+
+        //clock( 'chain: ' . $this->active_chain . ', activate: ' . $this->active_message );
+
+        return session()->flash( 'dashboard-updated-messages', true );
+    }
+
+    public function actions_archive( $top_id, $id ) {
+        $user                 = auth()->user();
+        $this->active_message = false;
+        $this->active_chain   = false;
+
+        //clock( 'chain: ' . $top_id . ', read: ' . $id );
+        $messages = Message::whereId( $id )->get();
+        //clock( $messages );
+        foreach ( $messages as $message ) {
+            $meta         = MessageMeta::where( [['user_id', $user->id], ['message_id', $message->id]] )->first();
+            $meta->status = 'archive';
+            $meta->save();
+        }
+
+        return session()->flash( 'dashboard-updated-messages', true );
+    }
+
+    public function actions_read( $top_id, $id ) {
+        clock( 'chain: ' . $top_id . ', read: ' . $id );
+        $this->actions_read_updating( $top_id, $id, now() );
+    }
+
+    public function actions_read_updating( $top_id, $id, $date = null ) {
+        $user = auth()->user();
+
+        $messages = Message::whereId( $top_id )->orWhere( 'parent_id', $top_id )->get();
+        foreach ( $messages as $message ) {
+            $meta               = MessageMeta::where( [['user_id', $user->id], ['message_id', $message->id]] )->first();
+            $meta->last_read_at = $date;
+
+            if ( 25 == $message->id ) {
+                clock( $meta->last_read_at );
+            }
+            $meta->save();
+        }
+
+        return session()->flash( 'dashboard-updated-messages', true );
+    }
+
+    public function actions_reset() {
+        $this->skipRender();
+
+        $this->active_message = false;
+        $this->active_chain   = false;
+        return session()->flash( 'dashboard-updated-messages', true );
+    }
+
+    public function actions_unread( $top_id, $id ) {
+        clock( 'chain: ' . $top_id . ', unread: ' . $id );
+        $this->actions_read_updating( $top_id, $id );
+    }
 
     public function get_children( $user, $message, &$children ) {
         $child = $message->child;
@@ -37,6 +100,42 @@ class Messages extends Component {
         }
     }
 
+    public function get_classes( $message_id, $button = true ) {
+        $user    = auth()->user();
+        $message = Message::whereId( $message_id )->first();
+        $meta    = MessageMeta::where( [['user_id', $user->id], ['message_id', $message_id]] )->first();
+        $sender  = $message->user;
+        $parent  = $message->parent;
+        $child   = $message->child;
+
+        $parent_id = $parent ? $parent->id : false;
+
+        $classes = ['single', 'message-' . $message_id];
+
+        $classes[] = $parent_id ? 'has-parent parent-' . $parent_id : null;
+
+        $classes[] = $child ? 'has-child child-' . $child->id : null;
+
+        $classes[] = NULL != $meta->last_read_at ? 'read' : null;
+        if ( 25 == $message_id ) {
+            clock( $meta->last_read_at );
+        }
+
+        $classes[] = $sender->id === $user->id ? 'sender' : 'recipient';
+
+        $classes[] = NULL != $meta->status ? $meta->status : null;
+
+        if ( ! $this->active_chain || $this->active_chain != $message_id && $this->active_message != $parent_id ) {
+            if ( $button ) {
+                $classes[] = 'collapsed';
+            } else {
+                $classes[] = 'collapse';
+            }
+        }
+
+        return implode( ' ', array_filter( $classes ) );
+    }
+
     public function get_info( $user, $message ) {
         $message_id = $message->id;
         $sender     = $message->user;
@@ -44,46 +143,28 @@ class Messages extends Component {
         $parent     = $message->parent;
         $child      = $message->child;
         $meta       = $message->metas();
+        $created_at = $message->created_at;
 
         $classes = ['single', 'message-' . $message_id, 'collapsed'];
-        //clock( $recipients );
 
         $array_key = $message_id;
-        if ( $parent ) {
-            $classes[] = 'has-parent parent-' . $parent->id;
-        }
 
-        if ( $child ) {
-            $classes[] = 'has-child child-' . $child->id;
-        }
-
-        //clock( $meta );
-        if ( NULL != $meta->last_read_at ) {
-            $classes[] = 'read';
-        }
-
-        if ( $sender->user_id === $user->id ) {
-            $classes[] = 'sender';
-        } else {
-            $classes[] = 'recipient';
-        }
-
-        //foreach ( $message_recipients as $recipient_object ) {
-        //$recipient    = $recipient_object->recipient;
-        //$recipients[] = $recipient;
-
-        //$this->users[$recipient->id] = $recipient;
-        //}
-
-        //clock( $message_id . ' ' . $message->user_permitted( $user ) . ' ' . $user === $sender );
         if ( $message->user_permitted( $user ) ) {
-            return [
-                'message'    => $message,
-                'meta'       => $meta,
-                'sender'     => $sender,
-                'recipients' => $recipients,
-                'classes'    => implode( ' ', $classes ),
+            $info = [
+                'message_id'  => $message_id,
+                'parent_id'   => null == $parent ? false : $parent->id,
+                'child_id'    => null == $child ? false : $child->id,
+                'sender_name' => $sender->full_name(),
+                'date'        => $created_at->format( 'M d, Y' ),
+                'date_time'   => $created_at->format( 'M d, Y' ) . ' ' . $created_at->format( 'g:i A' ),
+                'message'     => $message->toArray(),
+                'meta'        => $meta->toArray(),
+                'sender'      => $sender->toArray(),
+                'recipients'  => $recipients->toArray(),
             ];
+
+            //$info['classes'] = $this->get_classes( $info );
+            return $info;
         }
     }
 
@@ -91,67 +172,27 @@ class Messages extends Component {
         $user = auth()->user();
 
         $messages_array = $user->all_messages();
-        foreach ( $messages_array as $test ) {
-            //clock( $test->id );
-        }
 
-        /*clock( 'received:' );
-        $a = $user->received_messages()->get();
-        clock( $a );
-        foreach ( $a as $test ) {
-        clock( $test->id );
-        }
-
-        clock( 'sent:' );
-        $a = $user->sent_messages()->get();
-        clock( $a );
-        foreach ( $a as $test ) {
-        clock( $test->id );
-        }*/
         $users = User::where( 'id', 3 )->orWhere( 'id', 1 )->get();
 
-        // Randomize message creation by user
-        //$messages_collection = collect( [] );
-        //foreach ( $users as $sender ) {
-        //    $messages_collection = $messages_collection->add( Message::factory( 2 )->set( 'sender_id', $sender )->create()->first() );
-        //}
-
-        //$messages_collection = $messages_collection->all();
-        //clock( $messages_collection );
-        //foreach ( $messages_collection as $message ) {
-        //    clock( $message );
-        //}
-
-        //return;
         $messages = [];
         foreach ( $messages_array as $message ) {
             $message_id = $message->id;
             $parent     = $message->parent;
             $child      = $message->child;
             $created_at = $message->created_at->getTimestamp();
-            //clock( $message_id );
 
             $info = $this->get_info( $user, $message );
             $key  = $created_at;
-            //$key  = $message_id;
 
-            $messages[$key]['parent'] = $info;
+            $messages[$key] = $info;
             if ( $child ) {
-                // Conversation
-                //clock( 'message: ' . $message->id . ' by: ' . $message->sender_id . ' at: ' . $message->created_at->getTimestamp() . ' -> message ' . $child->id . ' by: ' . $child->sender_id . ' at: ' . $child->created_at->getTimestamp() );
-
                 $children                   = [];
                 $messages[$key]['children'] = $this->get_children( $user, $message, $children );
             }
         }
 
-        //clock( $this->messages );
-
-        //ksort( $this->messages );
-        //$this->messages = array_values( $messages );
         $this->messages = $messages;
-        //clock( $this->messages );
-
     }
 
     public function render() {

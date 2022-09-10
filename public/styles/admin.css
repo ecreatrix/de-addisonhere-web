@@ -28370,6 +28370,9 @@ body.admin {
 #admin-messages .all-messages .date {
   text-align: right;
 }
+#admin-messages .all-messages .archive {
+  color: red;
+}
 #admin-messages .detailed {
   margin-left: 3%;
 }
@@ -28392,11 +28395,28 @@ body.admin {
 #admin-messages .detailed .actions {
   text-align: right;
 }
-#admin-messages .detailed .actions .buttons {
+#admin-messages .detailed .actions .dropdown-menu {
+  background-color: var(--wa-primary);
+  padding: 0.5rem;
+}
+#admin-messages .detailed .actions .action {
+  cursor: pointer;
+}
+#admin-messages .detailed .single {
+  position: relative;
+}
+#admin-messages .detailed .single :after {
+  content: "";
+  height: calc(100% + 2rem);
+  left: -1rem;
+  pointer-events: none;
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  top: -1rem;
+  transition: background-color 0.2s;
+  width: calc(100% + 2rem);
+}
+#admin-messages .detailed .inactive:after {
+  background-color: rgba(var(--wa-gray-500-rgb), 0.5);
 }
 
 .assessment .section {
