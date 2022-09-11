@@ -33,8 +33,6 @@ class CreateMessagesMetasTable extends Migration {
                   ->onUpdate( 'cascade' )
                   ->onDelete( 'cascade' );
 
-            $table->string( 'status' )->nullable(); // draft, archived, softdeleted
-
             $table->dateTime( 'last_read_at' )->nullable();
             $table->timestamps();
         } );

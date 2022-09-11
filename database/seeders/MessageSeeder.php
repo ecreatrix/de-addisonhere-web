@@ -9,6 +9,7 @@ use Wa\Laramessage\Models\Message;
 use Wa\Laramessage\Models\MessageAttachment;
 use Wa\Laramessage\Models\MessageMeta;
 use Wa\Laramessage\Models\MessageRecipient;
+use Wa\Laramessage\Models\MessageTag;
 
 class MessageSeeder extends Seeder {
     /**
@@ -46,8 +47,11 @@ class MessageSeeder extends Seeder {
                 $recipient          = User::whereNot( 'id', $sender->id )->inRandomOrder()->first();
                 $message_created_at = $message->created_at;
 
-                $meta_sender    = MessageMeta::factory( 1 )->for( $message )->for( $sender )->read()->create();
+                $meta_sender = MessageMeta::factory( 1 )->for( $message )->for( $sender )->read()->create();
+                //MessageTag::factory( 1 )->for( $message )->for( $sender )->create();
+
                 $meta_recipient = MessageMeta::factory( 1 )->for( $message )->for( $recipient );
+                //MessageTag::factory( 1 )->for( $message )->for( $recipient )->create();
 
                 MessageRecipient::factory( 1 )->for( $message )->set( 'recipient_id', $recipient->id )->set( 'created_at', $message_created_at )->create();
 
@@ -58,9 +62,7 @@ class MessageSeeder extends Seeder {
                     $recipient2 = User::inRandomOrder()->first();
 
                     $meta_recipient = MessageMeta::factory( 1 )->for( $message )->for( $recipient2 );
-                    //$factory_collection = $factory_collection->add( $meta_recipient );
-
-                    //MessageRecipient::factory( 1 )->for( $message )->set( 'recipient_id', $recipient2->id )->set( 'created_at', $message_created_at )->create();
+                    //MessageTag::factory( 1 )->for( $message )->for( $recipient2 )->create();
 
                     $multiple_recipients = rand( 1, 100 );
                 }
