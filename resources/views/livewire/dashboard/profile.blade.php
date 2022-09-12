@@ -1,4 +1,4 @@
-<div id="admin-profile" class="collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'profile') show @endif">
+<div id="admin-profile" class="collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'profile') show @endif" wire:ignore.self>
 
     <div class="layout-item">
         <h4>Profile</h4>

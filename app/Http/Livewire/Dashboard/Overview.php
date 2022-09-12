@@ -6,8 +6,12 @@ use Livewire\Component;
 
 class Overview extends Component {
     public function mount() {
-        //session()->flush();
-
+        /*$sessions = ['profile', 'pssword', 'settings', 'lessons', 'messages', 'assessment', 'calendar'];
+    foreach ( $sessions as $session ) {
+    session()->forget( 'dashboard-updated-' . $session );
+    session()->forget( 'dashboard-message-' . $session );
+    session()->forget( 'dashboard-alert-' . $session );
+    }*/
     }
 
     public function render() {
@@ -38,7 +42,7 @@ class Overview extends Component {
             //else if ( session()->has( 'dashboard-updated-calendar' ) || session()->has( 'dashboard-message-calendar' ) || session()->has( 'dashboard-alert-calendar' ) ) {
             return 'calendar';
         } else {
-            return 'messages';
+            //return 'messages';
             return 'overview';
         }
     }

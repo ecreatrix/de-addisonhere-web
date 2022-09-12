@@ -1,4 +1,4 @@
-<div id="admin-messages" class="collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'messages') show @endif">
+<div id="admin-messages" class="collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'messages') show @endif" wire:ignore.self>
     <div class="layout-item">
         <div class="mb-4 heading">
             <h4 class="">Messages</h4>
