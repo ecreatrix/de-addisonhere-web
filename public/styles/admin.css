@@ -28494,6 +28494,16 @@ body.admin {
 #admin-messages .all-messages .date {
   text-align: right;
 }
+#admin-messages .all-messages .single.deleted {
+  background-color: var(--wa-gray-700);
+  color: var(--wa-gray-300);
+}
+#admin-messages .all-messages .single.deleted:before {
+  border-left-color: var(--wa-black);
+}
+#admin-messages .all-messages .single.deleted .body {
+  color: var(--wa-gray-800);
+}
 #admin-messages .all-messages .single.reported {
   background-color: var(--wa-secondary);
 }
@@ -28503,15 +28513,15 @@ body.admin {
 #admin-messages .all-messages .single.reported .date, #admin-messages .all-messages .single.reported .body {
   color: var(--wa-gray-900);
 }
-#admin-messages .all-messages .button.collapsed .single.archived .subject, #admin-messages .all-messages .button.collapsed .single.archived .date, #admin-messages .all-messages .button.collapsed .single.archived .body {
-  height: 0;
-  opacity: 0;
-}
 #admin-messages .all-messages .single.archived {
   color: var(--wa-gray-500);
 }
-#admin-messages .all-messages .single.archived.reported {
+#admin-messages .all-messages .single.archived.reported:not(.deleted) {
   color: var(--wa-gray-900);
+}
+#admin-messages .all-messages .button.collapsed .single.archived .subject, #admin-messages .all-messages .button.collapsed .single.archived .date, #admin-messages .all-messages .button.collapsed .single.archived .body {
+  height: 0;
+  opacity: 0;
 }
 #admin-messages .detailed {
   margin-left: 3%;
@@ -28538,6 +28548,9 @@ body.admin {
 }
 #admin-messages .detailed .actions {
   text-align: right;
+}
+#admin-messages .detailed .actions .options {
+  display: flex;
 }
 #admin-messages .detailed .actions .dropdown-menu {
   background-color: var(--wa-primary);
@@ -28569,6 +28582,15 @@ body.admin {
   background-color: var(--wa-white);
   padding: 1rem;
 }
+#admin-messages .detailed .wrapper .archived .block {
+  background-color: var(--wa-gray-500);
+}
+#admin-messages .detailed .wrapper .deleted .block {
+  background-color: var(--wa-gray-800);
+}
+#admin-messages .detailed .wrapper .deleted .block .intro {
+  color: var(--wa-gray-500);
+}
 #admin-messages .detailed .wrapper .reported .block {
   background-color: var(--wa-secondary);
 }
@@ -28577,9 +28599,6 @@ body.admin {
 }
 #admin-messages .detailed .wrapper .reported .block .intro .date, #admin-messages .detailed .wrapper .reported .block .intro .body {
   color: var(--wa-gray-900);
-}
-#admin-messages .detailed .wrapper .archived .block {
-  background-color: var(--wa-gray-500);
 }
 #admin-messages .detailed .message {
   font-size: 1.2rem;
@@ -28593,6 +28612,25 @@ body.admin {
 }
 #admin-messages .compose textarea {
   height: initial;
+}
+#admin-messages .updating {
+  position: relative;
+}
+#admin-messages .updating .message-processing {
+  display: flex;
+}
+#admin-messages .message-processing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  background-color: rgba(173, 181, 189, 0.6);
+  display: none;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+  z-index: 1090;
 }
 
 .assessment .section {

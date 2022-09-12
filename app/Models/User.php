@@ -126,12 +126,12 @@ class User extends Authenticatable {
     public function received_messages() {
         //return $this->hasMany( MessageMeta::class );
         //return $this->belongsToMany( MessageRecipient::class, 'recipient_id', 'id' );
-        return $this->hasManyThrough( Message::class, MessageRecipient::class, 'recipient_id', 'id', 'id', 'message_id' )->whereNull( 'parent_id' )->get()->sortBy( 'created_at' );
+        return $this->hasManyThrough( Message::class, MessageRecipient::class, 'recipient_id', 'id', 'id', 'message_id' )->withTrashed()->whereNull( 'parent_id' )->get()->sortBy( 'created_at' );
     }
 
     public function sent_messages() {
         //return $this->hasMany( MessageMeta::class );
-        return $this->hasMany( Message::class, 'sender_id', 'id' )->whereNull( 'parent_id' )->get()->sortBy( 'created_at' );
+        return $this->hasMany( Message::class, 'sender_id', 'id' )->withTrashed()->whereNull( 'parent_id' )->get()->sortBy( 'created_at' );
     }
 
     public function tutee() {

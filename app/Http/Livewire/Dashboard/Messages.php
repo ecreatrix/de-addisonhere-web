@@ -37,9 +37,11 @@ class Messages extends Component {
     }
 
     public function actions_delete( $top_id, $id ) {
-        clock( 'actions_delete ' );
+        $message = Message::withTrashed()->find( $id );
+        $key     = $message->created_at->getTimestamp();
+        $message->delete();
 
-        $this->actions_activate( $top_id, $id );
+        $this->update_messages( $message );
     }
 
     public function actions_read( $top_id, $id, $read ) {
@@ -50,13 +52,11 @@ class Messages extends Component {
             $date = now();
         }
 
-        $messages = Message::whereId( $top_id )->orWhere( 'parent_id', $top_id )->get();
+        $messages = Message::withTrashed()->whereId( $top_id )->orWhere( 'parent_id', $top_id )->get();
         foreach ( $messages as $message ) {
             //clock( 'message: ' . $message->id );
             $ancestors = $message->ancestors();
             if ( $ancestors && $ancestors->first() && $ancestors->first()->id != $message->id ) {
-                //clock( 'ancestors' );
-                //clock( $ancestors );
                 foreach ( $ancestors as $ancestor ) {
                     $this->actions_read_mark( $ancestor, $date );
                 }
@@ -80,7 +80,6 @@ class Messages extends Component {
         $meta->last_read_at = $date;
 
         $meta->save();
-        //clock( $message->id . ' ' . MessageMeta::where( [['user_id', $this->user->id], ['message_id', $message->id]] )->first()->last_read_at );
         $this->update_messages( $message );
     }
 
@@ -95,7 +94,7 @@ class Messages extends Component {
 
         $this->user = auth()->user();
 
-        $message = Message::whereId( $id )->first();
+        $message = Message::withTrashed()->find( $id );
 
         $tags = $message->tags;
 
@@ -131,7 +130,7 @@ class Messages extends Component {
 
         $data = $validator->validate();
 
-        $message = Message::create( ['sender_id' => $this->user->id, 'parent_id' => $this->compose_parent_id, 'subject' => $this->compose_subject, 'body' => $this->compose_body] );
+        $message = Message::withTrashed()->create( ['sender_id' => $this->user->id, 'parent_id' => $this->compose_parent_id, 'subject' => $this->compose_subject, 'body' => $this->compose_body] );
 
         if ( ! $message ) {
             // TODO send automatic email to admin with errors
@@ -157,7 +156,7 @@ class Messages extends Component {
         if ( null == $this->compose_parent_id ) {
             $this->all_messages[$key]['parent'] = $this->get_info( $message );
         } else {
-            $parent_key = Message::whereId( $this->compose_parent_id )->first()->created_at->getTimestamp();
+            $parent_key = Message::withTrashed()->find( $this->compose_parent_id )->created_at->getTimestamp();
 
             $this->all_messages[$parent_key]['children'][$key] = $this->get_info( $message );
         }
@@ -166,11 +165,10 @@ class Messages extends Component {
     }
 
     public function get_classes( $top_id, $message_id, $button = false ) {
-        $this->user = auth()->user();
-        $message    = Message::whereId( $message_id )->first();
+        $message = Message::withTrashed()->find( $message_id );
 
         if ( $message_id > 311 ) {
-            clock( $message->toArray() );
+            //clock( $message->toArray() );
         }
 
         $sender = $message->user;
@@ -194,6 +192,8 @@ class Messages extends Component {
         $classes[] = $children ? 'has-child' : null;
 
         $classes[] = is_countable( $tags ) && count( $tags ) > 0 ? implode( ' ', $tags ) : 'no-tags';
+
+        $classes[] = $message->deleted_at ? 'deleted' : null;
 
         if ( $button && $children ) {
             foreach ( $children as $child ) {
@@ -223,6 +223,7 @@ class Messages extends Component {
         if ( $message->user_permitted( $this->user ) ) {
             $info = [
                 'message_id'  => $message_id,
+                'deleted'     => $message->deleted_at ? $message->deleted_at->format( 'M d, Y' ) : null,
                 'parent_id'   => null == $parent ? false : $parent->id,
                 'sender_name' => $sender->full_name(),
                 'date'        => $created_at->format( 'M d, Y' ),
@@ -283,8 +284,6 @@ class Messages extends Component {
     }
 
     public function update_messages( $message ) {
-        $this->user = auth()->user();
-
         $ancestor = $message->first_in_chain();
         $children = [];
         $children = $message->children( $message, $children );
