@@ -75,10 +75,10 @@ class Profile extends Component {
         $saved = $user->save();
 
         if ( $saved ) {
-            return session()->flash( 'dashboard-message-password', 'Update successful.' );
+            //return session()->flash( 'dashboard-message-password', 'Update successful.' );
         }
 
-        return session()->flash( 'dashboard-alert-password', 'Update unsuccessful, please get in touch for help.' );
+        //return session()->flash( 'dashboard-alert-password', 'Update unsuccessful, please get in touch for help.' );
     }
 
     public function profile() {
@@ -142,7 +142,7 @@ class Profile extends Component {
         $saved = $user->save();
 
         if ( $saved ) {
-            return session()->flash( 'dashboard-message-profile', 'Update successful.' );
+            //return session()->flash( 'dashboard-message-profile', 'Update successful.' );
         }
 
         session()->flash( 'dashboard-alert-profile', 'Update unsuccessful, please get in touch for help.' );

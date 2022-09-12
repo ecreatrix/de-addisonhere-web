@@ -33,14 +33,19 @@ class Messages extends Component {
 
         //clock( 'chain: ' . $this->active_chain . ', activate: ' . $this->active_message );
 
-        return session()->flash( 'dashboard-updated-messages', true );
+        //return session()->flash( 'dashboard-updated-messages', true );
     }
 
-    public function actions_delete( $top_id, $id ) {
+    public function actions_delete( $id ) {
         $message = Message::withTrashed()->find( $id );
-        $key     = $message->created_at->getTimestamp();
-        $message->delete();
 
+        if ( $message->trashed() ) {
+            $message->restore();
+        } else {
+            $message->delete();
+        }
+
+        $message->save();
         $this->update_messages( $message );
     }
 
@@ -86,7 +91,7 @@ class Messages extends Component {
     public function actions_set_parent( $top_id ) {
         $this->compose_parent_id = $top_id;
 
-        return session()->flash( 'dashboard-updated-messages', true );
+        //return session()->flash( 'dashboard-updated-messages', true );
     }
 
     public function actions_tags( $top_id, $id, $status = null ) {
@@ -167,8 +172,8 @@ class Messages extends Component {
     public function get_classes( $top_id, $message_id, $button = false ) {
         $message = Message::withTrashed()->find( $message_id );
 
-        if ( $message_id > 311 ) {
-            //clock( $message->toArray() );
+        if ( 25 == $message_id ) {
+            clock( $message->trashed() && $message->deleted_at );
         }
 
         $sender = $message->user;
@@ -193,7 +198,7 @@ class Messages extends Component {
 
         $classes[] = is_countable( $tags ) && count( $tags ) > 0 ? implode( ' ', $tags ) : 'no-tags';
 
-        $classes[] = $message->deleted_at ? 'deleted' : null;
+        $classes[] = $message->trashed() && $message->deleted_at ? 'deleted' : null;
 
         if ( $button && $children ) {
             foreach ( $children as $child ) {

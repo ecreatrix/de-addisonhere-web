@@ -37,11 +37,13 @@
 
                             @else <li class="action" wire:click="actions_tags({{ $top_id }}, {{ $info['message_id'] }}, 'archived')">Archive</li> @endif
 
-                            <li class="action" wire:click="actions_delete({{ $top_id }}, {{ $info['message_id'] }})">Delete</li>
-
-                            @if( in_array( 'reported', $info['tags'] )) <li class="action" wire:click="actions_tags({{ $top_id }}, {{ $info['message_id'] }}, 'unreport')">Unreport</li>
+                            @if( in_array( 'reported', $info['tags'] )) <li class="action" wire:click="actions_tags({{ $top_id }}, {{ $info['message_id'] }}, 'unreport')">Cancel Report</li>
 
                             @else <li class="action" wire:click="actions_tags({{ $top_id }}, {{ $info['message_id'] }}, 'reported')">Report</li> @endif
+
+                            @if( $info['deleted'] ) <li class="action" wire:click="actions_delete({{ $info['message_id'] }} )">Cancel Deletion</li>
+
+                            @else <li class="action" wire:click="actions_delete({{ $info['message_id'] }} )">Delete</li> @endif
                         </ul>
                     </div>
                 </div>

@@ -44,7 +44,7 @@ class Settings extends Component {
 
         if ( $saved ) {
             $this->emitTo( 'dashboard.calendar', 'refreshCalendar' );
-            return session()->flash( 'dashboard-message-settings', 'Update successful.' );
+            //return session()->flash( 'dashboard-message-settings', 'Update successful.' );
         }
 
         session()->flash( 'dashboard-alert-settings', 'Update unsuccessful, please get in touch for help.' );
