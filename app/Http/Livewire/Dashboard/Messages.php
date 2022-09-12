@@ -7,7 +7,10 @@ use App\Models\Tutee;
 use App\Models\Tutor;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules as Rules;
+use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 use Wa\Laramessage\Models\Message;
 use Wa\Laramessage\Models\MessageAttachment;
@@ -16,7 +19,13 @@ use Wa\Laramessage\Models\MessageRecipient;
 use Wa\Laramessage\Models\MessageTag;
 
 class Messages extends Component {
-    public $mounted = false, $messages = [], $users = [], $active_chain = false, $active_message = false;
+    public $all_messages = [], $actionable = [], $user = false, $active_chain = false, $active_message = false, $compose_parent_id = null, $compose_recipient = null, $compose_subject = null, $compose_body = null;
+
+    protected $messages = [
+        'recipient.required' => 'Please choose a recipient.',
+        'subject.required'   => 'Please enter your subject.',
+        'body.required'      => 'Please enter your message.',
+    ];
 
     public function actions_activate( $top_id, $id ) {
         $this->active_message = $id;
@@ -36,8 +45,6 @@ class Messages extends Component {
     public function actions_read( $top_id, $id, $read ) {
         $this->actions_activate( $top_id, $id );
 
-        $user = auth()->user();
-
         $date = null;
         if ( $read ) {
             $date = now();
@@ -45,25 +52,40 @@ class Messages extends Component {
 
         $messages = Message::whereId( $top_id )->orWhere( 'parent_id', $top_id )->get();
         foreach ( $messages as $message ) {
-            $meta               = MessageMeta::where( [['user_id', $user->id], ['message_id', $message->id]] )->first();
-            $meta->last_read_at = $date;
+            //clock( 'message: ' . $message->id );
+            $ancestors = $message->ancestors();
+            if ( $ancestors && $ancestors->first() && $ancestors->first()->id != $message->id ) {
+                //clock( 'ancestors' );
+                //clock( $ancestors );
+                foreach ( $ancestors as $ancestor ) {
+                    $this->actions_read_mark( $ancestor, $date );
+                }
+            }
 
-            $meta->save();
-            $this->update_messages( $message );
+            $this->actions_read_mark( $message, $date );
+
+            $children = [];
+            $children = $message->children( $message, $children );
+            if ( $children ) {
+                //clock( 'children' );
+                foreach ( $children as $child ) {
+                    $this->actions_read_mark( $child, $date );
+                }
+            }
         }
-
     }
 
-    public function actions_reset() {
-        clock( 'actions_reset ' . $this->active_chain . ' ' . $this->active_message );
-        if ( $this->active_message ) {
-            clock( 'reset' );
-            //$message = Message::whereId( $this->active_message )->first();
-            //$this->update_messages( $message );
+    public function actions_read_mark( $message, $date ) {
+        $meta               = MessageMeta::where( [['user_id', $this->user->id], ['message_id', $message->id]] )->first();
+        $meta->last_read_at = $date;
 
-            //$this->active_message = false;
-            //$this->active_chain   = false;
-        }
+        $meta->save();
+        //clock( $message->id . ' ' . MessageMeta::where( [['user_id', $this->user->id], ['message_id', $message->id]] )->first()->last_read_at );
+        $this->update_messages( $message );
+    }
+
+    public function actions_set_parent( $top_id ) {
+        $this->compose_parent_id = $top_id;
 
         return session()->flash( 'dashboard-updated-messages', true );
     }
@@ -71,111 +93,137 @@ class Messages extends Component {
     public function actions_tags( $top_id, $id, $status = null ) {
         $this->actions_activate( $top_id, $id );
 
-        $user = auth()->user();
+        $this->user = auth()->user();
 
         $message = Message::whereId( $id )->first();
 
-        $tags = $message->tags_by_user;
+        $tags = $message->tags;
 
-        $archived = $tags->where( 'tag', 'archive' )->first();
-        $reported = $tags->where( 'tag', 'report' )->first();
-        if ( $archived && 'unarchive' === $status ) {
+        $archived = $tags->where( 'tag', 'archived' )->first();
+        $reported = $tags->where( 'tag', 'reported' )->first();
+        if ( 'unarchive' === $status && $archived && 'archived' === $archived->tag ) {
             $archived->delete();
-        } else if ( $reported && 'unreport' === $status ) {
+        } else if ( 'unreport' === $status && $reported && 'reported' === $reported->tag ) {
             $reported->delete();
         } else {
-            $new = MessageTag::create( ['user_id' => $user->id, 'message_id' => $id, 'tag' => $status] );
+            $new = MessageTag::create( ['user_id' => $this->user->id, 'message_id' => $id, 'tag' => $status] );
         }
 
         $this->update_messages( $message );
     }
 
-    public function get_children( $user, $message, &$children ) {
-        $child = $message->child;
+    public function compose() {
+        $validator = Validator::make( [
+            'recipient' => $this->compose_recipient,
+            'subject'   => $this->compose_subject,
+            'body'      => $this->compose_body,
+        ], [
+            'recipient' => 'required|string',
+            'subject'   => 'required|string',
+            'body'      => 'required|string',
+        ] );
 
-        if ( null == $child ) {
-            // Stop searching for more
-            return $children;
-        } else {
-            // Get next child
-            $message_id = $child->id;
-            $created_at = $child->created_at->getTimestamp();
-            $key        = $created_at;
-
-            $children[] = $this->get_info( $user, $child );
-            return $this->get_children( $user, $child, $children );
+        if ( $validator->fails() ) {
+            session()->flash( 'dashboard-alert-messages', 'Please fix above errors and try again.' );
+            throw new ValidationException( $validator );
         }
+        $this->resetErrorBag();
+
+        $data = $validator->validate();
+
+        $message = Message::create( ['sender_id' => $this->user->id, 'parent_id' => $this->compose_parent_id, 'subject' => $this->compose_subject, 'body' => $this->compose_body] );
+
+        if ( ! $message ) {
+            // TODO send automatic email to admin with errors
+            return session()->flash( 'dashboard-alert-messages', 'Message was not sent, please get in touch for help.' );
+        }
+
+        MessageMeta::create( ['user_id' => $this->user->id, 'message_id' => $message->id] );
+
+        $recipients = $this->compose_recipient;
+        if ( ! is_array( $this->compose_recipient ) ) {
+            $recipients = [$this->compose_recipient];
+        }
+
+        foreach ( $recipients as $recipient ) {
+            $recipient = (int) $recipient;
+
+            MessageMeta::create( ['user_id' => $recipient, 'message_id' => $message->id] );
+            MessageRecipient::create( ['recipient_id' => $recipient, 'message_id' => $message->id] );
+        }
+
+        $key = $message->created_at->getTimestamp();
+
+        if ( null == $this->compose_parent_id ) {
+            $this->all_messages[$key]['parent'] = $this->get_info( $message );
+        } else {
+            $parent_key = Message::whereId( $this->compose_parent_id )->first()->created_at->getTimestamp();
+
+            $this->all_messages[$parent_key]['children'][$key] = $this->get_info( $message );
+        }
+
+        return session()->flash( 'dashboard-message-messages', 'Your message was sent' );
     }
 
-    public function get_classes( $mounting, $top_id, $message_id, $type = false ) {
-        $user      = auth()->user();
-        $message   = Message::whereId( $message_id )->first();
-        $sender    = $message->user;
-        $parent    = $message->parent;
-        $child     = $message->child;
-        $meta      = $message->metas();
-        $tags      = $message->tags_by_user()->pluck( 'tag' )->all();
-        $parent_id = $parent ? $parent->id : false;
-        $child_id  = $child ? $child->id : false;
+    public function get_classes( $top_id, $message_id, $button = false ) {
+        $this->user = auth()->user();
+        $message    = Message::whereId( $message_id )->first();
+
+        if ( $message_id > 311 ) {
+            clock( $message->toArray() );
+        }
+
+        $sender = $message->user;
+        $parent = $message->parent;
+
+        $children = [];
+        $children = $message->children( $message, $children );
+
+        $meta = $message->metas( $this->user );
+        $tags = $message->tags()->pluck( 'tag' )->all();
 
         $classes = ['single', 'message-' . $message_id];
 
-        $classes[] = $parent_id ? 'has-parent parent-' . $parent_id : 'no-parent';
+        $classes[] = $parent ? 'has-parent parent-' . $parent->id : 'no-parent';
 
-        $classes[] = $child_id ? 'has-child child-' . $child_id : 'no-child';
-
+        //clock( $message_id . ' ' . $meta->last_read_at );
         $classes[] = NULL != $meta->last_read_at ? 'read' : 'unread';
 
-        $classes[] = $sender->id === $user->id ? 'sender' : 'recipient';
+        $classes[] = $sender->id === $this->user->id ? 'sender' : 'recipient';
+
+        $classes[] = $children ? 'has-child' : null;
 
         $classes[] = is_countable( $tags ) && count( $tags ) > 0 ? implode( ' ', $tags ) : 'no-tags';
 
+        if ( $button && $children ) {
+            foreach ( $children as $child ) {
+                $child_tags = $child->tags()->pluck( 'tag' )->all();
+
+                $classes[] = is_countable( $child_tags ) && count( $child_tags ) > 0 ? implode( ' ', $child_tags ) : null;
+            }
+        }
+
         $classes = implode( ' ', array_filter( $classes ) );
 
-        $button_classes   = $classes;
-        $detailed_classes = $classes;
-
-        clock( $this->active_chain . ' current chain: ' . $parent_id . ', ' . $this->active_message . ' current read: ' . $message_id );
-        if ( $mounting ) {
-            clock( 'collapse' );
-            //$button_classes   = $classes . ' collapsed';
-            //$detailed_classes = $classes . ' collapse';
-        }
-
-        if ( 'button' === $type ) {
-            return $button_classes;
-        } else if ( 'collapsable' === $type ) {
-            return $detailed_classes;
-        } else {
-            return $classes;
-        }
+        return $classes;
     }
 
-    public function get_info( $user, $message, $mounting = false ) {
+    public function get_info( $message ) {
         $message_id = $message->id;
         $sender     = $message->user;
         $recipients = $message->recipients;
         $parent     = $message->parent;
-        $child      = $message->child;
-        $meta       = $message->metas();
-        $tags       = $message->tags_by_user()->pluck( 'tag' )->all();
+
+        $meta       = $message->metas( $this->user );
+        $tags       = $message->tags()->pluck( 'tag' )->all();
         $created_at = $message->created_at;
 
         $parent_id = $parent ? $parent->id : $message_id;
-        $child_id  = $child ? $child->id : false;
-        //if ( ! $this->active_chain ||
-        //    ! $parent_id && $this->active_message != $message_id
-        //) {
-        //$button_classes[]   = 'collapsed';
-        //$detailed_classes[] = 'collapse';
-        //}
 
-        //$classes = $this->get_classes( $user, $message_id, $parent_id, $child_id, $meta, $sender, $tags );
-        if ( $message->user_permitted( $user ) ) {
+        if ( $message->user_permitted( $this->user ) ) {
             $info = [
                 'message_id'  => $message_id,
                 'parent_id'   => null == $parent ? false : $parent->id,
-                'child_id'    => null == $child ? false : $child->id,
                 'sender_name' => $sender->full_name(),
                 'date'        => $created_at->format( 'M d, Y' ),
                 'date_time'   => $created_at->format( 'M d, Y' ) . ' ' . $created_at->format( 'g:i A' ),
@@ -184,9 +232,6 @@ class Messages extends Component {
                 'tags'        => $tags,
                 'sender'      => $sender->toArray(),
                 'recipients'  => $recipients->toArray(),
-                //'single_classes'   => $this->get_classes( $mounting, $parent_id, $message_id ),
-                //'button_classes'   => $this->get_classes( $mounting, $parent_id, $message_id, 'button' ),
-                //'detailed_classes' => $this->get_classes( $mounting, $parent_id, $message_id, 'collapsable' ),
             ];
 
             return $info;
@@ -194,33 +239,43 @@ class Messages extends Component {
     }
 
     public function mount() {
-        $user = auth()->user();
+        $this->user = auth()->user();
 
-        $messages_array = $user->all_messages();
+        foreach ( $this->user->actionable() as $user ) {
+            $label = $user->full_name();
 
-        $users = User::where( 'id', 3 )->orWhere( 'id', 1 )->get();
+            $label = $user->is_admin() ? 'Admin: ' . $label : $label;
+            $label = $user->is_tutor() ? 'Tutor: ' . $label : $label;
+            $label = $user->is_tutee() ? 'Tutee: ' . $label : $label;
+
+            $this->actionable[$user->id] = $label;
+        }
+
+        $messages_array = $this->user->all_messages();
+
+        $this->users = User::where( 'id', 3 )->orWhere( 'id', 1 )->get();
 
         $messages = [];
         foreach ( $messages_array as $message ) {
             $message_id = $message->id;
             $parent     = $message->parent;
-            $child      = $message->child;
+            $children   = [];
+            $children   = $message->children( $message, $children );
             $created_at = $message->created_at->getTimestamp();
 
-            $info = $this->get_info( $user, $message, true );
+            $info = $this->get_info( $message );
             $key  = $created_at;
 
-            $messages[$key] = $this->get_info( $user, $message, true );
-            //$messages[$key]['button_classes']   = $messages[$key]['button_classes'] . ' collapsed';
-            //$messages[$key]['detailed_classes'] = $messages[$key]['detailed_classes'] . ' collapse';
-            if ( $child ) {
-                $children                   = [];
-                $messages[$key]['children'] = $this->get_children( $user, $message, $children );
+            $messages[$key]['parent'] = $this->get_info( $message );
+            if ( $children ) {
+                foreach ( $children as $child ) {
+                    $child_key                              = $child->created_at->getTimestamp();
+                    $messages[$key]['children'][$child_key] = $this->get_info( $child );
+                }
             }
         }
-        $this->mounted  = true;
-        $this->messages = $messages;
-        //clock( $messages );
+
+        $this->all_messages = $messages;
     }
 
     public function render() {
@@ -228,24 +283,21 @@ class Messages extends Component {
     }
 
     public function update_messages( $message ) {
-        $user = auth()->user();
+        $this->user = auth()->user();
 
-        $child = $message->child;
-        $key   = $message->created_at->getTimestamp();
+        $ancestor = $message->first_in_chain();
+        $children = [];
+        $children = $message->children( $message, $children );
+        $key      = $message->created_at->getTimestamp();
 
-        if ( $child ) {
-            $children                         = [];
-            $this->messages[$key]['children'] = $this->get_children( $user, $message, $children );
-            //$this->messages[$key]['active_chain']   = $message->parent && $this->active_chain == $message->parent->id;
-            //$this->messages[$key]['active_message'] = $this->active_message == $message->id;
-            clock( $this->messages[$key]['children'] );
-        } else if ( ! $message->parent ) {
-            $this->messages[$key]                         = $this->get_info( $user, $message );
-            $this->messages[$key]['active_chain_current'] = $this->active_chain;
-            $this->messages[$key]['active_chain']         = $message->parent && $this->active_chain == $message->parent->id;
-            $this->messages[$key]['active_message']       = $this->active_message == $message->id;
-            clock( $this->messages[$key] );
+        if ( $ancestor->id !== $message->id ) {
+            $created_at = $message->created_at->getTimestamp();
+
+            $this->all_messages[$ancestor->created_at->getTimestamp()]['children'][$key] = $this->get_info( $message );
+            //clock( $message->id . ' ' . $this->all_messages[$ancestor->created_at->getTimestamp()]['children'][$key]['meta']['last_read_at'] );
+        } else {
+            $this->all_messages[$key]['parent'] = $this->get_info( $message );
+            //clock( $message->id . ' ' . $this->all_messages[$key]['parent']['meta']['last_read_at'] );
         }
-
     }
 }

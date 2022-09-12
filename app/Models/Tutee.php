@@ -15,8 +15,13 @@ class Tutee extends Model {
         'user_id',
     ];
 
+    public function lessons() {
+        //return $this->belongsToMany( Tutor::class, 'lessons' )->withPivot( 'id', 'cost', 'timeslot', 'status', 'description' )->with( ['user:id,firstName,lastName'] );
+        return $this->hasMany( Lesson::class, 'tutee_id', 'id' );
+    }
+
     public function tutors() {
-        return $this->belongsToMany( Tutor::class, 'lessons' )->withPivot( 'id', 'cost', 'timeslot', 'status', 'description' )->with( ['user:id,firstName,lastName'] );
+        return $this->belongsToMany( User::class, 'tutors_tutees', 'id', 'tutor_id' )->using( TutorTutee::class );
     }
 
     public function user() {

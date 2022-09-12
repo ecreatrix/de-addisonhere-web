@@ -15,6 +15,7 @@ class TuteeFactory extends Factory {
      */
     public function definition() {
         return [
+            'user_id' => \App\Models\User::inRandomOrder()->first()->id,
         ];
     }
 }

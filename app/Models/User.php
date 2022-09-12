@@ -56,6 +56,22 @@ class User extends Authenticatable {
         'remember_token',
     ];
 
+    public function actionable() {
+        $actionable = \App\Models\Admin::admin_users();
+        if ( $this->is_admin() ) {
+            return User::all();
+        } else if ( $this->is_tutor() ) {
+            $tutees     = $this->assigned_tutees;
+            $actionable = $actionable->merge( $tutees );
+        } else if ( $this->is_tutee() ) {
+            $tutors     = $this->assigned_tutors;
+            $actionable = $actionable->merge( $tutors );
+        }
+
+        //clock( $actionable );
+        return $actionable->unique();
+    }
+
     public function admin() {
         return $this->hasOne( Admin::class );
     }
@@ -65,6 +81,14 @@ class User extends Authenticatable {
         $sent_messages     = $this->sent_messages();
 
         return $received_messages->merge( $sent_messages )->sortBy( 'created_at' );
+    }
+
+    public function assigned_tutees() {
+        return $this->hasManyThrough( User::class, TutorTutee::class, 'tutor_id', 'id', 'id', 'tutee_id' );
+    }
+
+    public function assigned_tutors() {
+        return $this->hasManyThrough( User::class, TutorTutee::class, 'tutee_id', 'id', 'id', 'tutor_id' );
     }
 
     public function full_name() {

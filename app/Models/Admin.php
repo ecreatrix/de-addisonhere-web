@@ -14,6 +14,16 @@ class Admin extends Model {
         'user_id',
     ];
 
+    public static function admin_users() {
+        $admins = Admin::all();
+        $users  = collect( [] );
+        foreach ( $admins as $admin ) {
+            $users->add( $admin->user );
+        }
+
+        return $users;
+    }
+
     public function user() {
         return $this->belongsTo( User::class, 'user_id', 'id' );
     }

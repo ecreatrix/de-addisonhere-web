@@ -4,36 +4,47 @@
 ])
 
 @if( $info != null )
-    <div class="{{ App\Http\Livewire\Dashboard\Messages::get_classes( false, $info['parent_id'], $info['message_id'] ) }}">
-        <div class="intro row">
-            <div class="from row col-12 col-md-4">
-                <div class="sender">{{ $info['sender_name'] }}</div> 
-                <div class="date">{{ $info['date_time'] }}</div>
-            </div>
-            <div class="subject col-11 col-md-7">{{ $info['message']['subject'] }}</div>
-            <div class="actions col dropdown">
-                <div class="Xdropdown-toggle" href="#actions-{{ $info['message_id'] }}" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="fa-light fa-2x fa-ellipsis-vertical"></i>
+    <div class="{{ App\Http\Livewire\Dashboard\Messages::get_classes( $top_id, $info['message_id'] ) }}">
+        <div class="block">
+            <div class="intro">
+                <div class="from row col-12 col-md-4 @if( in_array( 'archived', $info['tags'] ) ) collapsed @endif" data-bs-toggle="collapse" data-bs-target="#body-{{ $info['message_id'] }}" aria-expanded="true" aria-controls="body-{{ $info['message_id'] }}" wire:ignore.self>
+                    <div class="sender-name">{{ $info['sender_name'] }}</div> 
+                    <div class="date">{{ $info['date_time'] }}</div>
                 </div>
-                <ul id="actions-{{ $info['message_id'] }}" class="dropdown-menu">
-                    @if( $info['meta']['last_read_at'] === null) <li class="action" wire:click="actions_read({{ $top_id }}, {{ $info['message_id'] }}, true)">Mark as Read</li>
 
-                    @else <li class="action" wire:click="actions_read({{ $top_id }}, {{ $info['message_id'] }}, false)">Mark as Unread</li> @endif
+                <div class="subject col-11 col-md-7 @if( in_array( 'archived', $info['tags'] ) ) collapsed @endif" data-bs-toggle="collapse" data-bs-target="#body-{{ $info['message_id'] }}" aria-expanded="true" aria-controls="body-{{ $info['message_id']}}" wire:ignore.self>{{ $info['message']['subject'] }}</div>
 
-                    @if( in_array( 'archive', $info['tags'] )) <li class="action" wire:click="actions_tags({{ $top_id }}, {{ $info['message_id'] }}, 'unarchive')">Unarchive</li>
+                <div class="actions col dropdown">
+                    <div class="row">
+                        <div class="col" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-custom-class="custom-tooltip" data-bs-title="Reply to this message">
+                            <i class="fa-light fa-2x fa-flip-vertical fa-arrow-turn-down-left" data-bs-toggle="collapse" data-bs-target="#compose-message-reply" aria-expanded="true" aria-controls="compose-message-reply" wire:click="actions_set_parent( {{ $top_id }} )"></i>
+                        </div>
 
-                    @else <li class="action" wire:click="actions_tags({{ $top_id }}, {{ $info['message_id'] }}, 'archive')">Archive</li> @endif
+                        <div class="col Xdropdown-toggle" href="#actions-{{ $info['message_id'] }}" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-light fa-2x fa-ellipsis-vertical"></i>
+                        </div>
+                    </div>
+                    <ul id="actions-{{ $info['message_id'] }}" class="dropdown-menu">
+                        @if( $info['meta']['last_read_at'] === null) <li class="action" wire:click="actions_read({{ $top_id }}, {{ $info['message_id'] }}, true)">Mark as Read</li>
 
-                    <li class="action" wire:click="actions_delete({{ $top_id }}, {{ $info['message_id'] }})">Delete</li>
+                        @else <li class="action" wire:click="actions_read({{ $top_id }}, {{ $info['message_id'] }}, false)">Mark as Unread</li> @endif
 
-                    @if( in_array( 'report', $info['tags'] )) <li class="action" wire:click="actions_tags({{ $top_id }}, {{ $info['message_id'] }}, 'unreport')">Unreport</li>
+                        @if( in_array( 'archived', $info['tags'] ) ) <li class="action" wire:click="actions_tags({{ $top_id }}, {{ $info['message_id'] }}, 'unarchive')">Unarchive</li>
 
-                    @else <li class="action" wire:click="actions_tags({{ $top_id }}, {{ $info['message_id'] }}, 'report')">Report</li> @endif
-                </ul>
+                        @else <li class="action" wire:click="actions_tags({{ $top_id }}, {{ $info['message_id'] }}, 'archived')">Archive</li> @endif
+
+                        <li class="action" wire:click="actions_delete({{ $top_id }}, {{ $info['message_id'] }})">Delete</li>
+
+                        @if( in_array( 'reported', $info['tags'] )) <li class="action" wire:click="actions_tags({{ $top_id }}, {{ $info['message_id'] }}, 'unreport')">Unreport</li>
+
+                        @else <li class="action" wire:click="actions_tags({{ $top_id }}, {{ $info['message_id'] }}, 'reported')">Report</li> @endif
+                    </ul>
+                </div>
             </div>
-        </div>
-        <div class="body">{{ $info['message']['body'] }}</div>
 
-        @if( in_array( 'report', $info['tags'] )) <div class="text-bg-warning message">This message has been reported</div> @endif
+            <div id="body-{{ $info['message_id'] }}" class="body-wrapper collapse @if( !in_array( 'archived', $info['tags'] ) ) show @endif" wire:ignore.self><div class="body">{{ $info['message']['body'] }}</div></div>
+        </div>
+
+        @if( in_array( 'reported', $info['tags'] )) <div class="text-bg-warning message">You have reported this message</div> @endif
     </div>
 @endif

@@ -82,6 +82,8 @@ class TutorFactory extends Factory {
             'other'         => 'Other (please specify)',
         ];
         return [
+            'user_id'                          => \App\Models\User::inRandomOrder()->first()->id,
+
             'gender'                           => $gender[array_rand( $gender )],
 
             'age'                              => $age[array_rand( $age )],

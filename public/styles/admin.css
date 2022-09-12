@@ -10229,6 +10229,109 @@ textarea.form-control-lg {
     display: none !important;
   }
 }
+.tooltip {
+  --wa-tooltip-zindex: 1080;
+  --wa-tooltip-max-width: 200px;
+  --wa-tooltip-padding-x: 0.5rem;
+  --wa-tooltip-padding-y: 0.25rem;
+  --wa-tooltip-margin: ;
+  --wa-tooltip-font-size: 0.875rem;
+  --wa-tooltip-color: #fff;
+  --wa-tooltip-bg: #000;
+  --wa-tooltip-border-radius: 0.375rem;
+  --wa-tooltip-opacity: 0.9;
+  --wa-tooltip-arrow-width: 0.8rem;
+  --wa-tooltip-arrow-height: 0.4rem;
+  z-index: var(--wa-tooltip-zindex);
+  display: block;
+  padding: var(--wa-tooltip-arrow-height);
+  margin: var(--wa-tooltip-margin);
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
+  text-align: start;
+  text-decoration: none;
+  text-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+  word-break: normal;
+  white-space: normal;
+  word-spacing: normal;
+  line-break: auto;
+  font-size: var(--wa-tooltip-font-size);
+  word-wrap: break-word;
+  opacity: 0;
+}
+.tooltip.show {
+  opacity: var(--wa-tooltip-opacity);
+}
+.tooltip .tooltip-arrow {
+  display: block;
+  width: var(--wa-tooltip-arrow-width);
+  height: var(--wa-tooltip-arrow-height);
+}
+.tooltip .tooltip-arrow::before {
+  position: absolute;
+  content: "";
+  border-color: transparent;
+  border-style: solid;
+}
+
+.bs-tooltip-top .tooltip-arrow, .bs-tooltip-auto[data-popper-placement^=top] .tooltip-arrow {
+  bottom: 0;
+}
+.bs-tooltip-top .tooltip-arrow::before, .bs-tooltip-auto[data-popper-placement^=top] .tooltip-arrow::before {
+  top: -1px;
+  border-width: var(--wa-tooltip-arrow-height) calc(var(--wa-tooltip-arrow-width) * 0.5) 0;
+  border-top-color: var(--wa-tooltip-bg);
+}
+
+/* rtl:begin:ignore */
+.bs-tooltip-end .tooltip-arrow, .bs-tooltip-auto[data-popper-placement^=right] .tooltip-arrow {
+  left: 0;
+  width: var(--wa-tooltip-arrow-height);
+  height: var(--wa-tooltip-arrow-width);
+}
+.bs-tooltip-end .tooltip-arrow::before, .bs-tooltip-auto[data-popper-placement^=right] .tooltip-arrow::before {
+  right: -1px;
+  border-width: calc(var(--wa-tooltip-arrow-width) * 0.5) var(--wa-tooltip-arrow-height) calc(var(--wa-tooltip-arrow-width) * 0.5) 0;
+  border-right-color: var(--wa-tooltip-bg);
+}
+
+/* rtl:end:ignore */
+.bs-tooltip-bottom .tooltip-arrow, .bs-tooltip-auto[data-popper-placement^=bottom] .tooltip-arrow {
+  top: 0;
+}
+.bs-tooltip-bottom .tooltip-arrow::before, .bs-tooltip-auto[data-popper-placement^=bottom] .tooltip-arrow::before {
+  bottom: -1px;
+  border-width: 0 calc(var(--wa-tooltip-arrow-width) * 0.5) var(--wa-tooltip-arrow-height);
+  border-bottom-color: var(--wa-tooltip-bg);
+}
+
+/* rtl:begin:ignore */
+.bs-tooltip-start .tooltip-arrow, .bs-tooltip-auto[data-popper-placement^=left] .tooltip-arrow {
+  right: 0;
+  width: var(--wa-tooltip-arrow-height);
+  height: var(--wa-tooltip-arrow-width);
+}
+.bs-tooltip-start .tooltip-arrow::before, .bs-tooltip-auto[data-popper-placement^=left] .tooltip-arrow::before {
+  left: -1px;
+  border-width: calc(var(--wa-tooltip-arrow-width) * 0.5) 0 calc(var(--wa-tooltip-arrow-width) * 0.5) var(--wa-tooltip-arrow-height);
+  border-left-color: var(--wa-tooltip-bg);
+}
+
+/* rtl:end:ignore */
+.tooltip-inner {
+  max-width: var(--wa-tooltip-max-width);
+  padding: var(--wa-tooltip-padding-y) var(--wa-tooltip-padding-x);
+  color: var(--wa-tooltip-color);
+  text-align: center;
+  background-color: var(--wa-tooltip-bg);
+  border-radius: var(--wa-tooltip-border-radius);
+}
+
 /*!
  * Font Awesome Pro 6.1.2 by @fontawesome - https://fontawesome.com
  * License - https://fontawesome.com/license (Commercial License)
@@ -28316,25 +28419,43 @@ body.admin {
 #admin-messages .layout-item > .row {
   margin: 0;
 }
+#admin-messages .heading {
+  display: flex;
+}
+#admin-messages .heading h4, #admin-messages .heading .h4 {
+  padding-bottom: 0;
+}
+#admin-messages .heading .compose {
+  background-color: var(--wa-gray-300);
+  border-radius: 5px;
+  margin-left: auto;
+  padding: 0.5rem;
+  text-align: right;
+}
 #admin-messages .all-messages, #admin-messages .detailed {
   background-color: var(--wa-gray-300);
   padding: 1rem;
 }
-#admin-messages .all-messages .sender, #admin-messages .detailed .sender {
+#admin-messages .all-messages .sender-name, #admin-messages .detailed .sender-name {
   font-weight: 600;
   text-transform: uppercase;
 }
-#admin-messages .all-messages .sender, #admin-messages .all-messages .date, #admin-messages .detailed .sender, #admin-messages .detailed .date {
+#admin-messages .all-messages .sender-name, #admin-messages .all-messages .date, #admin-messages .detailed .sender-name, #admin-messages .detailed .date {
   font-size: 0.8rem;
 }
 #admin-messages .all-messages {
   height: 95vh;
   overflow-y: scroll;
 }
-#admin-messages .all-messages .single {
-  background-color: var(--wa-white);
+#admin-messages .all-messages .button {
   border: 1px solid var(--wa-gray-300);
   margin-bottom: 1rem;
+}
+#admin-messages .all-messages .button:not(.collapsed) {
+  border-color: var(--wa-black);
+}
+#admin-messages .all-messages .single {
+  background-color: var(--wa-white);
   padding: 0.5rem 0.5rem 0.5rem 1.25rem;
   position: relative;
 }
@@ -28354,17 +28475,8 @@ body.admin {
 #admin-messages .all-messages .single.read:before {
   border-left-color: var(--wa-gray-700);
 }
-#admin-messages .all-messages .single:not(.collapsed) {
-  border-color: var(--wa-black);
-}
-#admin-messages .all-messages .single.report {
-  background-color: var(--wa-secondary);
-}
-#admin-messages .all-messages .single.report:before {
-  border-left-color: var(--wa-warning);
-}
-#admin-messages .all-messages .single.report .date, #admin-messages .all-messages .single.report .body {
-  color: var(--wa-gray-900);
+#admin-messages .all-messages .single.unread:before {
+  border-left-color: var(--wa-primary);
 }
 #admin-messages .all-messages .single > div:not(:last-child) {
   padding-bottom: 0.5rem;
@@ -28373,33 +28485,56 @@ body.admin {
   justify-content: space-between;
   padding-bottom: 0.75rem;
 }
+#admin-messages .all-messages .subject .date, #admin-messages .all-messages .body {
+  transition: height 0.2s, opacity 0.2s;
+}
 #admin-messages .all-messages .date, #admin-messages .all-messages .body {
   color: var(--wa-gray-500);
 }
 #admin-messages .all-messages .date {
   text-align: right;
 }
-#admin-messages .all-messages .archive {
-  color: red;
+#admin-messages .all-messages .single.reported {
+  background-color: var(--wa-secondary);
+}
+#admin-messages .all-messages .single.reported:before {
+  border-left-color: var(--wa-warning);
+}
+#admin-messages .all-messages .single.reported .date, #admin-messages .all-messages .single.reported .body {
+  color: var(--wa-gray-900);
+}
+#admin-messages .all-messages .button.collapsed .single.archived .subject, #admin-messages .all-messages .button.collapsed .single.archived .date, #admin-messages .all-messages .button.collapsed .single.archived .body {
+  height: 0;
+  opacity: 0;
+}
+#admin-messages .all-messages .single.archived {
+  color: var(--wa-gray-500);
+}
+#admin-messages .all-messages .single.archived.reported {
+  color: var(--wa-gray-900);
 }
 #admin-messages .detailed {
   margin-left: 3%;
 }
 #admin-messages .detailed .intro {
-  padding-bottom: 1rem;
+  display: flex;
+  padding: 0.5rem calc(0.5 * var(--wa-gutter-x));
   position: relative;
+}
+#admin-messages .detailed .intro .collapsed.subject {
+  opacity: 0;
 }
 #admin-messages .detailed .subject {
   font-weight: 600;
-}
-#admin-messages .detailed .body {
-  background-color: var(--wa-white);
-  padding: 1rem;
+  opacity: 1;
+  transition: opacity 0.2s;
 }
 #admin-messages .detailed .children .single {
   border-top: 2px solid var(--wa-gray-800);
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
+  padding-top: 1rem;
+}
+#admin-messages .detailed .single:not(:last-child) {
+  padding-bottom: 1rem;
 }
 #admin-messages .detailed .actions {
   text-align: right;
@@ -28414,10 +28549,13 @@ body.admin {
 #admin-messages .detailed .actions .action {
   cursor: pointer;
 }
-#admin-messages .detailed .single {
+#admin-messages .detailed .body-wrapper {
+  padding-top: 0.5rem;
+}
+#admin-messages .detailed .wrapper {
   position: relative;
 }
-#admin-messages .detailed .single :after {
+#admin-messages .detailed .wrapper:after {
   content: "";
   height: calc(100% + 2rem);
   left: -1rem;
@@ -28427,14 +28565,34 @@ body.admin {
   transition: background-color 0.2s;
   width: calc(100% + 2rem);
 }
+#admin-messages .detailed .wrapper .body {
+  background-color: var(--wa-white);
+  padding: 1rem;
+}
+#admin-messages .detailed .wrapper .reported .block {
+  background-color: var(--wa-secondary);
+}
+#admin-messages .detailed .wrapper .reported .block .intro:before {
+  border-left-color: var(--wa-warning);
+}
+#admin-messages .detailed .wrapper .reported .block .intro .date, #admin-messages .detailed .wrapper .reported .block .intro .body {
+  color: var(--wa-gray-900);
+}
+#admin-messages .detailed .wrapper .archived .block {
+  background-color: var(--wa-gray-500);
+}
 #admin-messages .detailed .message {
   font-size: 1.2rem;
   margin-top: 1rem;
-  margin-bottom: 1rem;
   text-align: center;
 }
-#admin-messages .detailed .inactive:after {
-  background-color: rgba(var(--wa-gray-500-rgb), 0.5);
+#admin-messages .compose.reply {
+  border-top: 2px solid var(--wa-gray-800);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+#admin-messages .compose textarea {
+  height: initial;
 }
 
 .assessment .section {
