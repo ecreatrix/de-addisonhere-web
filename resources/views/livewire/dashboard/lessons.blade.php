@@ -75,14 +75,17 @@
                             <div id="lessons-collapse-{{ $status_block['camel'] }}" class="accordion-collapse collapse" aria-labelledby="lessons-heading-{{ $status_block['camel']  }}">
                                 <div class="accordion-body">
                                     @foreach ( $status_block['users'] as $user_id => $user )
-                                        @foreach ( $user['items'] as $item )
-                                            <div class="single row status-{{ $status_block['slug'] }} user-{{ $user_id }}">
-                                                <div class="name col-12 col-md-3">{{ $user['name'] }}</div>
-                                                <div class="date col-6 col-md-3">{{ date( 'd/m/Y', strtotime( $item['timeslot'] ) ) }}</div>
-                                                <div class="cost col-6 col-md-2">${{ $item['cost'] }}</div>
-                                                <div class="d-none icon col-1"><i class="fa-solid fa-ellipsis-vertical"></i></div>
-                                            </div class="single">
-                                        @endforeach
+                                        <div class="user-block user-{{ $user_id }}">
+                                            <h6 class="name">{{ $user['name'] }}</h6>
+
+                                            @foreach ( $user['items'] as $item )
+                                                <div class="single row status-{{ $status_block['slug'] }}">
+                                                    <div class="date col-6 col-md-3">{{ date( 'd/m/Y', strtotime( $item['timeslot'] ) ) }}</div>
+                                                    <div class="cost col-6 col-md-2">${{ $item['cost'] }}</div>
+                                                    <div class="d-none icon col-1"><i class="fa-solid fa-ellipsis-vertical"></i></div>
+                                                </div class="single">
+                                            @endforeach
+                                        </div>
                                     @endforeach
                                 </div>
                             </div>

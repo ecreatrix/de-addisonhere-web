@@ -7,12 +7,12 @@ use Livewire\Component;
 class Overview extends Component {
     public function mount() {
         //session()->flush();
-        /*$sessions = ['profile', 'password', 'settings', 'lessons', 'messages', 'assessment', 'calendar'];
-    foreach ( $sessions as $session ) {
-    session()->forget( 'dashboard-updated-' . $session );
-    session()->forget( 'dashboard-message-' . $session );
-    session()->forget( 'dashboard-alert-' . $session );
-    }*/
+        $sessions = ['profile', 'password', 'settings', 'lessons', 'messages', 'assessment', 'calendar'];
+        foreach ( $sessions as $session ) {
+            session()->forget( 'dashboard-updated-' . $session );
+            session()->forget( 'dashboard-message-' . $session );
+            session()->forget( 'dashboard-alert-' . $session );
+        }
     }
 
     public function render() {
@@ -39,11 +39,11 @@ class Overview extends Component {
             return 'messages';
         } else if ( session()->has( 'assessment-updated' ) || session()->has( 'assessment-message' ) || session()->has( 'assessment-alert' ) || session()->has( 'dashboard-updated-assessment' ) || session()->has( 'dashboard-message-assessment' ) || session()->has( 'dashboard-alert-assessment' ) ) {
             return 'assessment';
-        } else if ( session()->has( 'updated-calendar' ) || session()->has( 'message-calendar' ) || session()->has( 'alert-calendar' ) || session()->has( 'dashboard-updated-calendar' ) || session()->has( 'dashboard-message-calendar' ) || session()->has( 'dashboard-alert-calendar' ) ) {
+        } else if ( session()->has( 'message-calendar' ) || session()->has( 'alert-calendar' ) || session()->has( 'dashboard-updated-calendar' ) || session()->has( 'dashboard-message-calendar' ) || session()->has( 'dashboard-alert-calendar' ) ) {
             //else if ( session()->has( 'dashboard-updated-calendar' ) || session()->has( 'dashboard-message-calendar' ) || session()->has( 'dashboard-alert-calendar' ) ) {
             return 'calendar';
         } else {
-            //return 'messages';
+            return 'calendar';
             return 'overview';
         }
     }

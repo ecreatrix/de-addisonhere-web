@@ -311,7 +311,7 @@ class TutorAssessment extends Component {
 
             'comments'                         => $this->comments,
         ], [
-            'firstName'                        => 'required|string',
+            'firstName'                        => ['required', 'string'],
             'lastName'                         => 'required|string',
 
             'phone'                            => 'required|digits:10',
@@ -367,6 +367,8 @@ class TutorAssessment extends Component {
             'comments'                         => '',
         ] );
 
+        clock( $validator->errors()->all() );
+        clock( $this->messages );
         if ( $validator->fails() ) {
             session()->flash( 'assessment-alert', 'Please fix above errors and try again.' );
             throw new ValidationException( $validator );

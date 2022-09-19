@@ -103,20 +103,20 @@
 		    <div class="part">
 		        <div class="question">Do you speak any additional languages? If yes, name them and rate your proficiency using the following terms: beginner, intermediate, advanced, fluent. (i.e. Mandarin, Fluent)</div>
 		    	<div class="row align-items-center">
-		            <x-larastrap::text id="languages.0.name" container_classes="col col-12 col-md-md-5" label="Language Name" wire:model.defer="languages.0.name"></x-larastrap::text>
-		            <x-larastrap::text id="languages.0.proficiency" container_classes="col col-12 col-md-md-5" label="Language Proficiency" wire:model.defer="languages.0.proficiency"></x-larastrap::text>
+		            <x-larastrap::text id="languages.0.name" container_classes="col col-12 col-md-5" label="Language Name" wire:model.defer="languages.0.name"></x-larastrap::text>
+		            <x-larastrap::text id="languages.0.proficiency" container_classes="col col-12 col-md-5" label="Language Proficiency" wire:model.defer="languages.0.proficiency"></x-larastrap::text>
 
-		            <div class="add-button text-end col col-12 col-md-md-2">
+		            <div class="add-button text-end col col-12 col-md-2">
 		            	<div name="addLanguage" class="btn btn-outline-primary" wire:click.prevent="languageAdd({{$language_inputs['i']}})">Add Language</div>
 		            </div>
 		        </div>
 
 		        @foreach($language_inputs['inputs'] as $key => $value)
 		            <div class="extra row">
-		            	<x-larastrap::text id="languages.{{ $value }}.name" container_classes="col col-12 col-md-md-5" label="Language Name" wire:model.defer="languages.{{ $value }}.name"></x-larastrap::text>
-		                <x-larastrap::text id="language.{{ $value }}.proficiency" container_classes="col col-12 col-md-md-5" label="Language Proficiency" wire:model.defer="languages.{{ $value }}.proficiency"></x-larastrap::text>
+		            	<x-larastrap::text id="languages.{{ $value }}.name" container_classes="col col-12 col-md-5" label="Language Name" wire:model.defer="languages.{{ $value }}.name"></x-larastrap::text>
+		                <x-larastrap::text id="language.{{ $value }}.proficiency" container_classes="col col-12 col-md-5" label="Language Proficiency" wire:model.defer="languages.{{ $value }}.proficiency"></x-larastrap::text>
 
-		                <div class="remove-button text-end col col-12 col-md-md-2">
+		                <div class="remove-button text-end col col-12 col-md-2">
 			            	<button class="btn btn-outline-primary" wire:click.prevent="languageRemove({{$key}})">Remove Language</button>
 			            </div>
 			        </div>
@@ -130,22 +130,22 @@
 		    <div class="part">
 		    	<div class="question">For each device that you use daily, please fill in the type of device (i.e. phone, tablet, laptop, desktop, including brand, model number), how long you've be using it and what you use it for.</div>
 		    	<div class="row align-items-center">
-		        	<x-larastrap::text id="devices.0.type" container_classes="col-12 col-md-12 col-12 col-md-md-4" label="Type of device" wire:model.defer="devices.0.type"></x-larastrap::text>
-		    		<x-larastrap::text id="devices.0.useLength" container_classes="col-12 col-md-12 col-12 col-md-md-3" label="Length of use" wire:model.defer="devices.0.useLength"></x-larastrap::text>
-		    		<x-larastrap::text id="devices.0.purposes" container_classes="col-12 col-md-12 col-12 col-md-md-3" label="Purposes" wire:model.defer="devices.0.purposes"></x-larastrap::text>
+		        	<x-larastrap::text id="devices.0.type" container_classes="col-12 col-md-12 col-12 col-md-4" label="Type of device" wire:model.defer="devices.0.type"></x-larastrap::text>
+		    		<x-larastrap::text id="devices.0.useLength" container_classes="col-12 col-md-12 col-12 col-md-3" label="Length of use" wire:model.defer="devices.0.useLength"></x-larastrap::text>
+		    		<x-larastrap::text id="devices.0.purposes" container_classes="col-12 col-md-12 col-12 col-md-3" label="Purposes" wire:model.defer="devices.0.purposes"></x-larastrap::text>
 
-		            <div class="add-button text-end col col-12 col-md-md-2">
+		            <div class="add-button text-end col col-12 col-md-2">
 		            	<div name="addDevice" class="btn btn-outline-primary" wire:click.prevent="deviceAdd({{$device_inputs['i']}})">Add Device</div>
 		            </div>
 		        </div>
 
 		        @foreach($device_inputs['inputs'] as $key => $value)
 		            <div class="extra row">
-		        		<x-larastrap::text id="devices.{{ $value }}.type" container_classes="col-12 col-md-12 col-12 col-md-md-4" label="Type of device" wire:model.defer="devices.{{ $value }}.type"></x-larastrap::text>
-		        		<x-larastrap::text id="devices.{{ $value }}.useLength" container_classes="col-12 col-md-12 col-12 col-md-md-3" label="Length of use" wire:model.defer="devices.{{ $value }}.useLength"></x-larastrap::text>
-		        		<x-larastrap::text id="devices.{{ $value }}.purposes" container_classes="col-12 col-md-12 col-12 col-md-md-3" label="Purposes" wire:model.defer="devices.{{ $value }}.purposes"></x-larastrap::text>
+		        		<x-larastrap::text id="devices.{{ $value }}.type" container_classes="col-12 col-md-12 col-12 col-md-4" label="Type of device" wire:model.defer="devices.{{ $value }}.type"></x-larastrap::text>
+		        		<x-larastrap::text id="devices.{{ $value }}.useLength" container_classes="col-12 col-md-12 col-12 col-md-3" label="Length of use" wire:model.defer="devices.{{ $value }}.useLength"></x-larastrap::text>
+		        		<x-larastrap::text id="devices.{{ $value }}.purposes" container_classes="col-12 col-md-12 col-12 col-md-3" label="Purposes" wire:model.defer="devices.{{ $value }}.purposes"></x-larastrap::text>
 
-		                <div class="remove-button text-end col col-12 col-md-md-2">
+		                <div class="remove-button text-end col col-12 col-md-2">
 			            	<button class="btn btn-outline-primary" wire:click.prevent="deviceRemove({{$key}})">Remove Device</button>
 			            </div>
 			        </div>

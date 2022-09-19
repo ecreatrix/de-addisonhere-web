@@ -12,7 +12,8 @@
         <div class="block">
             <div class="intro">
                 <div class="from row col-12 col-md-4 @if( in_array( 'archived', $info['tags'] ) ) collapsed @endif" data-bs-toggle="collapse" data-bs-target="#body-{{ $info['message_id'] }}" aria-expanded="true" aria-controls="body-{{ $info['message_id'] }}" wire:ignore.self>
-                    <div class="sender-name">{{ $info['sender_name'] }}</div> 
+                    <div class="sender-name">From: {{ $info['sender_name'] }}</div> 
+                    <div class="recipients">To: {{ $info['recipients_names'] }}</div> 
                     <div class="date">{{ $info['date_time'] }}</div>
                 </div>
 

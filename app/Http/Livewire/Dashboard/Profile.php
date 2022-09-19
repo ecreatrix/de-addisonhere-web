@@ -31,6 +31,10 @@ class Profile extends Component {
         'confirmPassword.same'     => 'Your new password and the password confirmation fields must match.',
     ];
 
+    protected $rules = [
+        'firstName' => 'required',
+    ];
+
     public function mount() {
         $user            = Auth::user();
         $this->firstName = $user->firstName;
@@ -61,9 +65,8 @@ class Profile extends Component {
             'newPassword'     => ['required', Rules\Password::defaults()],
             'confirmPassword' => 'required|same:newPassword',
         ] );
-
         if ( $validator->fails() ) {
-            session()->flash( 'dashboard-alert-password', 'Please fix above errors and try again.' );
+            session()->flash( 'dashboard-alert-password', 'Please fix above errors and try again' );
             throw new ValidationException( $validator );
         }
         $this->resetErrorBag();
@@ -74,16 +77,19 @@ class Profile extends Component {
 
         $saved = $user->save();
 
-        if ( $saved ) {
-            //return session()->flash( 'dashboard-message-password', 'Update successful.' );
+        if ( ! $saved ) {
+            // TODO send automatic email to admin with errors
+            return session()->flash( 'dashboard-alert-password', 'Password update unsuccessful, please get in touch for help' );
         }
 
-        //return session()->flash( 'dashboard-alert-password', 'Update unsuccessful, please get in touch for help.' );
+        return session()->flash( 'dashboard-message-password', 'Password updated' );
     }
 
     public function profile() {
-        $user = Auth::user();
-
+        $user        = Auth::user();
+        $credentials = $this->validate();
+        clock( $credentials );
+        return;
         $validator = Validator::make( [
             'firstName'  => $this->firstName,
             'lastName'   => $this->lastName,
@@ -108,6 +114,8 @@ class Profile extends Component {
             'postalCode' => 'required',
         ] );
 
+        clock( $validator->errors() );
+        clock( $this->messages );
         if ( $validator->fails() ) {
             session()->flash( 'dashboard-alert-profile', 'Please fix above errors and try again.' );
             throw new ValidationException( $validator );
@@ -141,11 +149,12 @@ class Profile extends Component {
 
         $saved = $user->save();
 
-        if ( $saved ) {
-            //return session()->flash( 'dashboard-message-profile', 'Update successful.' );
+        if ( ! $saved ) {
+            // TODO send automatic email to admin with errors
+            return session()->flash( 'dashboard-alert-profile', 'Profile update unsuccessful, please get in touch for help' );
         }
 
-        session()->flash( 'dashboard-alert-profile', 'Update unsuccessful, please get in touch for help.' );
+        return session()->flash( 'dashboard-message-profile', 'Profile updated' );
     }
 
     public function render() {

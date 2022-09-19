@@ -2,7 +2,7 @@
     <div class="layout-item">
         <div class="mb-4 heading">
             <h4 class="">Messages</h4>
-            <div class="ms-4 compose collapsed" data-bs-toggle="collapse" data-bs-target="#compose-message" aria-expanded="true" aria-controls="compose-message" wire:click="actions_set_parent( null )"><i class="fa-solid fa-pencil"></i></div>
+            <div class="ms-4 compose-button compose-message-button collapsed" data-bs-toggle="collapse" data-bs-target="#compose-message" aria-expanded="true" aria-controls="compose-message" wire:click="actions_set_parent( null )"><i class="fa-solid fa-pencil"></i></div>
         </div>
 
         <div class="row">
@@ -21,11 +21,11 @@
             <div class="col detailed">
                 @foreach($all_messages as $info)
                     <div id="detailed-{{ $info['parent']['message_id'] }}" class="collapse wrapper" data-bs-parent="#admin-messages" wire:ignore.self>
-                        <x-admin.message top_id="{{ $info['parent']['message_id'] }}" :info="$info['parent']"/>
+                        <x-admin.message-single top_id="{{ $info['parent']['message_id'] }}" :info="$info['parent']"/>
 
                         @if(array_key_exists('children', $info))
                             <div class="children">@foreach($info['children'] as $child)
-                                <x-admin.message top_id="{{ $info['parent']['message_id'] }}" :info="$child"/>
+                                <x-admin.message-single top_id="{{ $info['parent']['message_id'] }}" :info="$child"/>
                             @endforeach</div>
                         @endif
                     </div>
@@ -34,13 +34,13 @@
                 <div id="compose-message-reply" class="collapse compose reply" wire:ignore.self>
                     <h4 class="section-heading">Reply to this message</h4>
 
-                    <x-admin.compose />
+                    <x-admin.message-compose id="reply" :actionable="$actionable" />
                 </div>
 
                 <div id="compose-message" class="collapse compose" data-bs-parent="#admin-messages" wire:ignore.self>
                     <h4 class="section-heading">Compose a message</h4>
 
-                    <x-admin.compose />
+                    <x-admin.message-compose id="all" :actionable="$actionable" />
                 </div>
             </div>
         </div>

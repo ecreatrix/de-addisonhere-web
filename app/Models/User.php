@@ -113,13 +113,17 @@ class User extends Authenticatable {
         return $this->tutor()->exists();
     }
 
+    public function lesson_requests() {
+        return $this->hasMany( Lesson::class, 'user_id', 'id' )->get();
+    }
+
     public function lessons() {
         if ( $this->is_admin() ) {
             return Lesson::all();
         } else if ( $this->is_tutor() ) {
-            return $this->tutor->lessons;
+            return $this->hasMany( Lesson::class, 'tutor_id', 'id' )->get();
         } else if ( $this->is_tutee() ) {
-            return $this->tutee->lessons;
+            return $this->hasMany( Lesson::class, 'tutee_id', 'id' )->get();
         }
     }
 

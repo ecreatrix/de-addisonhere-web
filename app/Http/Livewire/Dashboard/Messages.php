@@ -19,13 +19,7 @@ use Wa\Laramessage\Models\MessageRecipient;
 use Wa\Laramessage\Models\MessageTag;
 
 class Messages extends Component {
-    public $all_messages = [], $actionable = [], $user = false, $active_chain = false, $active_message = false, $compose_parent_id = null, $compose_recipient = null, $compose_subject = null, $compose_body = null;
-
-    protected $messages = [
-        'recipient.required' => 'Please choose a recipient.',
-        'subject.required'   => 'Please enter your subject.',
-        'body.required'      => 'Please enter your message.',
-    ];
+    public $all_messages = [], $actionable = [], $user = false, $active_chain = false, $active_message = false, $composeParentId = null, $composeRecipient = null, $composeSubject = null, $composeBody = null;
 
     public function actions_activate( $top_id, $id ) {
         $this->active_message = $id;
@@ -45,7 +39,7 @@ class Messages extends Component {
             $message->delete();
         }
 
-        $message->save();
+        //$message->save();
         $this->update_messages( $message );
     }
 
@@ -89,9 +83,15 @@ class Messages extends Component {
     }
 
     public function actions_set_parent( $top_id ) {
-        $this->compose_parent_id = $top_id;
+        if ( $top_id != $this->composeParentId ) {
+            $this->composeRecipient = null;
+            $this->composeSubject   = null;
+            $this->composeBody      = null;
 
-        //return session()->flash( 'dashboard-updated-messages', true );
+            $this->resetErrorBag();
+        }
+
+        $this->composeParentId = $top_id;
     }
 
     public function actions_tags( $top_id, $id, $status = null ) {
@@ -118,35 +118,40 @@ class Messages extends Component {
 
     public function compose() {
         $validator = Validator::make( [
-            'recipient' => $this->compose_recipient,
-            'subject'   => $this->compose_subject,
-            'body'      => $this->compose_body,
+            'composeRecipient' => $this->composeRecipient,
+            'composeSubject'   => $this->composeSubject,
+            'composeBody'      => $this->composeBody,
         ], [
-            'recipient' => 'required|string',
-            'subject'   => 'required|string',
-            'body'      => 'required|string',
+            'composeRecipient' => 'required|string',
+            'composeSubject'   => 'required|string',
+            'composeBody'      => 'required|string',
+        ], [
+            'composeRecipient.required' => 'Please choose a recipient.',
+            'composeSubject.required'   => 'Please enter your subject.',
+            'composeBody.required'      => 'Please enter your message.',
         ] );
 
         if ( $validator->fails() ) {
-            session()->flash( 'dashboard-alert-messages', 'Please fix above errors and try again.' );
+            session()->flash( 'dashboard-alert-compose-messages', 'Please fix above errors and try again' );
             throw new ValidationException( $validator );
         }
+
         $this->resetErrorBag();
 
         $data = $validator->validate();
 
-        $message = Message::withTrashed()->create( ['sender_id' => $this->user->id, 'parent_id' => $this->compose_parent_id, 'subject' => $this->compose_subject, 'body' => $this->compose_body] );
+        $message = Message::withTrashed()->create( ['sender_id' => $this->user->id, 'parent_id' => $this->composeParentId, 'subject' => $this->composeSubject, 'body' => $this->composeBody] );
 
         if ( ! $message ) {
             // TODO send automatic email to admin with errors
-            return session()->flash( 'dashboard-alert-messages', 'Message was not sent, please get in touch for help.' );
+            return session()->flash( 'dashboard-alert-compose-messages', 'Message was not sent, please get in touch for help' );
         }
 
         MessageMeta::create( ['user_id' => $this->user->id, 'message_id' => $message->id] );
 
-        $recipients = $this->compose_recipient;
-        if ( ! is_array( $this->compose_recipient ) ) {
-            $recipients = [$this->compose_recipient];
+        $recipients = $this->composeRecipient;
+        if ( ! is_array( $recipients ) ) {
+            $recipients = [$recipients];
         }
 
         foreach ( $recipients as $recipient ) {
@@ -158,22 +163,22 @@ class Messages extends Component {
 
         $key = $message->created_at->getTimestamp();
 
-        if ( null == $this->compose_parent_id ) {
+        if ( null == $this->composeParentId ) {
             $this->all_messages[$key]['parent'] = $this->get_info( $message );
         } else {
-            $parent_key = Message::withTrashed()->find( $this->compose_parent_id )->created_at->getTimestamp();
+            $parent_key = Message::withTrashed()->find( $this->composeParentId )->created_at->getTimestamp();
 
             $this->all_messages[$parent_key]['children'][$key] = $this->get_info( $message );
         }
 
-        return session()->flash( 'dashboard-message-messages', 'Your message was sent' );
+        return session()->flash( 'dashboard-message-compose-messages', 'Your message was sent' );
     }
 
     public function get_classes( $top_id, $message_id, $button = false ) {
         $message = Message::withTrashed()->find( $message_id );
 
         if ( 25 == $message_id ) {
-            clock( $message->trashed() && $message->deleted_at );
+            //clock( $message->trashed() && $message->deleted_at );
         }
 
         $sender = $message->user;
@@ -225,19 +230,25 @@ class Messages extends Component {
 
         $parent_id = $parent ? $parent->id : $message_id;
 
+        $recipients_names = [];
+        foreach ( $recipients as $recipient ) {
+            $recipients_names[] = $recipient->recipient->full_name();
+        }
+
         if ( $message->user_permitted( $this->user ) ) {
             $info = [
-                'message_id'  => $message_id,
-                'deleted'     => $message->deleted_at ? $message->deleted_at->format( 'M d, Y' ) : null,
-                'parent_id'   => null == $parent ? false : $parent->id,
-                'sender_name' => $sender->full_name(),
-                'date'        => $created_at->format( 'M d, Y' ),
-                'date_time'   => $created_at->format( 'M d, Y' ) . ' ' . $created_at->format( 'g:i A' ),
-                'message'     => $message->toArray(),
-                'meta'        => $meta->toArray(),
-                'tags'        => $tags,
-                'sender'      => $sender->toArray(),
-                'recipients'  => $recipients->toArray(),
+                'message_id'       => $message_id,
+                'deleted'          => $message->deleted_at ? $message->deleted_at->addMonth()->format( 'M d, Y' ) : null,
+                'parent_id'        => null == $parent ? false : $parent->id,
+                'sender_name'      => $sender->full_name(),
+                'recipients_names' => implode( ', ', $recipients_names ),
+                'date'             => $created_at->format( 'M d, Y' ),
+                'date_time'        => $created_at->format( 'M d, Y' ) . ' ' . $created_at->format( 'g:i A' ),
+                'message'          => $message->toArray(),
+                'meta'             => $meta->toArray(),
+                'tags'             => $tags,
+                'sender'           => $sender->toArray(),
+                'recipients'       => $recipients->toArray(),
             ];
 
             return $info;

@@ -33,8 +33,21 @@ class Lessons extends Component {
         //clock( $lessons_array );
         foreach ( $lessons_array as $lesson ) {
             $i++;
-            $date          = $lesson->timeslot;
-            $status        = $lesson->status();
+            $date     = $lesson->timeslot;
+            $date_key = strtotime( $date );
+
+            $status     = $lesson->is_approved() ? $lesson->status : 'request pending';
+            $status_key = 1;
+            if ( 'booked' === $status ) {
+                $status_key = 2;
+            } else if ( 'no-payment' === $status ) {
+                $status_key = 3;
+            } else if ( 'payment-pending' === $status ) {
+                $status_key = 4;
+            } else if ( 'payment-received' === $status ) {
+                $status_key = 5;
+            }
+
             $current_month = date( 'm, Y', strtotime( $date ) );
             $lesson_array  = $lesson->toArray();
 
@@ -46,12 +59,12 @@ class Lessons extends Component {
             if ( $previous_date !== $current_month ) {
                 //New month
                 $set_no_by_date++;
-                $set_by_date = (int) date( 'Ym', strtotime( $date ) );
+                $month_key = (int) date( 'Ym', strtotime( $date ) );
 
                 $previous_date = $current_month;
 
-                $this->lessons_by_date[$set_by_date]['timeslot']                = date( 'F, Y', strtotime( $date ) );
-                $this->lessons_by_date[$set_by_date]['users'][$user_id]['name'] = $lesson_user->full_name();
+                $this->lessons_by_date[$month_key]['timeslot']                = date( 'F, Y', strtotime( $date ) );
+                $this->lessons_by_date[$month_key]['users'][$user_id]['name'] = $lesson_user->full_name();
             }
 
             //clock( $previous_status . ' ' . $status );
@@ -60,9 +73,9 @@ class Lessons extends Component {
             //$set_no_by_status++;
             //$set_by_status = $status;
 
-            $this->lessons_by_status[$status]['camel'] = Str::camel( $status );
-            $this->lessons_by_status[$status]['slug']  = $status;
-            $this->lessons_by_status[$status]['name']  = Str::replace( '-', ' ', Str::title( $status ) );
+            $this->lessons_by_status[$status_key]['camel'] = Str::camel( $status );
+            $this->lessons_by_status[$status_key]['slug']  = $status;
+            $this->lessons_by_status[$status_key]['name']  = Str::replace( '-', ' ', Str::title( $status ) );
             //}
 
             if ( $previous_id !== $user_id ) {
@@ -70,25 +83,25 @@ class Lessons extends Component {
                 $previous_id = $user_id;
                 $i           = 1;
 
-                $this->lessons_by_date[$set_by_date]['users'][$user_id]['name'] = $lesson_user->full_name();
+                $this->lessons_by_date[$month_key]['users'][$user_id]['name'] = $lesson_user->full_name();
             }
 
             $lesson_array['status'] = $status;
 
-            $this->lessons_by_date[$set_by_date]['users'][$user_id]['items'][strtotime( $date )] = [
+            $this->lessons_by_date[$month_key]['users'][$user_id]['items'][$date_key] = [
                 'i'    => $i,
                 'info' => $lesson_array,
             ];
 
-            $this->lessons_by_status[$status]['users'][$user_id]['name']    = $lesson_user->full_name();
-            $this->lessons_by_status[$status]['users'][$user_id]['items'][] = $lesson_array;
+            $this->lessons_by_status[$status_key]['users'][$user_id]['name']             = $lesson_user->full_name();
+            $this->lessons_by_status[$status_key]['users'][$user_id]['items'][$date_key] = $lesson_array;
         }
 
         ksort( $this->lessons_by_date );
         $this->lessons_by_date = array_values( $this->lessons_by_date );
 
-        //clock( $this->lessons_by_status );
         ksort( $this->lessons_by_status );
+        //clock( $this->lessons_by_status );
 
         $this->total_sets_by_date   = $set_no_by_date;
         $this->total_sets_by_status = $set_no_by_status;

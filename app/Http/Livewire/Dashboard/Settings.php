@@ -42,11 +42,11 @@ class Settings extends Component {
 
         $saved = $user->save();
 
-        if ( $saved ) {
-            $this->emitTo( 'dashboard.calendar', 'refreshCalendar' );
-            //return session()->flash( 'dashboard-message-settings', 'Update successful.' );
+        if ( ! $saved ) {
+            // TODO send automatic email to admin with errors
+            return session()->flash( 'dashboard-alert-settings', 'Settings update unsuccessful, please get in touch for help' );
         }
 
-        session()->flash( 'dashboard-alert-settings', 'Update unsuccessful, please get in touch for help.' );
+        return session()->flash( 'dashboard-message-settings', 'Settings updated' );
     }
 }
