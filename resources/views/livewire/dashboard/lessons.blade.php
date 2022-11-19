@@ -26,23 +26,20 @@
 
                     <div class="accordion" id="accordionLessons-{{ $key }}">
                         @foreach ( $date_block['users'] as $user_id => $user )
-                            <div class="accordion-item">
+                            <div class="accordion-item user-{{ $user_id }}">
                                 <h2 class="accordion-header" id="lessons-heading{{ $user_id }}-{{ $key }}">
                                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#lessons-collapse{{ $user_id }}-{{ $key }}" aria-expanded="true" aria-controls="lessons-collapse{{ $user_id }}-{{ $key }}">
                                         {{ $user['name'] }}
                                     </button>
                                 </h2>
+
                                 <div id="lessons-collapse{{ $user_id }}-{{ $key }}" class="accordion-collapse collapse" aria-labelledby="lessons-heading{{ $user_id }}-{{ $key }}">
                                     <div class="accordion-body">
-
-                                        @foreach ( $user['items'] as $item )
-                                            <div class="single row status-{{ $item['info']['status'] }}">
-                                                <div class="d-none num col-1">{{ $item['i'] }}</div>
-                                                <div class="date col-12 col-md-3">{{ date( 'd/m/Y', strtotime( $item['info']['timeslot'] ) ) }}</div>
-                                                <div class="cost col-6 col-md-2">${{ $item['info']['cost'] }}</div>
-                                                <div class="status col-6 col-md-3">{{ Illuminate\Support\Str::replace( '-', ' ', Illuminate\Support\Str::title( $item['info']['status'] ) ) }}</div>
-                                                <div class="d-none icon col-1"><i class="fa-solid fa-ellipsis-vertical"></i></div>
-                                            </div class="single">
+                                        @foreach ( $user['status'] as $statuses )
+                                            <h6 class="name">{{ $statuses['title'] }}</h6>
+                                            @foreach ( $statuses['items'] as $id )
+                                                <x-admin.lesson-single :item="$lessons[ $id ]" slug="date-{{ $id }}" />
+                                            @endforeach
                                         @endforeach
                                     </div>
                                 </div>
@@ -68,7 +65,7 @@
                         <div class="accordion-item">
                             <h2 class="accordion-header" id="lessons-heading-{{ $status_block['camel']  }}">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#lessons-collapse-{{ $status_block['camel']  }}" aria-expanded="true" aria-controls="lessons-collapse-{{ $status_block['camel']  }}">
-                                    {{ $status_block['name'] }}
+                                    {{ $status_block['title'] }}
                                 </button>
                             </h2>
                         
@@ -78,12 +75,8 @@
                                         <div class="user-block user-{{ $user_id }}">
                                             <h6 class="name">{{ $user['name'] }}</h6>
 
-                                            @foreach ( $user['items'] as $item )
-                                                <div class="single row status-{{ $status_block['slug'] }}">
-                                                    <div class="date col-6 col-md-3">{{ date( 'd/m/Y', strtotime( $item['timeslot'] ) ) }}</div>
-                                                    <div class="cost col-6 col-md-2">${{ $item['cost'] }}</div>
-                                                    <div class="d-none icon col-1"><i class="fa-solid fa-ellipsis-vertical"></i></div>
-                                                </div class="single">
+                                            @foreach ( $user['items'] as $id )
+                                                <x-admin.lesson-single :item="$lessons[ $id ]" slug="{{ $status_block['slug'] }}" />
                                             @endforeach
                                         </div>
                                     @endforeach

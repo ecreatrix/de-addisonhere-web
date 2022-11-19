@@ -28600,7 +28600,7 @@ body.admin {
 #admin-lessons .by-status .user-block:not(:last-child) .single:not(:last-child) {
   margin-bottom: 1rem;
 }
-#admin-lessons .by-status .name {
+#admin-lessons .name {
   color: var(--wa-black);
 }
 #admin-lessons .set .set-info {

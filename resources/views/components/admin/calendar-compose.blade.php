@@ -16,17 +16,17 @@
                     @csrf
                     <x-form-loading />
 
-                    <x-larastrap::hidden error_object="{{ $errors->__toString() }}" container_classes="col-12 required my-2" id="calendarLessonID" label="ID" wire:model.defer="calendarLessonID"></x-larastrap::hidden>
+                    <x-larastrap::hidden error_object="{{ $errors->__toString() }}" container_classes="col-12 required my-2" id="calendarEventID" label="ID" wire:model.defer="calendarEventID"></x-larastrap::hidden>
 
                     <div class="has-validation form-floating required mb-2">
                         @if( $this->user->is_tutee() || $this->user->is_admin() )
-                            <x-larastrap::select error_object="{{ $errors->__toString() }}" container_classes="col-12 required" id="calendarTutor" name="calendarTutor" label="Tutor" wire:model.defer="calendarTutor" :options="$tutors"></x-larastrap::select>
+                            <x-larastrap::select error_object="{{ $errors->__toString() }}" container_classes="col-12 required" id="calendarTutorSelect" name="calendarTutorSelect" label="Tutor" wire:model.defer="calendarTutorSelect" :options="$tutors"></x-larastrap::select>
                         @elseif( $this->user->is_tutor() || $this->user->is_admin() )
-                            <x-larastrap::select error_object="{{ $errors->__toString() }}" container_classes="col-12 required" id="calendarTutee" name="calendarTutee" label="Tutee" wire:model.defer="calendarTutee" :options="$tutees"></x-larastrap::select>
+                            <x-larastrap::select error_object="{{ $errors->__toString() }}" container_classes="col-12 required" id="calendarTuteeSelect" name="calendarTuteeSelect" label="Tutee" wire:model.defer="calendarTuteeSelect" :options="$tutees"></x-larastrap::select>
                         @endif
                     </div>
 
-                    @if($this->user->is_admin())<x-larastrap::select error_object="{{ $errors->__toString() }}" container_classes="col-12 required" id="calendarStatus" name="calendarStatus" label="Status" wire:model.defer="calendarStatus" :options="[
+                    @if($this->user->is_admin())<x-larastrap::select error_object="{{ $errors->__toString() }}" container_classes="col-12 required" id="calendarEventComposeStatus" name="calendarEventComposeStatus" label="Status" wire:model.defer="calendarEventComposeStatus" :options="[
                         'request-pending' => 'Request Pending',
                         'booked' => 'Booked',
                         'no-payment' => 'No Payment',
@@ -34,15 +34,22 @@
                         'payment-received' => 'Payment Received',
                     ]"></x-larastrap::select>@endif
 
-                    <x-larastrap::number error_object="{{ $errors->__toString() }}" container_classes="col-12 required my-2" id="calendarCost" label="Cost" wire:model.defer="calendarCost"></x-larastrap::number>
+                    <x-larastrap::number error_object="{{ $errors->__toString() }}" container_classes="col-12 required my-2" id="calendarEventComposeCost" label="Cost" wire:model.defer="calendarEventComposeCost"></x-larastrap::number>
 
-                    <x-larastrap::textarea error_object="{{ $errors->__toString() }}" container_classes="col-12 required mt-2" id="calendarBody" label="Message" wire:model.defer="calendarBody" rows="4"></x-larastrap::textarea>
+                    <x-larastrap::textarea error_object="{{ $errors->__toString() }}" container_classes="col-12 required mt-2" id="calendarEventComposeBody" label="Message" wire:model.defer="calendarEventComposeBody" rows="4"></x-larastrap::textarea>
 
-                    <x-larastrap::datetime error_object="{{ $errors->__toString() }}" container_classes="col-12 required mt-2" id="calendarDatetime" label="When" wire:model.defer="calendarDatetime" rows="4"></x-larastrap::datetime>
+                    <x-larastrap::datetime error_object="{{ $errors->__toString() }}" container_classes="col-12 required mt-2" id="calendarEventComposeDatetime" label="When" wire:model.defer="calendarEventComposeDatetime" rows="4"></x-larastrap::datetime>
 
                     <div class="buttons mt-4">
                         <button type="button" class="col-4 btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="col-4 btn btn-primary">{{ $this->composeButtonText }} Lesson</button>
+                        <button type="button" class="col-3 btn btn-tertiary fade @if( !$this->calendarEventNew ) show @endif" data-bs-dismiss="modal">
+                            @if( $this->calendarEventApproved ) 
+                                <span wire:click="statusRejectLesson()">Decline</span> 
+                            @else 
+                                <span wire:click="statusAcceptLesson()">Accept</span>
+                            @endif
+                        </button>
+                        <button type="submit" class="col-4 btn btn-primary">@if( $this->calendarEventNew ) Create @else Update @endif Lesson</button>
                     </div>
                 </form>
 

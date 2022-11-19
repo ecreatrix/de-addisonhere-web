@@ -26,7 +26,8 @@ class LessonRequestFactory extends Factory {
         return [
             'created_at'   => $created,
             'lesson_id'    => Lesson::inRandomOrder()->first()->id,
-            'user_id'      => User::inRandomOrder()->first()->id,
+            //'user_id'      => User::inRandomOrder()->first()->id,
+            'user_id'      => 1,
             'tutor_status' => $status[array_rand( $status )],
             'tutee_status' => $status[array_rand( $status )],
             'admin_status' => $status[array_rand( $status )],

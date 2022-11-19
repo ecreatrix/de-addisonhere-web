@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Lesson;
 use App\Models\LessonRequest;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -14,10 +15,14 @@ class LessonRequestSeeder extends Seeder {
      * @return void
      */
     public function run() {
-        //$lessons = Lesson::all();
+        $lessons = Lesson::all();
 
-        \App\Models\LessonRequest::factory( 25 )->create();
-        \App\Models\LessonRequest::factory( 5 )->testTutor()->create();
-        \App\Models\LessonRequest::factory( 5 )->testTutee()->create();
+        foreach ( $lessons as $lesson ) {
+            LessonRequest::factory( 1 )->set( 'lesson_id', $lesson->id )->create();
+        }
+
+        //LessonRequest::factory( 25 )->create();
+        //LessonRequest::factory( 5 )->testTutor()->create();
+        //LessonRequest::factory( 5 )->testTutee()->create();
     }
 }

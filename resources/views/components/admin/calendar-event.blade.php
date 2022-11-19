@@ -2,7 +2,7 @@
     @if($eventClickEnabled)
         wire:click.stop="onEventClick('{{ $event['id']  }}')"
     @endif
-    class="{{ App\Http\Livewire\Dashboard\CalendarHelpers::event_class($event)  }}"
+    class="{{ App\Http\Livewire\Dashboard\LessonsHelpers::event_class($event)  }}"
     @if($event['updatable']) data-bs-toggle="modal" data-bs-target="#create-lesson" aria-expanded="true" aria-controls="create-lesson" @endif
 >
 

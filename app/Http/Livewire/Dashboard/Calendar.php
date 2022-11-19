@@ -15,32 +15,33 @@ use Illuminate\Validation\ValidationException;
 use Wa\LivewireCalendar\LivewireCalendar;
 
 class Calendar extends LivewireCalendar {
-    public $toasts = [], $tutors = [], $tutees = [], $user, $calendarTutee, $calendarTutor, $calendarSubject, $calendarCost, $calendarBody, $calendarStatus, $calendarDatetime, $composeLessonStatus, $composeLessonID = null, $composeButtonText = 'Add';
+    public $toasts = [], $tutors = [], $tutees = [], $user, $calendarTuteeSelect, $calendarTutorSelect, $calendarEventID = null, $calendarEventNew = true,
+    $calendarEventComposeSubject, $calendarEventComposeCost, $calendarEventComposeBody,
+    $calendarEventApproved = false, $calendarEventComposeDatetime;
 
     public function createLesson() {
+        clock( $this->calendarEventComposeDatetime );
         $validator = Validator::make( [
-            'calendarTutee'    => $this->calendarTutee,
-            'calendarTutor'    => $this->calendarTutor,
-            'calendarCost'     => $this->calendarCost,
-            //'calendarSubject'  => $this->calendarSubject,
-            'calendarBody'     => $this->calendarBody,
-            'calendarDatetime' => $this->calendarDatetime,
+            'calendarTuteeSelect'          => $this->calendarTuteeSelect,
+            'calendarTutorSelect'          => $this->calendarTutorSelect,
+            'calendarEventComposeCost'     => $this->calendarEventComposeCost,
+            'calendarEventComposeBody'     => $this->calendarEventComposeBody,
+            'calendarEventComposeDatetime' => $this->calendarEventComposeDatetime,
         ], [
-            'calendarTutee'    => 'required',
-            'calendarTutor'    => 'required',
-            'calendarCost'     => 'required',
-            //'calendarSubject'  => 'required|string',
-            'calendarBody'     => 'required|string',
-            'calendarDatetime' => 'required|string',
+            'calendarTuteeSelect'          => 'required',
+            'calendarTutorSelect'          => 'required',
+            'calendarEventComposeCost'     => 'required',
+            'calendarEventComposeBody'     => 'required|string',
+            'calendarEventComposeDatetime' => 'required',
         ], [
-            'calendarTutor.required'    => 'Please choose a tutor',
-            'calendarTutee.required'    => 'Please choose a tutee',
-            'calendarCost.required'     => 'Please enter the lesson cost',
-            'calendarDatetime.required' => 'Please choose a date and time',
-            //'calendarSubject.required'  => 'Please enter your subject',
-            'calendarBody.required'     => 'Please enter your message',
+            'calendarTutorSelect.required'          => 'Please choose a tutor',
+            'calendarTuteeSelect.required'          => 'Please choose a tutee',
+            'calendarEventComposeCost.required'     => 'Please enter the lesson cost',
+            'calendarEventComposeDatetime.required' => 'Please choose a date and time',
+            'calendarEventComposeBody.required'     => 'Please enter your message',
         ] );
 
+        clock( $validator );
         if ( $validator->fails() ) {
             session()->flash( 'dashboard-alert-calendar-create', 'Please fix above errors and try again' );
             throw new ValidationException( $validator );
@@ -49,8 +50,8 @@ class Calendar extends LivewireCalendar {
 
         $validator->validate();
 
-        if ( $this->composeLessonID ) {
-            $lesson = Lesson::find( $this->composeLessonID );
+        if ( $this->calendarEventID ) {
+            $lesson = Lesson::find( $this->calendarEventID );
 
             $lesson->update( $this->form_params() );
             $lesson->save();
@@ -64,11 +65,14 @@ class Calendar extends LivewireCalendar {
         }
 
         $params = [
-            'user_id'   => $this->user->id,
-            'lesson_id' => $lesson->id,
+            'user_id'      => $this->user->id,
+            'lesson_id'    => $lesson->id,
+            'tutor_status' => 'declined',
+            'tutee_status' => 'declined',
+            'admin_status' => 'declined',
         ];
 
-        $request_approved_status = 'approved';
+        $request_approved_status = LessonsHelpers::request_approved_status();
         if ( $this->user->is_tutor() ) {
             $params['tutor_status'] = $request_approved_status;
         } else if ( $this->user->is_tutee() ) {
@@ -85,12 +89,13 @@ class Calendar extends LivewireCalendar {
         }
 
         $this->formClear();
-        if ( 'Add' === $this->composeButtonText ) {
+        if ( $this->calendarEventNew ) {
             session()->flash( 'dashboard-message-calendar-create', 'Your event was created' );
         } else {
             session()->flash( 'dashboard-message-calendar-create', 'Your event was updated' );
         }
-        $this->composeButtonText = 'Add';
+
+        $this->calendarEventNew = true;
         return;
     }
 
@@ -118,7 +123,7 @@ class Calendar extends LivewireCalendar {
         $calendar_events = [];
 
         foreach ( $lessons_array as $key => $lesson ) {
-            $lesson_user = $lesson->lesson_user();
+            $lesson_user = $lesson->user();
             $status      = $lesson->is_approved() ? $lesson->status : 'request pending';
             $lesson_time = Carbon::create( $lesson->timeslot )->format( 'Y-m-d H:i' );
 
@@ -137,28 +142,32 @@ class Calendar extends LivewireCalendar {
     }
 
     public function formClear() {
-        $this->calendarTutee    = null;
-        $this->calendarTutor    = null;
-        $this->calendarSubject  = null;
-        $this->calendarCost     = null;
-        $this->calendarBody     = null;
-        $this->calendarDatetime = null;
-        $this->composeLessonID  = null;
+        $this->calendarTuteeSelect          = null;
+        $this->calendarTutorSelect          = null;
+        $this->calendarEventComposeSubject  = null;
+        $this->calendarEventComposeCost     = null;
+        $this->calendarEventComposeBody     = null;
+        $this->calendarEventComposeDatetime = null;
+        $this->calendarEventApproved        = false;
+        $this->calendarEventID              = null;
 
         if ( $this->user->is_tutor() ) {
-            $this->calendarTutor = $this->user->id;
+            $this->calendarTutorSelect = $this->user->id;
         } else if ( $this->user->is_tutee() ) {
-            $this->calendarTutee = $this->user->id;
+            $this->calendarTuteeSelect = $this->user->id;
         }
+
+        $this->calendarEventNew = true;
     }
 
     public function form_params() {
         return [
-            'tutor_id'    => $this->calendarTutor,
-            'tutee_id'    => $this->calendarTutee,
-            'cost'        => $this->calendarCost,
-            'description' => $this->calendarBody,
-            'timeslot'    => date( 'Y-m-d H:i:s', strtotime( $this->calendarDatetime ) ),
+            'tutor_id'    => $this->calendarTutorSelect,
+            'tutee_id'    => $this->calendarTuteeSelect,
+            'cost'        => $this->calendarEventComposeCost,
+            'status'      => 'booked',
+            'description' => $this->calendarEventComposeBody,
+            'timeslot'    => date( 'Y-m-d H:i:s', strtotime( $this->calendarEventComposeDatetime ) ),
         ];
     }
 
@@ -220,7 +229,7 @@ class Calendar extends LivewireCalendar {
             $tutors = [];
         } else if ( $this->user->is_tutee() ) {
             $tutees = [];
-            $tutors = $this->user->assigned_tutees()->get();
+            $tutors = $this->user->assigned_tutors()->get();
         }
 
         foreach ( $tutees as $tutee ) {
@@ -232,7 +241,7 @@ class Calendar extends LivewireCalendar {
         foreach ( $tutors as $tutor ) {
             $label = $tutor->full_name();
 
-            $this->tutees[$tutor->id] = $label;
+            $this->tutors[$tutor->id] = $label;
         }
     }
 
@@ -244,16 +253,26 @@ class Calendar extends LivewireCalendar {
             return;
         }
 
-        $this->composeButtonText = 'Update';
+        $this->calendarEventNew = false;
 
         //clock( $lesson );
-        $this->composeLessonID  = $lessonId;
-        $this->calendarTutee    = $lesson->tutee->id;
-        $this->calendarTutor    = $lesson->tutor->id;
-        $this->calendarSubject  = $lesson->subject;
-        $this->calendarCost     = $lesson->cost;
-        $this->calendarBody     = $lesson->description;
-        $this->calendarDatetime = $lesson_time;
+        $this->calendarEventID              = $lessonId;
+        $this->calendarTuteeSelect          = $lesson->tutee->id;
+        $this->calendarTutorSelect          = $lesson->tutor->id;
+        $this->calendarEventComposeSubject  = $lesson->subject;
+        $this->calendarEventComposeCost     = $lesson->cost;
+        $this->calendarEventComposeBody     = $lesson->description;
+        $this->calendarEventComposeDatetime = $lesson_time;
+
+        $request = $lesson->request;
+
+        if ( $this->user->is_tutor() ) {
+            $this->calendarEventApproved = 'approved' === $request->tutor_status;
+        } else if ( $this->user->is_tutee() ) {
+            $this->calendarEventApproved = 'approved' === $request->tutee_status;
+        } else if ( $this->user->is_admin() ) {
+            $this->calendarEventApproved = 'approved' === $request->admin_status;
+        }
 
         //return session()->flash( 'dashboard-updated-calendar', true );
     }
@@ -327,5 +346,13 @@ class Calendar extends LivewireCalendar {
 
         $this->beforeCalendarView = $beforeCalendarView ?? null;
         $this->afterCalendarView  = $afterCalendarView ?? null;
+    }
+
+    public function statusAcceptLesson() {
+        $this->calendarEventApproved = LessonsHelpers::statusAcceptLesson( $this->user, $this->calendarEventID );
+    }
+
+    public function statusRejectLesson() {
+        $this->calendarEventApproved = LessonsHelpers::statusRejectLesson( $this->user, $this->calendarEventID );
     }
 }

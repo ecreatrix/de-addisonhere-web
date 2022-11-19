@@ -27,9 +27,9 @@
                                     <li class="nav-item dropdown-item settings">
                                         <a class="nav-link dropdown-link collapsed" data-bs-target="#admin-settings"><i class="fa-solid fa-gear" ></i><span>Settings</span></a>
                                     </li>
-                                    <li class="nav-item dropdown-item assessment">
+                                    @if( Illuminate\Support\Facades\Auth::user()->is_tutor() ) <li class="nav-item dropdown-item assessment">
                                         <a class="nav-link dropdown-link collapsed" data-bs-target="#admin-assessment"><i class="fa-solid fa-rectangle-list" ></i><span>Assessment</span></a>
-                                    </li>
+                                    </li>@endif
                                     <li class="nav-item dropdown-item log-out">
                                         <a class="nav-link dropdown-link collapsed" href="/logout"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Log Out</span></a>
                                     </li>
@@ -58,13 +58,13 @@
         @livewire('dashboard.calendar')
         @livewire('dashboard.messages')
 
-        <div id="admin-assessment" class="collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'assessment')) show @endif">
+        @if( Illuminate\Support\Facades\Auth::user()->is_tutor() )<div id="admin-assessment" class="collapse @if(App\Http\Livewire\Dashboard\Overview::section_to_show() === 'assessment')) show @endif">
             <div class="layout-item">
                 <h4>Settings</h4>
 
                  @livewire('tutor-assessment')
             </div>
-        </div>
+        </div>@endif
 
     </div>
 @stop

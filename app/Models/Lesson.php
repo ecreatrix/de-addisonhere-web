@@ -31,12 +31,24 @@ class Lesson extends Model {
     }
 
     public function is_approved() {
-        $lesson_request = LessonRequest::where( 'lesson_id', $this->id )->first();
+        $lesson_request = $this->request;
 
         return null == $lesson_request || $lesson_request->is_approved();
     }
 
-    public function lesson_user() {
+    public function request() {
+        return $this->belongsTo( LessonRequest::class, 'id', 'lesson_id' );
+    }
+
+    public function tutee() {
+        return $this->belongsTo( User::class, 'tutee_id', 'id' );
+    }
+
+    public function tutor() {
+        return $this->belongsTo( User::class, 'tutor_id', 'id' );
+    }
+
+    public function user() {
         $user = Auth::user();
 
         if ( $user->is_tutor() ) {
@@ -46,13 +58,5 @@ class Lesson extends Model {
         }
 
         return false;
-    }
-
-    public function tutee() {
-        return $this->belongsTo( User::class, 'tutee_id', 'id' );
-    }
-
-    public function tutor() {
-        return $this->belongsTo( User::class, 'tutor_id', 'id' );
     }
 }

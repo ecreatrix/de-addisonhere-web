@@ -12,7 +12,28 @@ use Livewire\Component;
 
 class Lessons extends Component {
     public $total_sets_by_date, $set_by_date = 0, $previous_by_date = false, $next_by_date = false, $lessons_by_date = [],
-    $total_sets_by_status, $set_by_status    = 1, $previous_by_status    = false, $next_by_status    = false, $lessons_by_status    = [];
+
+    $total_sets_by_status, $set_by_status = 1, $previous_by_status = false, $next_by_status = false, $lessons_by_status = [],
+
+    $lessons = [], $lessonUpdateID = false;
+
+    public function lesson_info( $user, $lesson, $status, $i ) {
+        $lesson_array           = $lesson->toArray();
+        $lesson_array['status'] = $status;
+        $lesson_array['future'] = $lesson->timeslot <= now();
+        $lesson_array['i']      = $i;
+
+        $request = $lesson->request;
+        if ( $user->is_tutor() ) {
+            $lesson_array['approved'] = 'approved' === $request->tutor_status;
+        } else if ( $user->is_tutee() ) {
+            $lesson_array['approved'] = 'approved' === $request->tutor_status;
+        } else if ( $user->is_admin() ) {
+            $lesson_array['approved'] = 'approved' === $request->tutor_status;
+        }
+
+        return $lesson_array;
+    }
 
     public function mount() {
         $user          = Auth::user();
@@ -33,28 +54,22 @@ class Lessons extends Component {
         //clock( $lessons_array );
         foreach ( $lessons_array as $lesson ) {
             $i++;
+            $id = $lesson->id;
+
+            $status       = $lesson->is_approved() ? $lesson->status : 'request pending';
+            $status_title = Str::replace( '-', ' ', Str::title( $status ) );
+            $status_key   = LessonsHelpers::status_key( $status );
+
             $date     = $lesson->timeslot;
             $date_key = strtotime( $date );
 
-            $status     = $lesson->is_approved() ? $lesson->status : 'request pending';
-            $status_key = 1;
-            if ( 'booked' === $status ) {
-                $status_key = 2;
-            } else if ( 'no-payment' === $status ) {
-                $status_key = 3;
-            } else if ( 'payment-pending' === $status ) {
-                $status_key = 4;
-            } else if ( 'payment-received' === $status ) {
-                $status_key = 5;
-            }
+            $this->lessons[$id] = $this->lesson_info( $user, $lesson, $status, $i );
 
             $current_month = date( 'm, Y', strtotime( $date ) );
-            $lesson_array  = $lesson->toArray();
 
-            $lesson_user = $lesson->lesson_user();
-
-            $user_id   = $lesson_user->id;
-            $user_name = $lesson_user->full_name();
+            $lesson_user = $lesson->user();
+            $user_id     = $lesson_user->id;
+            $user_name   = $lesson_user->full_name();
 
             if ( $previous_date !== $current_month ) {
                 //New month
@@ -63,45 +78,35 @@ class Lessons extends Component {
 
                 $previous_date = $current_month;
 
-                $this->lessons_by_date[$month_key]['timeslot']                = date( 'F, Y', strtotime( $date ) );
-                $this->lessons_by_date[$month_key]['users'][$user_id]['name'] = $lesson_user->full_name();
+                $this->lessons_by_date[$month_key]['timeslot'] = date( 'F, Y', strtotime( $date ) );
             }
 
-            //clock( $previous_status . ' ' . $status );
-            //if ( $previous_status !== $status ) {
-            //$previous_status = $status;
-            //$set_no_by_status++;
-            //$set_by_status = $status;
+            if ( $previous_status !== $status_key ) {
+                //New status
+                $set_no_by_status++;
 
-            $this->lessons_by_status[$status_key]['camel'] = Str::camel( $status );
-            $this->lessons_by_status[$status_key]['slug']  = $status;
-            $this->lessons_by_status[$status_key]['name']  = Str::replace( '-', ' ', Str::title( $status ) );
-            //}
+                $previous_status = $status_key;
 
-            if ( $previous_id !== $user_id ) {
-                //New user
-                $previous_id = $user_id;
-                $i           = 1;
-
-                $this->lessons_by_date[$month_key]['users'][$user_id]['name'] = $lesson_user->full_name();
+                $this->lessons_by_status[$status_key]['camel'] = Str::camel( $status );
+                $this->lessons_by_status[$status_key]['slug']  = $status;
+                $this->lessons_by_status[$status_key]['title'] = $status_title;
             }
 
-            $lesson_array['status'] = $status;
-
-            $this->lessons_by_date[$month_key]['users'][$user_id]['items'][$date_key] = [
-                'i'    => $i,
-                'info' => $lesson_array,
-            ];
+            $this->lessons_by_date[$month_key]['users'][$user_id]['name']                                    = $lesson_user->full_name();
+            $this->lessons_by_date[$month_key]['users'][$user_id]['status'][$status_key]['title']            = $status_title;
+            $this->lessons_by_date[$month_key]['users'][$user_id]['status'][$status_key]['items'][$date_key] = $id;
 
             $this->lessons_by_status[$status_key]['users'][$user_id]['name']             = $lesson_user->full_name();
-            $this->lessons_by_status[$status_key]['users'][$user_id]['items'][$date_key] = $lesson_array;
+            $this->lessons_by_status[$status_key]['users'][$user_id]['items'][$date_key] = $id;
         }
 
         ksort( $this->lessons_by_date );
         $this->lessons_by_date = array_values( $this->lessons_by_date );
+        //clock( $this->lessons_by_date );
 
         ksort( $this->lessons_by_status );
         //clock( $this->lessons_by_status );
+        //clock( $this->lessons );
 
         $this->total_sets_by_date   = $set_no_by_date;
         $this->total_sets_by_status = $set_no_by_status;
@@ -155,5 +160,13 @@ class Lessons extends Component {
         //Lesson::create( ['tutor_id' => 1, 'tutee_id' => 1, 'cost' => '100', 'timeslot' => date( 'Y-m-d H:i:s', strtotime( date() ) ), 'status' => 'pending'] );
 
         return view( 'livewire.dashboard.lessons' );
+    }
+
+    public function statusAcceptLesson() {
+        LessonsHelpers::statusAcceptLesson( $this->composeLessonID );
+    }
+
+    public function statusRejectLesson() {
+        LessonsHelpers::statusRejectLesson( $this->composeLessonID );
     }
 }
