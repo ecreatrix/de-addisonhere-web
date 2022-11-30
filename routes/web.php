@@ -113,7 +113,7 @@ Route::middleware( 'web' )->group( function () {
     //Route::match( 'post', '/custom-login', [CustomAuthController::class, 'customLogin'] )->name( 'login.custom' );
 
     //Route::match( 'get', '/sign-up', function () {
-    //    return view( 'auth.sign-up' );
+    //    return view( 'auth.register' );
     //} )->name( 'register.render' );
 
     //Route::match( 'post', '/sign-up', [Login::class, 'store'] )->name( 'login.store' );

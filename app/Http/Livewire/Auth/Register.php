@@ -44,7 +44,7 @@ class Register extends Component {
         //clock( $this );
 
         return view( 'livewire.auth.register' );
-        //return view( 'auth.sign-up', ['message' => $this->message] );
+        //return view( 'auth.register', ['message' => $this->message] );
     }
 
     public function store() {

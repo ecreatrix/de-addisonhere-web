@@ -83,7 +83,7 @@ class CustomAuthController extends Controller {
     }
 
     public function registration() {
-        return view( 'auth.sign-up' );
+        return view( 'auth.register' );
     }
 
     public function signOut() {
