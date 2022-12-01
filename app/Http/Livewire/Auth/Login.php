@@ -22,7 +22,7 @@ class Login extends Component {
             //clock( $this );
 
             return view( 'livewire.auth.log-in' );
-            //return view( 'auth.register', ['message' => $this->message] );
+            //return view( 'auth.sign-up', ['message' => $this->message] );
         } else {
             return view( 'dashboard' );
         }

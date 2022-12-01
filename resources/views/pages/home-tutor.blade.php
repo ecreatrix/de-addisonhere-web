@@ -6,7 +6,7 @@
     <x-larastrap::jumbotron classes="text-row-block" image="images/woman-blue.jpg">
         <h1 class="text-white pb-4">Getting Paid By<br/>Helping Others.<br/>Flexible Hours, Too!</h1>
         <div class="btns">
-            <a class="btn btn-outline-white" href="tutee">Let's Begin</a>
+            <a class="btn btn-outline-white" href="/register">Let's Begin</a>
         </div>
     </x-larastrap::jumbotron>
 

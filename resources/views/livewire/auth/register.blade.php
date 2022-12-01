@@ -7,22 +7,22 @@
             <x-form-loading />
 
             <div class="mb-3 row"> 
-                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6" id="firstName" label="First Name" wire:model.defer="firstName"></x-larastrap::text>
-                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6" id="lastName" label="Last Name" wire:model.defer="lastName"></x-larastrap::text>
+                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6" id="firstName" label="First Name" wire:model.defer="firstName"></x-larastrap::text>
+                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6" id="lastName" label="Last Name" wire:model.defer="lastName"></x-larastrap::text>
             </div>
             
             <div class="mb-3 row"> 
-                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6" id="phone" label="Mobile" wire:model.defer="phone"></x-larastrap::text>
-                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6" id="email" label="Email" wire:model.defer="email"></x-larastrap::text>
+                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6" id="phone" label="Mobile" wire:model.defer="phone"></x-larastrap::text>
+                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6" id="email" label="Email" wire:model.defer="email"></x-larastrap::text>
             </div>
 
             <div class="mb-3 row"> 
-                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6" id="address" label="Address" wire:model.defer="address"></x-larastrap::text>
-                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6" id="city" label="City/Town" wire:model.defer="city"></x-larastrap::text>
+                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6" id="address" label="Address" wire:model.defer="address"></x-larastrap::text>
+                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6" id="city" label="City/Town" wire:model.defer="city"></x-larastrap::text>
             </div>
             
             <div class="mb-3 row"> 
-                <x-larastrap::select error_object="{{ $errors->__toString() }}" container_classes="col-6" id="province" label="Province" wire:model.defer="province" :options="[
+                <x-larastrap::select error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6" id="province" label="Province" wire:model.defer="province" :options="[
                     'AB' => 'Alberta',
                     'BC' => 'British Columbia',
                     'MB' => 'Manitoba',
@@ -38,16 +38,16 @@
                     'YT' => 'Yukon',
                     ]">
                 </x-larastrap::select>
-                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-6" id="postalCode" label="Postal Code" wire:model.defer="postalCode"></x-larastrap::text>
+                <x-larastrap::text error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6" id="postalCode" label="Postal Code" wire:model.defer="postalCode"></x-larastrap::text>
             </div>
 
             <div class="my-5">
                 <div class="row has-validation @error('category') is-invalid @enderror"> 
-                    <x-larastrap::radios error_object="{{ $errors->__toString() }}" name="category" container_classes="col-6" id="category" wire:model.defer="category" :options="[
+                    <x-larastrap::radios container_classes="col-6" error_object="{{ $errors->__toString() }}" name="category" container_classes="col-12 col-md-6" id="category" wire:model.defer="category" :options="[
                         'tutee' => 'I need help with technology',
                         ]">
                     </x-larastrap::radios>
-                    <x-larastrap::radios error_object="{{ $errors->__toString() }}" name="category" container_classes="col-6" id="category" wire:model.defer="category" :options="[
+                    <x-larastrap::radios container_classes="col-6" error_object="{{ $errors->__toString() }}" name="category" container_classes="col-12 col-md-6" id="category" wire:model.defer="category" :options="[
                         'tutor' => 'I would like to be a tutor',
                         ]">
                     </x-larastrap::radios>
