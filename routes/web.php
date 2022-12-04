@@ -53,7 +53,6 @@ Route::middleware( 'web' )->group( function () {
     Route::match( 'get', '/assessment', function () {
         return view( 'pages/money-tutor' );
     } );
-    //Route::match( 'post', '/store-input-fields', [TutorAssessmentController::class, 'store'] );
 
     Route::match( 'get', '/fees', function () {
         return view( 'pages/money-tutee' );
@@ -71,55 +70,17 @@ Route::middleware( 'web' )->group( function () {
         return view( 'auth/register' );
     } )->name( 'register' );
 
-    //Route::post( 'register', function () {
-    //    return view( 'auth/register' );
-    //} );
-
     Route::get( 'login', function () {
         return view( 'auth/login' );
     } )->name( 'login' );
-
-    //Route::post( 'login', function () {
-    //    return view( 'auth/login' );
-    //} );
 
     Route::get( 'forgot-password', function () {
         return view( 'auth/forgot-password' );
     } )->name( 'password.request' );
 
-    //Route::post( 'forgot-password', function () {
-    //    return view( 'auth/forgot-password' );
-    //} )->name( 'password.email' );
-
     Route::get( 'reset-password/{token}', function () {
         return view( 'auth/reset-password' );
     } )->name( 'password.reset' );
-
-    //Route::post( 'reset-password', function () {
-    //    return view( 'auth/reset-password' );
-    //} )->name( 'password.update' );
-
-    //Route::match( 'get', '/sign-up', function () {
-    //    return view( 'auth/sign-up' );
-    //} );
-    //Route::match( 'get', '/log-in', function () {
-    //    return view( 'auth/log-in' );
-    //} );
-
-    //Route::match( 'get', '/dashboard', [CustomAuthController::class, 'dashboard'] );
-    //Route::match( 'get', '/log-in', function () {
-    //    return view( 'auth.log-in' );
-    //} )->name( 'login' );
-    //Route::match( 'post', '/custom-login', [CustomAuthController::class, 'customLogin'] )->name( 'login.custom' );
-
-    //Route::match( 'get', '/sign-up', function () {
-    //    return view( 'auth.register' );
-    //} )->name( 'register.render' );
-
-    //Route::match( 'post', '/sign-up', [Login::class, 'store'] )->name( 'login.store' );
-    //Route::match( 'post', '/custom-registration', [CustomAuthController::class, 'customRegistration'] )->name( 'register.custom' );
-    //Route::match( 'get', '/signout', [CustomAuthController::class, 'signOut'] )->name( 'signout' );
-
 } );
 
 Route::middleware( 'auth' )->group( function () {

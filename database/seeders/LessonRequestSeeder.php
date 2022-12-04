@@ -18,11 +18,15 @@ class LessonRequestSeeder extends Seeder {
         $lessons = Lesson::all();
 
         foreach ( $lessons as $lesson ) {
-            LessonRequest::factory( 1 )->set( 'lesson_id', $lesson->id )->create();
-        }
+            $random_creator = $lesson->tutor_user_id;
+            $request        = LessonRequest::factory( 1 )->set( 'lesson_id', $lesson->id )->set( 'user_id', $random_creator );
 
-        //LessonRequest::factory( 25 )->create();
-        //LessonRequest::factory( 5 )->testTutor()->create();
-        //LessonRequest::factory( 5 )->testTutee()->create();
+            // Only lessons that are just at booked stage can be unapproved
+            if ( 'booked' !== $lesson->status ) {
+                $request = $request->approved();
+            }
+
+            $request = $request->create();
+        }
     }
 }

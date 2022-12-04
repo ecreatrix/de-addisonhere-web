@@ -21,7 +21,7 @@ class Tutee extends Model {
     }
 
     public function tutors() {
-        return $this->belongsToMany( User::class, 'tutors_tutees', 'id', 'tutor_id' )->using( TutorTutee::class );
+        return $this->belongsToMany( User::class, 'tutors_tutees', 'id', 'tutor_user_id' )->using( TutorTutee::class );
     }
 
     public function user() {

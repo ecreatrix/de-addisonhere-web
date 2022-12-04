@@ -94,23 +94,22 @@ class Messages extends Component {
         $this->composeParentId = $top_id;
     }
 
-    public function actions_tags( $top_id, $id, $status = null ) {
+    public function actions_tags( $top_id, $id, $name = null ) {
         $this->actions_activate( $top_id, $id );
 
         $this->user = auth()->user();
 
         $message = Message::withTrashed()->find( $id );
 
-        $tags = $message->tags;
-
-        $archived = $tags->where( 'tag', 'archived' )->first();
-        $reported = $tags->where( 'tag', 'reported' )->first();
-        if ( 'unarchive' === $status && $archived && 'archived' === $archived->tag ) {
+        $tags     = $message->tags;
+        $archived = $tags->where( 'name', 'archived' )->first();
+        $reported = $tags->where( 'name', 'reported' )->first();
+        if ( 'unarchive' === $name && $archived && 'archived' === $archived->name ) {
             $archived->delete();
-        } else if ( 'unreport' === $status && $reported && 'reported' === $reported->tag ) {
+        } else if ( 'unreport' === $name && $reported && 'reported' === $reported->name ) {
             $reported->delete();
         } else {
-            $new = MessageTag::create( ['user_id' => $this->user->id, 'message_id' => $id, 'tag' => $status] );
+            $new = MessageTag::create( ['user_id' => $this->user->id, 'message_id' => $id, 'name' => $name] );
         }
 
         $this->update_messages( $message );
@@ -188,7 +187,7 @@ class Messages extends Component {
         $children = $message->children( $message, $children );
 
         $meta = $message->metas( $this->user );
-        $tags = $message->tags()->pluck( 'tag' )->all();
+        $tags = $message->tags()->pluck( 'name' )->all();
 
         $classes = ['single', 'message-' . $message_id];
 
@@ -207,7 +206,7 @@ class Messages extends Component {
 
         if ( $button && $children ) {
             foreach ( $children as $child ) {
-                $child_tags = $child->tags()->pluck( 'tag' )->all();
+                $child_tags = $child->tags()->pluck( 'name' )->all();
 
                 $classes[] = is_countable( $child_tags ) && count( $child_tags ) > 0 ? implode( ' ', $child_tags ) : null;
             }
@@ -225,7 +224,7 @@ class Messages extends Component {
         $parent     = $message->parent;
 
         $meta       = $message->metas( $this->user );
-        $tags       = $message->tags()->pluck( 'tag' )->all();
+        $tags       = $message->tags()->pluck( 'name' )->all();
         $created_at = $message->created_at;
 
         $parent_id = $parent ? $parent->id : $message_id;

@@ -14,6 +14,7 @@ class LessonsHelpers extends LivewireCalendarHelpers {
 
         $lesson = Lesson::whereId( $event['id'] )->first();
         $status = $lesson->is_approved() ? $lesson->status : 'request pending';
+        //clock( $lesson );
 
         $classes[] = Str::slug( 'status-' . $status );
 
@@ -25,40 +26,41 @@ class LessonsHelpers extends LivewireCalendarHelpers {
     }
 
     public static function statusAcceptLesson( $user, $lesson_id ) {
-        $request = LessonRequest::where( 'lesson_id', $lesson_id )->first();
+        $lesson_request = LessonRequest::where( 'lesson_id', $lesson_id )->first();
 
         $status = 'approved';
 
         if ( $user->is_tutor() ) {
-            $request->tutor_status = $status;
+            $lesson_request->tutor_status = $status;
         } else if ( $user->is_tutee() ) {
-            $request->tutee_status = $status;
+            $lesson_request->tutee_status = $status;
         } else if ( $user->is_admin() ) {
-            $request->admin_status = $status;
+            $lesson_request->admin_status = $status;
         }
 
-        $request->save();
+        $lesson_request->save();
 
         // This user's accepted the lesson
         return true;
     }
 
     public static function statusRejectLesson( $user, $lesson_id ) {
-        $request = LessonRequest::where( 'lesson_id', $lesson_id )->first();
+        $lesson_request = LessonRequest::where( 'lesson_id', $lesson_id )->first();
 
         $status = 'declined';
 
         if ( $user->is_tutor() ) {
-            $request->tutor_status = $status;
+            $lesson_request->tutor_status = $status;
         } else if ( $user->is_tutee() ) {
-            $request->tutee_status = $status;
+            $lesson_request->tutee_status = $status;
         } else if ( $user->is_admin() ) {
-            $request->admin_status = $status;
+            $lesson_request->admin_status = $status;
         }
+        clock( $lesson_request );
 
-        $request->save();
+        $lesson_request->save();
 
-        // This user's rejected the lesson
+        // This user has rejected the lesson
         return false;
     }
 

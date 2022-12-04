@@ -19,22 +19,21 @@ class Login extends Component {
 
     public function render() {
         if ( ! Auth::check() ) {
-            //clock( $this );
-
-            return view( 'livewire.auth.log-in' );
-            //return view( 'auth.sign-up', ['message' => $this->message] );
+            return view( 'livewire.auth.login' );
         } else {
-            return view( 'dashboard' );
+            return view( 'livewire.dashboard.overview' );
         }
     }
 
     public function store( Request $request ) {
+        clock( $request );
         $credentials = $this->validate( [
             'username' => 'required',
             'password' => 'required',
         ] );
 
         $attempt = Auth::attempt( $credentials, $this->remember );
+        clock( $attempt );
 
         if ( $attempt ) {
             $request->session()->regenerate();

@@ -28633,6 +28633,7 @@ body.admin {
   padding-right: calc(0.5 * var(--wa-gutter-x));
 }
 #admin-lessons .set .single {
+  align-items: center;
   background-color: var(--wa-white);
   border-left-width: 1rem;
   border-left-style: solid;
@@ -28654,6 +28655,28 @@ body.admin {
 }
 #admin-lessons .set .single.status-payment-received {
   border-left-color: #8AC75A;
+}
+#admin-lessons .set .single:not(.status-request-pending) .btn.approval {
+  display: none;
+}
+#admin-lessons .updating {
+  position: relative;
+}
+#admin-lessons .updating .lesson-processing {
+  display: flex;
+}
+#admin-lessons .lesson-processing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  background-color: rgba(173, 181, 189, 0.6);
+  display: none;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+  z-index: 1090;
 }
 
 @media (max-width: 767.98px) {
@@ -28731,21 +28754,6 @@ body.admin {
   display: block;
   margin-bottom: 0.5rem;
 }
-#admin-calendar .day .event-status.status-request-pending {
-  color: #010203;
-}
-#admin-calendar .day .event-status.status-booked {
-  color: #ced4da;
-}
-#admin-calendar .day .event-status.status-no-payment {
-  color: #F1666A;
-}
-#admin-calendar .day .event-status.status-payment-pending {
-  color: #27BDBE;
-}
-#admin-calendar .day .event-status.status-payment-received {
-  color: #8AC75A;
-}
 #admin-calendar .weekday {
   align-items: center;
   color: var(--wa-gray-700);
@@ -28762,6 +28770,21 @@ body.admin {
 }
 #admin-calendar .toast-container .toast {
   background-color: var(--wa-secondary);
+}
+#admin-calendar .event-status.status-request-pending {
+  color: #010203;
+}
+#admin-calendar .event-status.status-booked {
+  color: #ced4da;
+}
+#admin-calendar .event-status.status-no-payment {
+  color: #F1666A;
+}
+#admin-calendar .event-status.status-payment-pending {
+  color: #27BDBE;
+}
+#admin-calendar .event-status.status-payment-received {
+  color: #8AC75A;
 }
 #admin-calendar .modal .buttons {
   display: flex;

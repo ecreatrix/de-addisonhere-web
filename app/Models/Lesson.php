@@ -17,8 +17,8 @@ class Lesson extends Model {
     public $table = "lessons";
 
     protected $fillable = [
-        'tutor_id',
-        'tutee_id',
+        'tutor_user_id',
+        'tutee_user_id',
         'cost',
         'date',
         'description',
@@ -41,20 +41,20 @@ class Lesson extends Model {
     }
 
     public function tutee() {
-        return $this->belongsTo( User::class, 'tutee_id', 'id' );
+        return $this->belongsTo( User::class, 'tutee_user_id', 'id' );
     }
 
     public function tutor() {
-        return $this->belongsTo( User::class, 'tutor_id', 'id' );
+        return $this->belongsTo( User::class, 'tutor_user_id', 'id' );
     }
 
     public function user() {
         $user = Auth::user();
 
         if ( $user->is_tutor() ) {
-            return User::where( 'id', $this->tutee_id )->first();
+            return User::where( 'id', $this->tutee_user_id )->first();
         } else if ( $user->is_tutee() ) {
-            return User::where( 'id', $this->tutor_id )->first();
+            return User::where( 'id', $this->tutor_user_id )->first();
         }
 
         return false;

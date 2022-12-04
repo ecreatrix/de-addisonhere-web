@@ -43,7 +43,7 @@ class Overview extends Component {
             //else if ( session()->has( 'dashboard-updated-calendar' ) || session()->has( 'dashboard-message-calendar' ) || session()->has( 'dashboard-alert-calendar' ) ) {
             return 'calendar';
         } else {
-            return 'lessons';
+            //return 'lessons';
             return 'overview';
         }
     }

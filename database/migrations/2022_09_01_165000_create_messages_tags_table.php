@@ -33,7 +33,7 @@ class CreateMessagesTagsTable extends Migration {
                   ->onUpdate( 'cascade' )
                   ->onDelete( 'cascade' );
 
-            $table->string( 'status' )->nullable(); // draft, archived,
+            $table->string( 'name' )->nullable(); // draft, archived,
 
             $table->timestamps();
         } );

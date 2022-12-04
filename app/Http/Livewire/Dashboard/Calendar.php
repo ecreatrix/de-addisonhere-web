@@ -6,6 +6,7 @@ use App\Models\Lesson;
 use App\Models\LessonRequest;
 use App\Models\Tutee;
 use App\Models\Tutor;
+use App\Models\TutorTutee;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -15,12 +16,11 @@ use Illuminate\Validation\ValidationException;
 use Wa\LivewireCalendar\LivewireCalendar;
 
 class Calendar extends LivewireCalendar {
-    public $toasts = [], $tutors = [], $tutees = [], $user, $calendarTuteeSelect, $calendarTutorSelect, $calendarEventID = null, $calendarEventNew = true,
+    public $toasts = [], $tutors = [], $tutees = [], $user, $calendarTuteeSelect, $calendarTutorSelect, $calendarEventID = null, $calendarEventStatus, $calendarEventNew = true,
     $calendarEventComposeSubject, $calendarEventComposeCost, $calendarEventComposeBody,
     $calendarEventApproved = false, $calendarEventComposeDatetime;
 
     public function createLesson() {
-        clock( $this->calendarEventComposeDatetime );
         $validator = Validator::make( [
             'calendarTuteeSelect'          => $this->calendarTuteeSelect,
             'calendarTutorSelect'          => $this->calendarTutorSelect,
@@ -41,7 +41,6 @@ class Calendar extends LivewireCalendar {
             'calendarEventComposeBody.required'     => 'Please enter your message',
         ] );
 
-        clock( $validator );
         if ( $validator->fails() ) {
             session()->flash( 'dashboard-alert-calendar-create', 'Please fix above errors and try again' );
             throw new ValidationException( $validator );
@@ -162,12 +161,12 @@ class Calendar extends LivewireCalendar {
 
     public function form_params() {
         return [
-            'tutor_id'    => $this->calendarTutorSelect,
-            'tutee_id'    => $this->calendarTuteeSelect,
-            'cost'        => $this->calendarEventComposeCost,
-            'status'      => 'booked',
-            'description' => $this->calendarEventComposeBody,
-            'timeslot'    => date( 'Y-m-d H:i:s', strtotime( $this->calendarEventComposeDatetime ) ),
+            'tutor_user_id' => $this->calendarTutorSelect,
+            'tutee_user_id' => $this->calendarTuteeSelect,
+            'cost'          => $this->calendarEventComposeCost,
+            'status'        => 'booked',
+            'description'   => $this->calendarEventComposeBody,
+            'timeslot'      => date( 'Y-m-d H:i:s', strtotime( $this->calendarEventComposeDatetime ) ),
         ];
     }
 
@@ -255,8 +254,8 @@ class Calendar extends LivewireCalendar {
 
         $this->calendarEventNew = false;
 
-        //clock( $lesson );
         $this->calendarEventID              = $lessonId;
+        $this->calendarEventStatus          = $lesson->status;
         $this->calendarTuteeSelect          = $lesson->tutee->id;
         $this->calendarTutorSelect          = $lesson->tutor->id;
         $this->calendarEventComposeSubject  = $lesson->subject;
@@ -284,15 +283,6 @@ class Calendar extends LivewireCalendar {
             $lesson_item->timeslot = Carbon::create( $dateString )->format( 'Y-m-d H:i' );
             $lesson_item->save();
         }
-
-        //return session()->flash( 'dashboard-updated-calendar', true );
-
-        //$this->events();
-
-        //Lesson::create( ['tutor_id' => 1, 'tutee_id' => 1, 'cost' => '100', 'date' => date( 'Y-m-d H:i:s', strtotime( date() ) ), 'status' => 'pending'] );
-        //clock( $this->events() );
-
-        //return collect( $calendar_events );
     }
 
     public function render() {

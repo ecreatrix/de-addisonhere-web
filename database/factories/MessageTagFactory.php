@@ -14,9 +14,17 @@ class MessageTagFactory extends Factory {
      * @return array<string, mixed>
      */
     public function definition() {
+        $tag = [
+            'archived',
+            'draft',
+            'important',
+            'reported',
+        ];
+
         return [
             'message_id' => Message::inRandomOrder()->first()->id,
             'user_id'    => \App\Models\User::inRandomOrder()->first()->id,
+            'name'       => $tag[array_rand( $tag )],
         ];
     }
 

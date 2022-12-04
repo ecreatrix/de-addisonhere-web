@@ -23,12 +23,12 @@ class CreateTutorsTuteesTable extends Migration {
         Schema::create( 'tutors_tutees', function ( Blueprint $table ) {
             $table->id();
 
-            $table->foreignId( 'tutor_id' )
+            $table->foreignId( 'tutor_user_id' )
                   ->references( 'id' )->on( 'users' )
                   ->onUpdate( 'cascade' )
                   ->onDelete( 'cascade' );
 
-            $table->foreignId( 'tutee_id' )
+            $table->foreignId( 'tutee_user_id' )
                   ->references( 'id' )->on( 'users' )
                   ->onUpdate( 'cascade' )
                   ->onDelete( 'cascade' );

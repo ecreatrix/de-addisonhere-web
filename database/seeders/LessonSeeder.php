@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Lesson;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -12,8 +13,8 @@ class LessonSeeder extends Seeder {
      * @return void
      */
     public function run() {
-        \App\Models\Lesson::factory( 75 )->create();
-        \App\Models\Lesson::factory( 15 )->testTutor()->create();
-        \App\Models\Lesson::factory( 15 )->testTutee()->create();
+        Lesson::factory( 75 )->create();
+        Lesson::factory( 25 )->testTutor()->create();
+        Lesson::factory( 25 )->testTutee()->create();
     }
 }

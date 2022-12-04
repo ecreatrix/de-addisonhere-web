@@ -2,6 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Models\Admin;
+use App\Models\Tutee;
+use App\Models\Tutor;
+use App\Models\TutorTutee;
+use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
@@ -13,56 +18,41 @@ class UserSeeder extends Seeder {
      * @return void
      */
     public function run() {
-        \App\Models\User::factory()->alyx()->create();
+        User::factory()->alyx()->create();
+        User::factory()->jai()->create();
+        User::factory()->testTutor()->create();
+        User::factory()->testTutee()->create();
 
-        \App\Models\User::factory()->jai()->create();
+        User::factory( 30 )->unverified()->create();
 
-        \App\Models\User::factory()->testTutor()->create();
-
-        \App\Models\User::factory()->testTutee()->create();
-
-        \App\Models\User::factory( 30 )->unverified()->create();
-
-        $users = \App\Models\User::all();
+        $users = User::all();
 
         foreach ( $users as $user ) {
             $random_user_category = rand( 0, 1 );
 
             if ( 'alyx' === $user->username || 'jai' === $user->username ) {
-                \App\Models\Admin::factory()->for( $user )->create();
+                Admin::factory()->for( $user )->create();
             } else {
-                $random_tutor_id   = \App\Models\Tutor::inRandomOrder()->first()->user->id;
-                $random_tutee_id   = \App\Models\Tutor::inRandomOrder()->first()->user->id;
-                $tutor_tutee_args1 = ['tutor_id' => $random_tutor_id, 'tutee_id' => $random_tutee_id];
-
-                $random_tutor_id   = \App\Models\Tutor::inRandomOrder()->first()->user->id;
-                $random_tutee_id   = \App\Models\Tutor::inRandomOrder()->first()->user->id;
-                $tutor_tutee_args2 = ['tutor_id' => $random_tutor_id, 'tutee_id' => $random_tutee_id];
+                $tutor_tutee = new TutorTutee();
 
                 if ( 'testTutor' === $user->username ) {
-                    \App\Models\Tutor::factory()->for( $user )->create();
-
-                    $tutor_tutee_args1['tutor_id'] = $user->id;
-                    $tutor_tutee_args2['tutor_id'] = $user->id;
+                    $tutor = Tutor::factory()->for( $user )->create();
                 } else if ( 'testTutee' === $user->username ) {
-                    \App\Models\Tutee::factory()->for( $user )->create();
-
-                    $tutor_tutee_args1['tutee_id'] = $user->id;
-                    $tutor_tutee_args2['tutee_id'] = $user->id;
-                } else if ( $random_user_category ) {
-                    \App\Models\Tutor::factory()->for( $user )->create();
-
-                    $tutor_tutee_args1['tutor_id'] = $user->id;
-                    $tutor_tutee_args2['tutor_id'] = $user->id;
+                    $tutee = Tutee::factory()->for( $user )->create();
                 } else {
-                    \App\Models\Tutee::factory()->for( $user )->create();
+                    $tutor_tutee->tutor_user_id = Tutor::inRandomOrder()->first()->user->id;
+                    $tutor_tutee->tutee_user_id = Tutee::inRandomOrder()->first()->user->id;
 
-                    $tutor_tutee_args1['tutee_id'] = $user->id;
-                    $tutor_tutee_args2['tutee_id'] = $user->id;
+                    if ( $random_user_category ) {
+                        Tutor::factory()->for( $user )->create();
+                        $tutor_tutee->tutor_user_id = $user->id;
+                    } else {
+                        Tutee::factory()->for( $user )->create();
+                        $tutor_tutee->tutee_user_id = $user->id;
+                    }
+
+                    $tutor_tutee->save();
                 }
-
-                \App\Models\TutorTutee::create( $tutor_tutee_args1 );
-                \App\Models\TutorTutee::create( $tutor_tutee_args2 );
             }
         }
     }

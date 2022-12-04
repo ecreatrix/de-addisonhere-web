@@ -16,10 +16,10 @@ class MessageAttachmentFactory extends Factory {
     public function definition() {
         $message_id = Message::inRandomOrder()->first()->id;
         $filename   = $this->faker->word();
-        $image      = file_get_contents( 'https://picsum.photos/100/100' );
-        $filepath   = public_path( 'messages/uploads/' . $message_id . '-' . $filename . '.jpg' );
+        //$image      = file_get_contents( 'https://picsum.photos/100/100' );
+        $filepath = public_path( 'messages/uploads/' . $message_id . '-' . $filename . '.jpg' );
 
-        file_put_contents( $filepath, $image );
+        //file_put_contents( $filepath, $image );
 
         return [
             'message_id' => $message_id,

@@ -18,7 +18,7 @@ class Tutor extends Model {
     ];
 
     public function lessons() {
-        return $this->hasMany( Lesson::class, 'tutor_id', 'id' );
+        return $this->hasMany( Lesson::class, 'tutor_user_id', 'id' );
     }
 
     public function user() {

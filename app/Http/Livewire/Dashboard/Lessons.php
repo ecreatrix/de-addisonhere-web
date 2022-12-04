@@ -4,6 +4,7 @@ namespace App\Http\Livewire\Dashboard;
 
 use App\Models\Admin;
 use App\Models\Lesson;
+use App\Models\LessonRequest;
 use App\Models\Tutee;
 use App\Models\Tutor;
 use Illuminate\Support\Facades\Auth;
@@ -15,7 +16,7 @@ class Lessons extends Component {
 
     $total_sets_by_status, $set_by_status = 1, $previous_by_status = false, $next_by_status = false, $lessons_by_status = [],
 
-    $lessons = [], $lessonUpdateID = false;
+    $lessons = [], $lessonUpdateDateUser = [], $lessonUpdateStatus = [];
 
     public function lesson_info( $user, $lesson, $status, $i ) {
         $lesson_array           = $lesson->toArray();
@@ -36,6 +37,84 @@ class Lessons extends Component {
     }
 
     public function mount() {
+        $this->set_display_info();
+    }
+
+    public function nextSetByDate( $next ) {
+        if ( $next <= $this->total_sets_by_date ) {
+            $this->set_by_date = $next;
+
+            $this->previous_by_date = $this->set_by_date - 1;
+            $this->next_by_date     = $this->set_by_date + 1;
+
+        }
+        $this->lessonUpdateStatus   = [];
+        $this->lessonUpdateDateUser = [];
+        //return session()->flash( 'dashboard-updated-lessons', false );
+    }
+
+    public function nextSetByStatus( $next ) {
+        if ( $next <= $this->total_sets_by_status ) {
+            $this->set_by_status = $next;
+
+            $this->previous_by_date = $this->set_by_date - 1;
+            $this->next_by_date     = $this->set_by_date + 1;
+        }
+        $this->lessonUpdateStatus   = [];
+        $this->lessonUpdateDateUser = [];
+        //return session()->flash( 'dashboard-updated-lessons', false );
+    }
+
+    public function previousSetByDate( $previous ) {
+        if ( $previous >= 0 ) {
+            $this->set_by_date = $previous;
+
+            $this->previous_by_date = $this->set_by_date - 1;
+            $this->next_by_date     = $this->set_by_date + 1;
+        }
+        $this->lessonUpdateStatus   = [];
+        $this->lessonUpdateDateUser = [];
+
+        //return session()->flash( 'dashboard-updated-lessons', false );
+    }
+
+    public function previousSetByStatus( $previous ) {
+        if ( $previous >= 0 ) {
+            $this->set_by_status = $previous;
+
+            $this->previous_by_date = $this->set_by_date - 1;
+            $this->next_by_date     = $this->set_by_date + 1;
+        }
+        $this->lessonUpdateStatus   = [];
+        $this->lessonUpdateDateUser = [];
+        //return session()->flash( 'dashboard-updated-lessons', false );
+    }
+
+    public function render() {
+        return view( 'livewire.dashboard.lessons' );
+    }
+
+    public function selectedByDate( $id ) {
+        if ( in_array( $id, $this->lessonUpdateDateUser ) ) {
+            $this->lessonUpdateDateUser[$id] = false;
+        } else {
+            $this->lessonUpdateDateUser[$id] = $id;
+        }
+
+        $this->lessonUpdateStatus = [];
+    }
+
+    public function selectedByStatus( $key ) {
+        if ( in_array( $key, $this->lessonUpdateStatus ) ) {
+            $this->lessonUpdateStatus[$key] = false;
+        } else {
+            $this->lessonUpdateStatus[$key] = $key;
+        }
+
+        $this->lessonUpdateDateUser = [];
+    }
+
+    public function set_display_info() {
         $user          = Auth::user();
         $lessons_array = $user->lessons();
 
@@ -88,12 +167,13 @@ class Lessons extends Component {
                 $previous_status = $status_key;
 
                 $this->lessons_by_status[$status_key]['camel'] = Str::camel( $status );
-                $this->lessons_by_status[$status_key]['slug']  = $status;
+                $this->lessons_by_status[$status_key]['slug']  = Str::slug( $status );
                 $this->lessons_by_status[$status_key]['title'] = $status_title;
             }
 
             $this->lessons_by_date[$month_key]['users'][$user_id]['name']                                    = $lesson_user->full_name();
             $this->lessons_by_date[$month_key]['users'][$user_id]['status'][$status_key]['title']            = $status_title;
+            $this->lessons_by_date[$month_key]['users'][$user_id]['status'][$status_key]['slug']             = Str::slug( $status );
             $this->lessons_by_date[$month_key]['users'][$user_id]['status'][$status_key]['items'][$date_key] = $id;
 
             $this->lessons_by_status[$status_key]['users'][$user_id]['name']             = $lesson_user->full_name();
@@ -109,64 +189,17 @@ class Lessons extends Component {
         //clock( $this->lessons );
 
         $this->total_sets_by_date   = $set_no_by_date;
-        $this->total_sets_by_status = $set_no_by_status;
+        $this->total_sets_by_status = $set_no_by_status;}
+
+    public function statusAcceptLesson( $lesson_id ) {
+        $user = Auth::user();
+        LessonsHelpers::statusAcceptLesson( $user, $lesson_id );
+        $this->set_display_info();
     }
 
-    public function nextSetByDate( $next ) {
-        if ( $next <= $this->total_sets_by_date ) {
-            $this->set_by_date = $next;
-
-            $this->previous_by_date = $this->set_by_date - 1;
-            $this->next_by_date     = $this->set_by_date + 1;
-
-        }
-        //return session()->flash( 'dashboard-updated-lessons', false );
-    }
-
-    public function nextSetByStatus( $next ) {
-        if ( $next <= $this->total_sets_by_status ) {
-            $this->set_by_status = $next;
-
-            $this->previous_by_date = $this->set_by_date - 1;
-            $this->next_by_date     = $this->set_by_date + 1;
-        }
-        //return session()->flash( 'dashboard-updated-lessons', false );
-    }
-
-    public function previousSetByDate( $previous ) {
-        if ( $previous >= 0 ) {
-            $this->set_by_date = $previous;
-
-            $this->previous_by_date = $this->set_by_date - 1;
-            $this->next_by_date     = $this->set_by_date + 1;
-        }
-
-        //clock( $previous . ' ' . $this->set_by_date );
-        //return session()->flash( 'dashboard-updated-lessons', false );
-    }
-
-    public function previousSetByStatus( $previous ) {
-        if ( $previous >= 0 ) {
-            $this->set_by_status = $previous;
-
-            $this->previous_by_date = $this->set_by_date - 1;
-            $this->next_by_date     = $this->set_by_date + 1;
-        }
-        //return session()->flash( 'dashboard-updated-lessons', false );
-    }
-
-    public function render() {
-        //clock( $this->lessons_by_date );
-        //Lesson::create( ['tutor_id' => 1, 'tutee_id' => 1, 'cost' => '100', 'timeslot' => date( 'Y-m-d H:i:s', strtotime( date() ) ), 'status' => 'pending'] );
-
-        return view( 'livewire.dashboard.lessons' );
-    }
-
-    public function statusAcceptLesson() {
-        LessonsHelpers::statusAcceptLesson( $this->composeLessonID );
-    }
-
-    public function statusRejectLesson() {
-        LessonsHelpers::statusRejectLesson( $this->composeLessonID );
+    public function statusRejectLesson( $lesson_id ) {
+        $user = Auth::user();
+        LessonsHelpers::statusRejectLesson( $user, $lesson_id );
+        $this->set_display_info();
     }
 }

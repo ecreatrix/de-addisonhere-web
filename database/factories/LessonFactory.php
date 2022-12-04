@@ -2,9 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Models\Lesson;
 use App\Models\LessonRequest;
 use App\Models\Tutee;
 use App\Models\Tutor;
+use App\Models\TutorTutee;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -13,11 +15,9 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class LessonFactory extends Factory {
     public function configure() {
-        return $this->afterMaking( function ( User $user ) {
+        return $this->afterMaking( function ( Lesson $lesson ) {
             //
-        } )->afterCreating( function ( User $user ) {
-            $random_creator = $this->tutor_id;
-            LessonRequest::factory()->set( 'user_id', $random_creator )->create();
+        } )->afterCreating( function ( Lesson $lesson ) {
         } );
     }
 
@@ -27,7 +27,7 @@ class LessonFactory extends Factory {
      * @return array<string, mixed>
      */
     public function definition() {
-        $created = $this->faker->dateTimeBetween( '-3 months', '+ 2 months' );
+        $created = $this->faker->dateTimeBetween( '-2 months', '+ 3 months' );
 
         $status = [
             'payment-pending',
@@ -36,21 +36,24 @@ class LessonFactory extends Factory {
             'payment-received',
         ];
 
+        $tutor = Tutor::inRandomOrder()->first()->user->id;
+        $tutee = TutorTutee::where( 'tutor_user_id', $tutor )->first()->tutee_user_id;
+
         return [
-            'created_at'  => $created,
-            'tutor_id'    => Tutor::inRandomOrder()->first()->user->id,
-            'tutee_id'    => Tutee::inRandomOrder()->first()->user->id,
-            'timeslot'    => $this->faker->dateTimeBetween( '-3 months', '+ 2 months' ),
-            'cost'        => $this->faker->numberBetween( 100, 800 ),
-            'status'      => $status[array_rand( $status )],
-            'description' => $this->faker->sentence(),
+            'created_at'    => $created,
+            'tutor_user_id' => $tutor,
+            'tutee_user_id' => $tutee,
+            'timeslot'      => $this->faker->dateTimeBetween( '-3 months', '+ 2 months' ),
+            'cost'          => $this->faker->numberBetween( 100, 800 ),
+            'status'        => $status[array_rand( $status )],
+            'description'   => $this->faker->sentence(),
         ];
     }
 
     public function testTutee() {
         return $this->state( function ( array $attributes ) {
             return [
-                'tutor_id' => 4,
+                'tutor_user_id' => 4,
             ];
         } );
     }
@@ -58,7 +61,7 @@ class LessonFactory extends Factory {
     public function testTutor() {
         return $this->state( function ( array $attributes ) {
             return [
-                'tutor_id' => 3,
+                'tutor_user_id' => 3,
             ];
         } );
     }

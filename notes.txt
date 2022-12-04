@@ -3,3 +3,5 @@ tutor is pink
 tutee is blue
 
 https://app.diagrams.net/?libs=general;er#Hecreatrix%2Fdatabase-diagrams%2Fmain%2FAddisonHere.drawio
+
+cd /srv/www/addisonhere/current/vendor/wa/laramessage && git pull &&  cd /srv/www/addisonhere/current/vendor/wa/laracalendar && git pull &&  cd /srv/www/addisonhere/current/vendor/wa/larastrap && git pull && cd /srv/www/addisonhere/current

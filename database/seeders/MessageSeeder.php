@@ -131,8 +131,13 @@ class MessageSeeder extends Seeder {
 
                 // Add attachments to some messages
                 $attachment_chance = rand( 1, 100 );
-                if ( $attachment_chance < 500 ) {
+                if ( $attachment_chance < 20 ) {
                     MessageAttachment::factory( 1 )->for( $message )->set( 'created_at', $message_created_at )->create();
+                }
+
+                $tag_chance = rand( 1, 100 );
+                if ( $tag_chance < 20 ) {
+                    MessageTag::factory( 1 )->for( $message )->set( 'created_at', $message_created_at )->create();
                 }
             }
             //break;

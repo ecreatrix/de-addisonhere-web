@@ -58,17 +58,19 @@ class User extends Authenticatable {
 
     public function actionable() {
         $actionable = \App\Models\Admin::admin_users();
+
         if ( $this->is_admin() ) {
             return User::all();
         } else if ( $this->is_tutor() ) {
-            $tutees     = $this->assigned_tutees;
-            $actionable = $actionable->merge( $tutees );
+            $tutees = $this->assigned_tutees;
+            //$actionable = $actionable->merge( $tutees );
+            $actionable = $tutees;
         } else if ( $this->is_tutee() ) {
-            $tutors     = $this->assigned_tutors;
-            $actionable = $actionable->merge( $tutors );
+            $tutors = $this->assigned_tutors;
+            //$actionable = $actionable->merge( $tutors );
+            $actionable = $tutors;
         }
 
-        //clock( $actionable );
         return $actionable->unique();
     }
 
@@ -84,11 +86,11 @@ class User extends Authenticatable {
     }
 
     public function assigned_tutees() {
-        return $this->hasManyThrough( User::class, TutorTutee::class, 'tutor_id', 'id', 'id', 'tutee_id' );
+        return $this->hasManyThrough( User::class, TutorTutee::class, 'tutor_user_id', 'id', 'id', 'tutee_user_id' );
     }
 
     public function assigned_tutors() {
-        return $this->hasManyThrough( User::class, TutorTutee::class, 'tutee_id', 'id', 'id', 'tutor_id' );
+        return $this->hasManyThrough( User::class, TutorTutee::class, 'tutee_user_id', 'id', 'id', 'tutor_user_id' );
     }
 
     public function full_name() {
@@ -121,9 +123,9 @@ class User extends Authenticatable {
         if ( $this->is_admin() ) {
             return Lesson::all();
         } else if ( $this->is_tutor() ) {
-            return $this->hasMany( Lesson::class, 'tutor_id', 'id' )->get();
+            return $this->hasMany( Lesson::class, 'tutor_user_id', 'id' )->get();
         } else if ( $this->is_tutee() ) {
-            return $this->hasMany( Lesson::class, 'tutee_id', 'id' )->get();
+            return $this->hasMany( Lesson::class, 'tutee_user_id', 'id' )->get();
         }
     }
 
