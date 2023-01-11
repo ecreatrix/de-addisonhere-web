@@ -2,11 +2,9 @@
     <div class="row">
         <div class="brand">
             <a class="navbar-brand" href="/"><x-icon-logo-horizontal /></a>
-
-            <span class="copyright">&copy; {{ date('Y') }} {{ str_replace(' ', '', env('APP_NAME', '') ) }}</span>
         </div>
         <div class="links">
-            <div class="row">
+            <div class="row mt-md-0 mt-4">
                 <div class="tutor">
                     <h4 class="title">Tutor</h4>
                     <div class="list">
@@ -37,5 +35,9 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <div class="row">
+        <span class="copyright">&copy; {{ date('Y') }} {{ str_replace(' ', '', env('APP_NAME', '') ) }}</span>
     </div>
 </div></footer>
