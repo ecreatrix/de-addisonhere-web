@@ -10511,6 +10511,11 @@ textarea.form-control-lg {
 .jumbotron.media-text p {
   margin-top: 2rem;
 }
+.jumbotron.parallax .media {
+  background-attachment: fixed;
+  min-height: 200%;
+  transform-style: preserve-3d;
+}
 .jumbotron .btns {
   margin-top: 3rem;
 }
@@ -10518,6 +10523,21 @@ textarea.form-control-lg {
   margin-right: 1.5rem;
 }
 
+@media (max-width: 767.98px) {
+  .blue-woman .media {
+    background-position: 75% !important;
+  }
+  .blue-woman .media:after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    content: "";
+    background: rgba(1, 2, 3, 0.25);
+    height: 100%;
+    width: 100%;
+  }
+}
 form.loading {
   position: relative;
 }

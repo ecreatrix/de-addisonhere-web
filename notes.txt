@@ -4,4 +4,10 @@ tutee is blue
 
 https://app.diagrams.net/?libs=general;er#Hecreatrix%2Fdatabase-diagrams%2Fmain%2FAddisonHere.drawio
 
+git clone https://ecreatrix@bitbucket.org/ecreatrix/larastrap.git larastrap && git clone https://ecreatrix@bitbucket.org/ecreatrix/laracalendar.git laracalendar && git clone https://ecreatrix@bitbucket.org/ecreatrix/laramessage.git laramessage
+
 cd /srv/www/addisonhere/current/vendor/wa/laramessage && git pull &&  cd /srv/www/addisonhere/current/vendor/wa/laracalendar && git pull &&  cd /srv/www/addisonhere/current/vendor/wa/larastrap && git pull && cd /srv/www/addisonhere/current
+
+xParallax tutor: both images
+
+tutor page: text in one column. Visual on the right side then left

@@ -70,11 +70,33 @@ $media-text-margin: 12rem;
 		}
 	}
 
+	&.parallax .media {
+	  background-attachment:fixed;
+	  min-height: 200%;
+	  transform-style: preserve-3d;
+	}
+
 	.btns {
 		margin-top: 3rem;
 
 		.btn:not(:last-child) {
 			margin-right: 1.5rem;
+		}
+	}
+}
+
+@include media-breakpoint-down(md) {
+	.blue-woman {
+		.media {
+			background-position: 75% !important;
+
+			&:after {
+				@include centerer();
+				content: "";
+				background: rgba($black, 0.25);
+				height: 100%;
+				width: 100%;
+			}
 		}
 	}
 }
