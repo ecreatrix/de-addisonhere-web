@@ -41,5 +41,5 @@ svg {
 }
 
 img, svg {
-  @include img-fluid();
+	@include img-fluid();
 }

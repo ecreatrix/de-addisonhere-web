@@ -3,9 +3,9 @@ require( 'laravel-mix-copy-watched' );
 require( 'laravel-mix-stylelint' );
 
 mix
-    .sourceMaps()
     .js( 'resources/scripts/app.jsx', 'public/scripts').react()
-    .js( 'resources/scripts/admin.jsx', 'public/scripts').react();
+    .js( 'resources/scripts/admin.jsx', 'public/scripts').react()
+    .sourceMaps().version();
 
 mix
     .options( {
@@ -18,7 +18,8 @@ mix
     //.sourceMaps(false, 'source-map')
     .sass( 'resources/styles/app.scss', 'public/styles' )
     .sass( 'resources/styles/admin.scss', 'public/styles' )
-    .sourceMaps();
+    .stylelint()
+    .sourceMaps().version();
 
 mix
     .copyWatched( 'node_modules/bootstrap/dist/js/bootstrap.min.js.map', 'public/scripts/library' )
@@ -29,7 +30,15 @@ mix
     .copyWatched( 'node_modules/@fortawesome/fontawesome-pro/webfonts/*', 'public/webfonts' )
     .copyWatched( 'resources/images/**', 'public/images' );
 
+if ( ! mix.inProduction()) {
+    mix.webpackConfig({
+        devtool: 'inline-source-map'
+    })
+}
+
 mix.browserSync({
+    open: 'external',
+    host: process.env.APP_URL,
     proxy: process.env.APP_URL,
     files: [
         'app/**/*.php',
@@ -40,5 +49,3 @@ mix.browserSync({
     // browser: "firefox",
     notify: false
 })
-
-mix.version()

@@ -17,16 +17,16 @@ $theme-colors: (
 	"primary": $primary,
 	"secondary": $secondary,
 	"tertiary": $tertiary,
-  "green": $primary,
-  "red": $secondary,
-  "blue": $tertiary,
+	"green": $primary,
+	"red": $secondary,
+	"blue": $tertiary,
 	"white": $white,
-  "warning": $red,
-  "success": $green,
+	"warning": $red,
+	"success": $green,
 	"black": $black,
 	"gray-500": $gray-500,
-  "gray-200": $gray-200,
-  "gray-100": $gray-100,
+	"gray-200": $gray-200,
+	"gray-100": $gray-100,
 );
 
 
@@ -37,37 +37,37 @@ $primary-gradient-state: darken($primary, .10);
 $secondary-gradient: $secondary;
 $secondary-gradient-state: darken($secondary, .10);
 
-$info-gradient:               #49a3f1;
-$info-gradient-state:         #1A73E8;
+$info-gradient: #49a3f1;
+$info-gradient-state: #1A73E8;
 
-$success-gradient:            #66BB6A;
-$success-gradient-state:      #43A047;
+$success-gradient: #66BB6A;
+$success-gradient-state: #43A047;
 
-$danger-gradient:             #EF5350;
-$danger-gradient-state:       #E53935;
+$danger-gradient: #EF5350;
+$danger-gradient-state: #E53935;
 
-$warning-gradient:            #FFA726;
-$warning-gradient-state:      #FB8C00;
+$warning-gradient: #FFA726;
+$warning-gradient-state: #FB8C00;
 
-$dark-gradient:               #42424a;
-$dark-gradient-state:         #191919;
+$dark-gradient: #42424a;
+$dark-gradient-state: #191919;
 
-$light-gradient:              #EBEFF4;
-$light-gradient-state:        #CED4DA;
+$light-gradient: #EBEFF4;
+$light-gradient-state: #CED4DA;
 
-$dark-gradient-dark:          #323a54;
-$dark-gradient-state-dark:    #1a2035;
+$dark-gradient-dark: #323a54;
+$dark-gradient-state-dark: #1a2035;
 
 
 $theme-gradient-colors: (
-  "primary":    ($primary-gradient, $primary-gradient-state),
-  "secondary":  ($secondary-gradient, $secondary-gradient-state),
-  "success":    ($success-gradient, $success-gradient-state),
-  "info":       ($info-gradient, $info-gradient-state),
-  "warning":    ($warning-gradient, $warning-gradient-state),
-  "danger":     ($danger-gradient, $danger-gradient-state),
-  "light":      ($light-gradient, $light-gradient-state),
-  "dark":       ($dark-gradient, $dark-gradient-state)
+	"primary": ($primary-gradient, $primary-gradient-state),
+	"secondary": ($secondary-gradient, $secondary-gradient-state),
+	"success": ($success-gradient, $success-gradient-state),
+	"info": ($info-gradient, $info-gradient-state),
+	"warning": ($warning-gradient, $warning-gradient-state),
+	"danger": ($danger-gradient, $danger-gradient-state),
+	"light": ($light-gradient, $light-gradient-state),
+	"dark": ($dark-gradient, $dark-gradient-state)
 );
 
 $prefix: wa-;
@@ -92,7 +92,7 @@ $navbar-light-active-color: rgba($secondary, 1);
 $nav-link-font-weight: 500;
 $navbar-nav-link-padding-x: 2rem;
 $navbar-light-toggler-border-color: none;
-$navbar-light-toggler-icon-bg:       url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path stroke='#{ $gray-900 }' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/></svg>");
+$navbar-light-toggler-icon-bg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path stroke='#{ $gray-900 }' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/></svg>");
 
 $dropdown-spacer: calc( $navbar-padding-y + 3px );
 
@@ -103,7 +103,7 @@ $line-height-base: 1.35;
 $headings-font-family: $font-family-base;
 $headings-color: $primary;
 $headings-font-weight: 900;
-$headings-line-height: 1;
+$headings-line-height: 1.5;
 $h1-font-size: 3rem;
 $h2-font-size: 1.6rem;
 
@@ -119,377 +119,370 @@ $btn-hover-bg-tint-amount: 50%;
 
 // Utilities
 $font-sizes: (
-  1: $h1-font-size,
-  2: $h2-font-size,
-  3: $h3-font-size,
-  4: $h4-font-size,
-  5: $h5-font-size,
-  6: $h6-font-size,
-  'sm': $font-size-sm
+	1: $h1-font-size,
+	2: $h2-font-size,
+	3: $h3-font-size,
+	4: $h4-font-size,
+	5: $h5-font-size,
+	6: $h6-font-size,
+	'sm': $font-size-sm
 );
 
 $theme-colors-rgb: map-loop($theme-colors, to-rgb, "$value");
 $utilities-colors: $theme-colors-rgb;
 
 $utilities-text: map-merge(
-  $utilities-colors,
-  (
-    "black": to-rgb($black),
-    "white": to-rgb($white),
-    "body": to-rgb($body-color)
-  )
+	$utilities-colors, (
+		"black": to-rgb($black),
+		"white": to-rgb($white),
+		"body": to-rgb($body-color)
+	)
 );
 $utilities-text-colors: map-loop($utilities-text, rgba-css-var, "$key", "text");
 
 $utilities-bg: map-merge(
-  $utilities-colors,
-  (
-    "black": to-rgb($black),
-    "white": to-rgb($white),
-    "body": to-rgb($body-bg)
-  )
+	$utilities-colors, (
+		"black": to-rgb($black),
+		"white": to-rgb($white),
+		"body": to-rgb($body-bg)
+	)
 );
 $utilities-bg-colors: map-loop($utilities-bg, rgba-css-var, "$key", "bg");
 
 $utilities-border: map-merge(
-  $utilities-colors,
-  (
-    "white": to-rgb($white)
-  )
+	$utilities-colors, (
+		"white": to-rgb($white)
+	)
 );
 $utilities-border-colors: map-loop($utilities-border, rgba-css-var, "$key", "border");
 
 $utilities: (
-  "background-color": (
-    property: background-color,
-    class: bg,
-    local-vars: (
-      "bg-opacity": 1
-    ),
-    values: map-merge(
-      $utilities-bg-colors,
-      (
-        "transparent": transparent
-      )
-    )
-  ),
-  "bg-opacity": (
-    css-var: true,
-    class: bg-opacity,
-    values: (
-      10: .1,
-      25: .25,
-      50: .5,
-      75: .75,
-      100: 1
-    )
-  ),
-  "color": (
-    property: color,
-    class: text,
-    local-vars: (
-      "text-opacity": 1
-    ),
-    values: map-merge(
-      $utilities-text-colors,
-      (
-        "muted": $text-muted,
-        "black-50": rgba($black, .5), // deprecated
-        "white-50": rgba($white, .5), // deprecated
-        "reset": inherit,
-      )
-    )
-  ),
-  "width": (
-    property: width,
-    class: w,
-    values: (
-      25: 25%,
-      50: 50%,
-      75: 75%,
-      100: 100%,
-      auto: auto
-    )
-  ),
-  "height": (
-    property: height,
-    class: h,
-    values: (
-      25: 25%,
-      50: 50%,
-      75: 75%,
-      100: 100%,
-      auto: auto
-    )
-  ),
+	"background-color": (
+		property: background-color,
+		class: bg,
+		local-vars: (
+			"bg-opacity": 1
+		),
+		values: map-merge(
+			$utilities-bg-colors, (
+				"transparent": transparent
+			)
+		)
+	),
+	"bg-opacity": (
+		css-var: true,
+		class: bg-opacity,
+		values: (
+			10: .1,
+			25: .25,
+			50: .5,
+			75: .75,
+			100: 1
+		)
+	),
+	"color": (
+		property: color,
+		class: text,
+		local-vars: (
+			"text-opacity": 1
+		),
+		values: map-merge(
+			$utilities-text-colors, (
+				"muted": $text-muted,
+				"black-50": rgba($black, .5), // deprecated
+				"white-50": rgba($white, .5), // deprecated
+				"reset": inherit,
+			)
+		)
+	),
+	"width": (
+		property: width,
+		class: w,
+		values: (
+			25: 25%,
+			50: 50%,
+			75: 75%,
+			100: 100%,
+			auto: auto
+		)
+	),
+	"height": (
+		property: height,
+		class: h,
+		values: (
+			25: 25%,
+			50: 50%,
+			75: 75%,
+			100: 100%,
+			auto: auto
+		)
+	),
 
-  "text-transform": (
-    property: text-transform,
-    class: text,
-    values: lowercase uppercase capitalize
-  ),
-  "text-align": (
-    responsive: true,
-    property: text-align,
-    class: text,
-    values: (
-      start: left,
-      end: right,
-      center: center,
-    )
-  ),
+	"text-transform": (
+		property: text-transform,
+		class: text,
+		values: lowercase uppercase capitalize
+	),
+	"text-align": (
+		responsive: true,
+		property: text-align,
+		class: text,
+		values: (
+			start: left,
+			end: right,
+			center: center,
+		)
+	),
 
-  "display": (
-    responsive: true,
-    print: true,
-    property: display,
-    class: d,
-    values: inline inline-block block grid flex inline-flex none
-  ),
+	"display": (
+		responsive: true,
+		print: true,
+		property: display,
+		class: d,
+		values: inline inline-block block grid flex inline-flex none
+	),
 
-  "flex-direction": (
-    responsive: true,
-    property: flex-direction,
-    class: flex,
-    values: row column row-reverse column-reverse
-  ),
-  "flex-grow": (
-    responsive: true,
-    property: flex-grow,
-    class: flex,
-    values: (
-      grow-0: 0,
-      grow-1: 1,
-    )
-  ),
-  "flex-shrink": (
-    responsive: true,
-    property: flex-shrink,
-    class: flex,
-    values: (
-      shrink-0: 0,
-      shrink-1: 1,
-    )
-  ),
-  "justify-content": (
-    responsive: true,
-    property: justify-content,
-    values: (
-      start: flex-start,
-      end: flex-end,
-      center: center,
-      between: space-between,
-      around: space-around,
-      evenly: space-evenly,
-    )
-  ),
-  "align-items": (
-    responsive: true,
-    property: align-items,
-    values: (
-      start: flex-start,
-      end: flex-end,
-      center: center,
-      baseline: baseline,
-      stretch: stretch,
-    )
-  ),
+	"flex-direction": (
+		responsive: true,
+		property: flex-direction,
+		class: flex,
+		values: row column row-reverse column-reverse
+	),
+	"flex-grow": (
+		responsive: true,
+		property: flex-grow,
+		class: flex,
+		values: (
+			grow-0: 0,
+			grow-1: 1,
+		)
+	),
+	"flex-shrink": (
+		responsive: true,
+		property: flex-shrink,
+		class: flex,
+		values: (
+			shrink-0: 0,
+			shrink-1: 1,
+		)
+	),
+	"justify-content": (
+		responsive: true,
+		property: justify-content,
+		values: (
+		start: flex-start,
+		end: flex-end,
+		center: center,
+		between: space-between,
+		around: space-around,
+		evenly: space-evenly,
+	)
+	),
+	"align-items": (
+		responsive: true,
+		property: align-items,
+		values: (
+		start: flex-start,
+		end: flex-end,
+		center: center,
+		baseline: baseline,
+		stretch: stretch,
+	)
+	),
 
-  "margin": (
-    responsive: true,
-    property: margin,
-    class: m,
-    values: map-merge($spacers, (auto: auto))
-  ),
-  "margin-x": (
-    responsive: true,
-    property: margin-right margin-left,
-    class: mx,
-    values: map-merge($spacers, (auto: auto))
-  ),
-  "margin-y": (
-    responsive: true,
-    property: margin-top margin-bottom,
-    class: my,
-    values: map-merge($spacers, (auto: auto))
-  ),
-  "margin-top": (
-    responsive: true,
-    property: margin-top,
-    class: mt,
-    values: map-merge($spacers, (auto: auto))
-  ),
-  "margin-end": (
-    responsive: true,
-    property: margin-right,
-    class: me,
-    values: map-merge($spacers, (auto: auto))
-  ),
-  "margin-bottom": (
-    responsive: true,
-    property: margin-bottom,
-    class: mb,
-    values: map-merge($spacers, (auto: auto))
-  ),
-  "margin-start": (
-    responsive: true,
-    property: margin-left,
-    class: ms,
-    values: map-merge($spacers, (auto: auto))
-  ),
-  "negative-margin": (
-    responsive: true,
-    property: margin,
-    class: m,
-    values: $negative-spacers
-  ),
-  "negative-margin-x": (
-    responsive: true,
-    property: margin-right margin-left,
-    class: mx,
-    values: $negative-spacers
-  ),
-  "negative-margin-y": (
-    responsive: true,
-    property: margin-top margin-bottom,
-    class: my,
-    values: $negative-spacers
-  ),
-  "negative-margin-top": (
-    responsive: true,
-    property: margin-top,
-    class: mt,
-    values: $negative-spacers
-  ),
-  "negative-margin-end": (
-    responsive: true,
-    property: margin-right,
-    class: me,
-    values: $negative-spacers
-  ),
-  "negative-margin-bottom": (
-    responsive: true,
-    property: margin-bottom,
-    class: mb,
-    values: $negative-spacers
-  ),
-  "negative-margin-start": (
-    responsive: true,
-    property: margin-left,
-    class: ms,
-    values: $negative-spacers
-  ),
-  "padding": (
-    responsive: true,
-    property: padding,
-    class: p,
-    values: $spacers
-  ),
-  "padding-x": (
-    responsive: true,
-    property: padding-right padding-left,
-    class: px,
-    values: $spacers
-  ),
-  "padding-y": (
-    responsive: true,
-    property: padding-top padding-bottom,
-    class: py,
-    values: $spacers
-  ),
-  "padding-top": (
-    responsive: true,
-    property: padding-top,
-    class: pt,
-    values: $spacers
-  ),
-  "padding-end": (
-    responsive: true,
-    property: padding-right,
-    class: pe,
-    values: $spacers
-  ),
-  "padding-bottom": (
-    responsive: true,
-    property: padding-bottom,
-    class: pb,
-    values: $spacers
-  ),
-  "padding-start": (
-    responsive: true,
-    property: padding-left,
-    class: ps,
-    values: $spacers
-  ),
-  "border": (
-    property: border,
-    values: (
-      null: var(--#{$prefix}border-width) var(--#{$prefix}border-style) var(--#{$prefix}border-color),
-      0: 0,
-    )
-  ),
-  "border-color": (
-    property: border-color,
-    class: border,
-    local-vars: (
-      "border-opacity": 1
-    ),
-    values: $utilities-border-colors
-  ),
-  "border-width": (
-    css-var: true,
-    css-variable-name: border-width,
-    class: border,
-    values: $border-widths
-  ),
-  "border-opacity": (
-    css-var: true,
-    class: border-opacity,
-    values: (
-      10: .1,
-      25: .25,
-      50: .5,
-      75: .75,
-      100: 1
-    )
-  ),
-  "rounded": (
-    property: border-radius,
-    class: rounded,
-    values: (
-      null: var(--#{$prefix}border-radius),
-      0: 0,
-      1: var(--#{$prefix}border-radius-sm),
-      2: var(--#{$prefix}border-radius),
-      3: var(--#{$prefix}border-radius-lg),
-      4: var(--#{$prefix}border-radius-xl),
-      5: var(--#{$prefix}border-radius-2xl),
-      circle: 50%,
-      pill: var(--#{$prefix}border-radius-pill)
-    )
-  ),
-  "shadow": (
-    property: box-shadow,
-    class: shadow,
-    values: (
-      null: $box-shadow,
-      sm: $box-shadow-sm,
-      lg: $box-shadow-lg,
-      none: none,
-    )
-  ),
-  "cursor": (
-    property: cursor,
-    class: cursor,
-    responsive: true,
-    values: auto pointer grab,
-  ),
-  "font-size": (
-    rfs: true,
-    property: font-size,
-    class: fs,
-    values: $font-sizes
-  ),
+	"margin": (
+		responsive: true,
+		property: margin,
+		class: m,
+		values: map-merge($spacers, (auto: auto))
+	),
+	"margin-x": (
+		responsive: true,
+		property: margin-right margin-left,
+		class: mx,
+		values: map-merge($spacers, (auto: auto))
+	),
+	"margin-y": (
+		responsive: true,
+		property: margin-top margin-bottom,
+		class: my,
+		values: map-merge($spacers, (auto: auto))
+	),
+	"margin-top": (
+		responsive: true,
+		property: margin-top,
+		class: mt,
+		values: map-merge($spacers, (auto: auto))
+	),
+	"margin-end": (
+		responsive: true,
+		property: margin-right,
+		class: me,
+		values: map-merge($spacers, (auto: auto))
+	),
+	"margin-bottom": (
+		responsive: true,
+		property: margin-bottom,
+		class: mb,
+		values: map-merge($spacers, (auto: auto))
+	),
+	"margin-start": (
+		responsive: true,
+		property: margin-left,
+		class: ms,
+		values: map-merge($spacers, (auto: auto))
+	),
+	"negative-margin": (
+		responsive: true,
+		property: margin,
+		class: m,
+		values: $negative-spacers
+	),
+	"negative-margin-x": (
+		responsive: true,
+		property: margin-right margin-left,
+		class: mx,
+		values: $negative-spacers
+	),
+	"negative-margin-y": (
+		responsive: true,
+		property: margin-top margin-bottom,
+		class: my,
+		values: $negative-spacers
+	),
+	"negative-margin-top": (
+		responsive: true,
+		property: margin-top,
+		class: mt,
+		values: $negative-spacers
+	),
+	"negative-margin-end": (
+		responsive: true,
+		property: margin-right,
+		class: me,
+		values: $negative-spacers
+	),
+	"negative-margin-bottom": (
+		responsive: true,
+		property: margin-bottom,
+		class: mb,
+		values: $negative-spacers
+	),
+	"negative-margin-start": (
+		responsive: true,
+		property: margin-left,
+		class: ms,
+		values: $negative-spacers
+	),
+	"padding": (
+		responsive: true,
+		property: padding,
+		class: p,
+		values: $spacers
+	),
+	"padding-x": (
+		responsive: true,
+		property: padding-right padding-left,
+		class: px,
+		values: $spacers
+	),
+	"padding-y": (
+		responsive: true,
+		property: padding-top padding-bottom,
+		class: py,
+		values: $spacers
+	),
+	"padding-top": (
+		responsive: true,
+		property: padding-top,
+		class: pt,
+		values: $spacers
+	),
+	"padding-end": (
+		responsive: true,
+		property: padding-right,
+		class: pe,
+		values: $spacers
+	),
+	"padding-bottom": (
+		responsive: true,
+		property: padding-bottom,
+		class: pb,
+		values: $spacers
+	),
+	"padding-start": (
+		responsive: true,
+		property: padding-left,
+		class: ps,
+		values: $spacers
+	),
+	"border": (
+		property: border,
+		values: (
+			null: var(--#{$prefix}border-width) var(--#{$prefix}border-style) var(--#{$prefix}border-color),
+			0: 0,
+		)
+	),
+	"border-color": (
+		property: border-color,
+		class: border,
+		local-vars: (
+			"border-opacity": 1
+		),
+		values: $utilities-border-colors
+	),
+	"border-width": (
+		css-var: true,
+		css-variable-name: border-width,
+		class: border,
+		values: $border-widths
+	),
+	"border-opacity": (
+		css-var: true,
+		class: border-opacity,
+		values: (
+			10: .1,
+			25: .25,
+			50: .5,
+			75: .75,
+			100: 1
+		)
+	),
+	"rounded": (
+		property: border-radius,
+		class: rounded,
+		values: (
+			null: var(--#{$prefix}border-radius),
+			0: 0,
+			1: var(--#{$prefix}border-radius-sm),
+			2: var(--#{$prefix}border-radius),
+			3: var(--#{$prefix}border-radius-lg),
+			4: var(--#{$prefix}border-radius-xl),
+			5: var(--#{$prefix}border-radius-2xl),
+			circle: 50%,
+			pill: var(--#{$prefix}border-radius-pill)
+		)
+	),
+	"shadow": (
+		property: box-shadow,
+		class: shadow,
+		values: (
+			null: $box-shadow,
+			sm: $box-shadow-sm,
+			lg: $box-shadow-lg,
+			none: none,
+		)
+	),
+	"cursor": (
+		property: cursor,
+		class: cursor,
+		responsive: true,
+		values: auto pointer grab,
+	),
+	"font-size": (
+		rfs: true,
+		property: font-size,
+		class: fs,
+		values: $font-sizes
+	),
 );
-
-//@import "bootstrap/scss/utilities/api";

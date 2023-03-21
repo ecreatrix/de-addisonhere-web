@@ -54,6 +54,10 @@ Route::middleware( 'web' )->group( function () {
         return view( 'pages/money-tutor' );
     } );
 
+    Route::match( 'get', '/help', function () {
+        return view( 'pages/help' );
+    } );
+
     Route::match( 'get', '/fees', function () {
         return view( 'pages/money-tutee' );
     } );

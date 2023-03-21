@@ -10,4 +10,4 @@ cd /srv/www/addisonhere/current/vendor/wa/laramessage && git pull &&  cd /srv/ww
 
 xParallax tutor: both images
 
-tutor page: text in one column. Visual on the right side then left
+xtutor page: text in one column. Visual on the right side then left

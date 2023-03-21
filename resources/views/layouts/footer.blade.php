@@ -19,7 +19,6 @@
                     <h4 class="title">Tutee</h4>
                     <div class="list">
                         <a href="/tutee">Find Your Tutor</a>
-                        <a href="/profile">Profile</a>
                         <a href="/fees">Fees</a>
                         <a href="/locations">Location</a>
                         <a href="/help">Help</a>

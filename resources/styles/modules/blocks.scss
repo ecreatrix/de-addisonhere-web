@@ -1,10 +1,7 @@
-$media-text-margin: 12rem;
-@import "wa-scripts.1/block-components/media/style";
-
 .jumbotron {
+	overflow: hidden;
 	padding: $jumbotron-padding;
 	position: relative;
-	overflow: hidden;
 
 	&.entry-block {
 		background-color: $secondary;
@@ -13,6 +10,10 @@ $media-text-margin: 12rem;
 			color: $white;
 			//text-align: center;
 		}
+	}
+
+	&:not(.media-text) .container {
+		//@include make-col(6);
 	}
 
 	&.form-block {
@@ -36,51 +37,75 @@ $media-text-margin: 12rem;
 	}
 
 	&.text-row-block {
-		padding-top: $jumbotron-padding-y * 2.5;
 		padding-bottom: $jumbotron-padding-y * 2.5;
+		padding-top: $jumbotron-padding-y * 2.5;
+
+
+		.block {
+			> .col-12:last-child {
+				margin-top: 4rem;
+			}
+
+			@include media-breakpoint-up(md) {
+				> .col-12 {
+					@include make-col(5);
+				}
+
+				> .col-12:last-child {
+					margin-top: 0;
+					@include make-col-offset(2);
+				}
+			}
+		}
 	}
 
 	&.size-container {
-		@include wa-make-container();
+		@include wa-make-container;
 	}
 
-	&.media-text {
-		justify-content: space-between;
-
-		.content {
-			text-align: left;
-		}
-
-		&.has-media-on-the-left  {
-			.content {
-				padding-left: $media-text-margin;
-				//text-align: right;
-			}
-		}
-
-		&.has-media-on-the-right  {
-			.content {
-				padding-right: $media-text-margin;
-				//text-align: left;
-			}
-		}
-
-		p {
-			margin-top: 2rem;
-		}
+	&.image-bg .media {
+		height: 100%;
 	}
 
 	&.parallax .media {
-	  background-attachment:fixed;
-	  min-height: 200%;
-	  transform-style: preserve-3d;
+		background-attachment: fixed;
+		background-repeat: no-repeat;
+		background-size: cover; 
+		min-height: 200%;
+		transform-style: preserve-3d;
+	}
+
+	&.parallax .media, &.image-bg .media {
+	    left: 0;
+	    position: absolute;
+	    top: 0;
+	    width: 100%;
 	}
 
 	.btns {
+		display: flex;
+		justify-content: space-between;
 		margin-top: 3rem;
 
-		.btn:not(:last-child) {
-			margin-right: 1.5rem;
+		&.btn-group {
+			justify-content: space-around;
+		}
+
+		@include media-breakpoint-up(md) {
+			.btn:not(:last-child) {
+				margin-right: 1.5rem;
+			}
+
+			&.btn-group .btn {
+				margin-right: 0;
+			}
+		}
+
+		@include media-breakpoint-down(md) {
+			&.btn-group .btn {
+				min-width: auto;
+				width: 50%;
+			}
 		}
 	}
 }
@@ -90,10 +115,11 @@ $media-text-margin: 12rem;
 		.media {
 			background-position: 75% !important;
 
-			&:after {
-				@include centerer();
-				content: "";
+			&::after {
+				@include centerer;
+
 				background: rgba($black, 0.25);
+				content: "";
 				height: 100%;
 				width: 100%;
 			}
