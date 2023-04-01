@@ -3,11 +3,16 @@
 @section('title', 'Tutor Home')
 
 @section('content')
-    <x-larastrap::jumbotron classes="text-row-block image-bg blue-woman" image="images/woman-blue.jpg">
-        <div class="col-12 col-md-6">
-            <h1 class="text-white pb-4">Getting Paid By Helping Others. Flexible Hours, Too!</h1>
-            <div class="btns">
-                <a class="btn btn-outline-white" href="/register">Let's Begin</a>
+    <x-larastrap::jumbotron classes="bg-secondary py-0">
+        <div class="row block">
+            <div class="col-12 col-md-6 d-flex flex-column jumbotron-padding justify-content-center lg">
+                <h1 class="text-white pb-4 title-case text-center text-md-start">Getting Paid By</br>Helping Others.</br>Flexible Hours, Too!</h1>
+                <div class="btns mx-auto mx-md-0">
+                    <a class="btn btn-outline-white" href="/register">Let's Begin</a>
+                </div>
+            </div>
+            <div class="align-items-center col d-flex pt-4 pt-md-5 right-md">
+                <img class="w-100" src="{{ URL::asset('images/woman-laptop-transparent.png', 'a picture') }}" alt="man with tablet" height="1000" width="1000" />
             </div>
         </div>
     </x-larastrap::jumbotron>

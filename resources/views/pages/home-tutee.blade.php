@@ -3,11 +3,16 @@
 @section('title', 'Tutee Home')
 
 @section('content')
-    <x-larastrap::jumbotron classes="text-row-block image-bg glasses-man" image="images/man-glasses-phone.jpg">
-        <div class="col-12 col-md-6">
-            <h1 class="text-white pb-4 title-case">Need help with your smartphone or computer?</h1>
-            <div class="btns">
-                <a class="btn btn-outline-white" href="/register">Let's Begin</a>
+    <x-larastrap::jumbotron classes="bg-tertiary py-0">
+        <div class="row block">
+            <div class="col-12 col-md-6 d-flex flex-column jumbotron-padding justify-content-center lg">
+                <h1 class="text-white pb-4 title-case text-center text-md-start">Need help with<br/>your smartphone<br/>or computer?</h1>
+                <div class="btns mx-auto mx-md-0">
+                    <a class="btn btn-outline-white" href="/register">Let's Begin</a>
+                </div>
+            </div>
+            <div class="align-items-end col d-flex pt-4 pt-md-5 right-md">
+                <img class="w-100" src="{{ URL::asset('images/man-tablet-transparent.png', 'a picture') }}" alt="man with tablet" height="1000" width="1000" />
             </div>
         </div>
     </x-larastrap::jumbotron>

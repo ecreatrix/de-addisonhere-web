@@ -47,15 +47,52 @@
 			}
 
 			@include media-breakpoint-up(md) {
-				> .col-12 {
+				> .col-12:not([class*=col-md]) {
 					@include make-col(5);
 				}
 
-				> .col-12:last-child {
+				> .col-12:last-child:not([class*=col-md]) {
 					margin-top: 0;
 					@include make-col-offset(2);
 				}
 			}
+		}
+
+		.jumbotron-padding {
+			padding-bottom: $jumbotron-padding-y / 2;
+			padding-top: $jumbotron-padding-y / 2;
+		}
+
+		@include media-breakpoint-up(md) {
+			.jumbotron-padding.md {
+				padding-bottom: $jumbotron-padding-y * 2.5;
+				padding-top: $jumbotron-padding-y * 2.5;
+			}
+		}
+
+		@include media-breakpoint-up(lg) {
+			.jumbotron-padding.lg {
+				padding-bottom: $jumbotron-padding-y * 2.5;
+				padding-top: $jumbotron-padding-y * 2.5;
+			}
+		}
+	}
+
+	.jumbotron-padding {
+		padding-bottom: $jumbotron-padding-y / 2;
+		padding-top: $jumbotron-padding-y / 2;
+	}
+
+	@include media-breakpoint-up(md) {
+		.jumbotron-padding {
+			padding-bottom: $jumbotron-padding-y;
+			padding-top: $jumbotron-padding-y;
+		}
+	}
+
+	@include media-breakpoint-up(md) {
+		.right-md {
+			grid-column: 2;
 		}
 	}
 

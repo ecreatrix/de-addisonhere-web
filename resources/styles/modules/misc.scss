@@ -1,6 +1,6 @@
 #main {
 	p:not(.alignfull) {
-		@include wa-make-container();
+		@include wa-make-container;
 	}
 }
 
@@ -41,5 +41,7 @@ svg {
 }
 
 img, svg {
-	@include img-fluid();
+	@include img-fluid;
+	height: auto;
+	width: auto;
 }

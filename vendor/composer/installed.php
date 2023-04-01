@@ -3,7 +3,7 @@
         'name' => 'wa/addison-here',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => 'cc070faf8a93585dae590b8009adcae73f16d738',
+        'reference' => '5ba09dad80bf68c144af034dfad258b942000611',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -1307,7 +1307,7 @@
         'wa/addison-here' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'cc070faf8a93585dae590b8009adcae73f16d738',
+            'reference' => '5ba09dad80bf68c144af034dfad258b942000611',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
