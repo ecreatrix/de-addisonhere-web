@@ -14,7 +14,7 @@
 
                 <nav id="navbar-offcanvas" class="offcanvas-body">
 
-                    <a class="navbar-brand" href="/"><x-icon-logo-horizontal /></a>
+                    <a class="navbar-brand" href="{{route('home')}}"><x-icon-logo-horizontal /></a>
 
                     <div class="links-container" id="navbar-dd47e21793c3e4493d24a10e132c93db">
                         <ul class="navbar-nav">
@@ -31,7 +31,7 @@
                                         <a class="nav-link dropdown-link collapsed" data-bs-target="#admin-assessment"><i class="fa-solid fa-rectangle-list" ></i><span>Assessment</span></a>
                                     </li>@endif
                                     <li class="nav-item dropdown-item log-out">
-                                        <a class="nav-link dropdown-link collapsed" href="/logout"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Log Out</span></a>
+                                        <a class="nav-link dropdown-link collapsed" href="/logout"><i class="fa-solid fa-arflex-right-from-bracket"></i><span>Log Out</span></a>
                                     </li>
                                 </ul></div>
                             </li>

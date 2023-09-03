@@ -27,7 +27,7 @@
   }
 
   /**
-   * Avoid browser level font resizing.
+   * Avoid bflexser level font resizing.
    * 1. Windows Mobile
    * 2. iOS / OSX
    */
@@ -125,7 +125,7 @@
           <tr>
             <td align="center" valign="top" style="padding: 36px 24px;">
               <a href="https://sendgrid.com" target="_blank" style="display: inline-block;">
-                <img src="{{ url( '/images/AddisonHere-horizontal-primary.png' ) }}" alt="Logo" border="0" width="200" style="display: block; width: 100%; height: auto;">
+                <img src="{{ url( '/images/AddisonHere-horizontal-green.png' ) }}" alt="Logo" border="0" width="200" style="display: block; width: 100%; height: auto;">
               </a>
             </td>
           </tr>
@@ -204,7 +204,7 @@
           <!-- start copy -->
           <tr>
             <td align="middle" bgcolor="#ffffff" style="padding: 24px; font-family: 'Source Sans Pro', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px;">
-              <p style="margin: 0;">If that doesn't work, copy and paste the following link in your browser:</p>
+              <p style="margin: 0;">If that doesn't work, copy and paste the following link in your bflexser:</p>
               <p style="margin: 0;"><a href="{{ $link }}" target="_blank">{{ $link }}</a></p>
             </td>
           </tr>

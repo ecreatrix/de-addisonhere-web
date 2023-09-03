@@ -1,0 +1,36 @@
+//import './bootstrap';
+import 'tw-elements/dist/js/tw-elements.es.min.js'
+//import './modules/dark.js'
+
+//import { onMounted } from 'vue'
+//import { initFlowbite } from 'flowbite'
+
+// initialize components based on data attribute selectors
+//onMounted(() => {
+//    initFlowbite();
+//})
+
+//import Alpine from 'alpinejs';
+
+//window.Alpine = Alpine;
+
+//Alpine.start();
+
+// Initialization for ES Users
+import {
+//  Tab,
+  Collapse,
+  initTE,
+//  Ripple,
+//  Dropdown,
+//  Sidenav,
+} from "tw-elements";
+
+//initTE({ Ripple, Tab, Collapse, Dropdown, Sidenav, });
+initTE({ Collapse });
+
+
+import.meta.glob([
+  '../images/**',
+  '../fonts/**',
+]);

@@ -1,0 +1,27 @@
+@layer base {
+	h1 {
+		@apply text-2xl text-green;
+		font-size: 3rem;
+		font-weight: 900;
+		line-height: 1.5;
+	}
+
+	h2 {
+		@apply text-xl;
+		font-size: 1.6rem;
+		font-weight: 900;
+		line-height: 1.5;
+	}
+
+	.flex {
+		flex-wrap: wrap;
+	}
+
+	img {
+		max-height: 100%;
+	}
+
+	div {
+		overflow: hidden;
+	}
+}

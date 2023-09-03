@@ -1,0 +1,45 @@
+import defaultTheme from 'tailwindcss/defaultTheme';
+
+/** @type {import('tailwindcss').Config} */
+export default {
+      darkMode: 'class',
+  
+    content: [
+        './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
+        './storage/framework/views/*.php',
+        './resources/views/**/*.blade.php',
+        "./node_modules/tw-elements/dist/js/**/*.js",
+    ],
+
+    theme: {
+        extend: {
+            fontFamily: {
+                sans: ['Montserrat', ...defaultTheme.fontFamily.sans],
+            },
+            colors: {
+                current: 'currentColor',
+                green: '#8AC75A',
+                pink: '#F1666A',
+                blue: '#27BDBE',
+            },
+            padding: {
+                '1/2': '50%',
+                full: '100%',
+            }
+        },
+    },
+
+    plugins: [
+        require('@tailwindcss/forms'),
+        require("tw-elements/dist/plugin.cjs"),
+        //require('tailwindcss-plugins/pagination')({}),
+        require('tailwindcss/plugin')(function ({addBase}) {
+          /*addBase({
+            '[type="search"]::-webkit-search-decoration': {display: 'none'},
+            '[type="search"]::-webkit-search-cancel-button': {display: 'none'},
+            '[type="search"]::-webkit-search-results-button': {display: 'none'},
+            '[type="search"]::-webkit-search-results-decoration': {display: 'none'},
+          })*/
+        }),
+    ],
+};

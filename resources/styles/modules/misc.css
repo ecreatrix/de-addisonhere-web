@@ -1,0 +1,62 @@
+@layer components {
+	.btn {
+		@apply mt-12 py-2.5 px-4 text-white rounded-3xl font-medium focus:outline-none inline-block;
+		font-size: 0.7rem;
+		min-width: 150px;
+		text-align: center;
+		text-transform: uppercase;
+	}
+
+	.btn-white {
+		@apply btn bg-white text-black;
+	}
+
+	.btn-outline-white {
+		@apply btn bg-transparent border border-white text-white;
+	}
+
+	.btn-green {
+		@apply btn bg-green text-white;
+	}
+
+	.btn-outline-green {
+		@apply btn bg-transparent border border-green text-green;
+	}
+
+	.btn-pink {
+		@apply btn bg-pink text-white;
+	}
+
+	.btn-outline-pink {
+		@apply btn bg-transparent border border-pink text-pink;
+	}
+
+	.btn-blue {
+		@apply btn bg-blue text-white;
+	}
+
+	.btn-outline-blue {
+		@apply btn bg-transparent border border-blue text-blue;
+	}
+	
+	.container {
+		@apply max-w-7xl mx-auto py-6 lg:py-14
+	}
+}
+
+@media (prefers-reduced-motion: no-preference){
+		.motion-safe\:hover\:scale-\[1\.01\]:hover{
+				--tw-scale-x:1.01;
+				--tw-scale-y:1.01;
+				transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+		}
+}
+
+.filament-body .filament-login-page {
+	@apply relative bg-no-repeat;
+	background-image: radial-gradient(
+			circle at top,
+			theme('colors.green'),
+			theme('colors.blue') 50%
+	);
+}
