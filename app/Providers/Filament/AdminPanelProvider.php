@@ -2,15 +2,13 @@
 
 namespace App\Providers\Filament;
 
-use App\Filament\Pages;
-use App\Filament\Pages\Calendar;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationBuilder;
 use Filament\Navigation\NavigationGroup;
 use Filament\Navigation\NavigationItem;
-use Filament\Pages\Dashboard;
+use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
@@ -18,7 +16,6 @@ use Filament\Widgets;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
-use Illuminate\Foundation\Vite;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
@@ -28,7 +25,6 @@ class AdminPanelProvider extends PanelProvider
 {
     public function panel( Panel $panel ): Panel
     {
-        //->favicon(  ( new Vite() )( ['images/favicon.png'] ) )
         return $panel
             ->default()
             ->id( 'admin' )
@@ -40,12 +36,12 @@ class AdminPanelProvider extends PanelProvider
             ->discoverResources( app_path( 'Filament/Resources' ), 'App\\Filament\\Resources' )
             ->discoverPages( app_path( 'Filament/Pages' ), 'App\\Filament\\Pages' )
             ->pages( [
-                Pages\Dashboard::class,
-                //Pages\Calendar::class,
+                //Pages\Dashboard::class,
             ] )
             ->discoverWidgets( app_path( 'Filament/Widgets' ), 'App\\Filament\\Widgets' )
             ->widgets( [
                 Widgets\AccountWidget::class,
+                //Widgets\FilamentInfoWidget::class,
             ] )
             ->middleware( [
                 EncryptCookies::class,
@@ -62,16 +58,12 @@ class AdminPanelProvider extends PanelProvider
                 Authenticate::class,
             ] )
 
-            ->darkMode( false );
-        //->navigationGroups( [
-        //    NavigationGroup::make()
-        //        ->label( 'Welcome' )
-        //->icon( 'heroicon-o-shopping-cart' )
-        //        ->collapsed(),
-        //] );
-        //->registerRenderHook(
-        //    'panels::head.start',
-        //    fn(): string => ( new Vite() )( ['resources/css/custom.css'] ),
-        //);
+            ->darkMode( false )
+            ->navigationGroups( [
+                NavigationGroup::make()
+                    ->label( 'Welcome' )
+                    //->icon( 'heroicon-o-shopping-cart' )
+                    ->collapsed(),
+            ] );
     }
 }

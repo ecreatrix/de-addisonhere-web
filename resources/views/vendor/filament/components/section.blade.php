@@ -153,8 +153,8 @@
                 'fi-section-content',
                 'rounded-xl bg-white shadow-sm ring-1 ring-gray-950/5 dark:bg-gray-900 dark:ring-white/10' => $aside,
                 match ($compact) {
-                    true => 'p-2',
-                    false => 'p-4',
+                    true => 'p-4',
+                    false => 'p-6',
                 },
             ])
         >

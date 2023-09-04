@@ -37,7 +37,7 @@
 
     $buttonClasses = \Illuminate\Support\Arr::toCssClasses([
         ...[
-            'btn-blue mt-0',
+            "fi-btn fi-btn-size-{$stringSize} relative grid-flow-col items-center justify-center font-semibold outline-none transition duration-75 focus:ring-2",
             'pointer-events-none opacity-70' => $disabled,
             'flex-1' => $grouped,
             'rounded-lg' => ! $grouped,
@@ -49,7 +49,7 @@
                 ActionSize::Large, 'lg' => 'gap-1.5 px-3.5 py-2.5 text-sm',
                 ActionSize::ExtraLarge, 'xl' => 'gap-1.5 px-4 py-3 text-sm',
             },
-            /*'hidden' => $labeledFrom,
+            'hidden' => $labeledFrom,
             match ($labeledFrom) {
                 'sm' => 'sm:inline-grid',
                 'md' => 'md:inline-grid',
@@ -57,7 +57,7 @@
                 'xl' => 'xl:inline-grid',
                 '2xl' => '2xl:inline-grid',
                 default => 'inline-grid',
-            },*/
+            },
         ],
         ...(
             $outlined ?
@@ -70,7 +70,7 @@
                 ] :
                 [
                     'shadow-sm' => ! $grouped,
-                    /*...match ($color) {
+                    ...match ($color) {
                         'gray' => [
                             'bg-white text-gray-950 hover:bg-gray-50 dark:bg-white/5 dark:text-white dark:hover:bg-white/10',
                             'ring-1 ring-gray-950/10 dark:ring-white/20' => ! $grouped,
@@ -79,7 +79,7 @@
                             'bg-custom-600 text-white hover:bg-custom-500 dark:bg-custom-500 dark:hover:bg-custom-400',
                             'focus:ring-custom-500/50 dark:focus:ring-custom-400/50' => ! $grouped,
                         ],
-                    },*/
+                    },
                 ]
         ),
     ]);
@@ -102,7 +102,7 @@
             default => $iconSize,
         },
         match ($color) {
-            //'gray' => 'text-gray-400 dark:text-gray-500',
+            'gray' => 'text-gray-400 dark:text-gray-500',
             default => null,
         },
     ]);

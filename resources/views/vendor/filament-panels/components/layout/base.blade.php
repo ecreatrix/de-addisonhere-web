@@ -49,12 +49,12 @@
             }
         </style>
 
+        @filamentStyles
+
+        @vite(['resources/styles/filament.css'])
+
         {{ filament()->getTheme()->getHtml() }}
         {{ filament()->getFontHtml() }}
-
-        <link rel="shortcut icon" href="{{ Vite::asset('resources/images/favicon-admin.png') }}">
-        <!-- Scripts -->
-        @vite(['resources/styles/filament.css'])
 
         <style>
             :root {

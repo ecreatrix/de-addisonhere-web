@@ -37,7 +37,7 @@
     ])
 >
     <header
-        class="fi-sidebar-header flex h-16 items-center bg-white px-6 dark:bg-gray-900"
+        class="fi-sidebar-header flex h-16 items-center bg-white px-6 ring-1 ring-gray-950/5 dark:bg-gray-900 dark:ring-white/10 lg:shadow-sm"
     >
         {{-- format-ignore-start --}}
         <div
@@ -108,7 +108,7 @@
         @endif
 
         @if (filament()->hasNavigation())
-            <ul class="-mx-2 flex flex-col gap-y-9">
+            <ul class="-mx-2 flex flex-col gap-y-7">
                 @foreach ($navigation as $group)
                     <x-filament-panels::sidebar.group
                         :collapsible="$group->isCollapsible()"
