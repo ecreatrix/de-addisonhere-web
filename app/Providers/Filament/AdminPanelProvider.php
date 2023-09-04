@@ -64,6 +64,10 @@ class AdminPanelProvider extends PanelProvider
                     ->label( 'Welcome' )
                     //->icon( 'heroicon-o-shopping-cart' )
                     ->collapsed(),
+                NavigationGroup::make()
+                    ->label( 'Tutorin' )
+                    //->icon( 'heroicon-o-shopping-cart' )
+                    ->collapsed(),
             ] );
     }
 }

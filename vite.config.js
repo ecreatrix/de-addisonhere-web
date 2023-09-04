@@ -2,7 +2,10 @@ import { defineConfig } from 'vite';
 import laravel, { refreshPaths } from 'laravel-vite-plugin';
 import purge from '@erbelion/vite-plugin-laravel-purgecss'
 
-let assets = ['resources/styles/filament.css','resources/styles/app.css','resources/scripts/dashboard.js','resources/scripts/app.js'];
+let assets = [
+    'resources/styles/filament.css','resources/scripts/filament.js',
+    'resources/styles/app.css','resources/scripts/app.js'
+    ];
 
 export default defineConfig(({ command, mode, ssrBuild }) => {
     if (command === 'serve') {

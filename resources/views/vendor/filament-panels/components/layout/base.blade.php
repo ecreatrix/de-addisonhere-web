@@ -49,11 +49,8 @@
             }
         </style>
 
-        @filamentStyles
+        @vite(['resources/styles/filament.css','resources/scripts/filament.js'])
 
-        @vite(['resources/styles/filament.css'])
-
-        {{ filament()->getTheme()->getHtml() }}
         {{ filament()->getFontHtml() }}
 
         <style>

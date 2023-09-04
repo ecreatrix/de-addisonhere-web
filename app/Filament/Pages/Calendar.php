@@ -17,6 +17,8 @@ use Illuminate\Validation\ValidationException;
 
 class Calendar extends Page
 {
+    protected static ?string $navigationGroup = 'Tutoring';
+
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
 
     protected static ?int $navigationSort = 2;
