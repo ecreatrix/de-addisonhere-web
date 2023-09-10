@@ -6,8 +6,6 @@ use App\Models\Admin;
 use App\Models\Lesson;
 use App\Models\Tutee;
 use App\Models\Tutor;
-use Filament\Models\Contracts\FilamentUser;
-use Filament\Models\Contracts\HasName;
 use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -19,7 +17,7 @@ use Wa\Laramessage\Models\Message;
 use Wa\Laramessage\Models\MessageMeta;
 use Wa\Laramessage\Models\MessageRecipient;
 
-class User extends Authenticatable implements FilamentUser, HasName
+class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
@@ -110,11 +108,6 @@ class User extends Authenticatable implements FilamentUser, HasName
     public function full_name()
     {
         return $this->firstName . ' ' . $this->lastName;
-    }
-
-    public function getFilamentName(): string
-    {
-        return $this->full_name();
     }
 
     public function get_id()

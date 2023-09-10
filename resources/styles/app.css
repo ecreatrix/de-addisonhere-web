@@ -3,4 +3,5 @@
 @import "tailwindcss/utilities";
 
 @import "./modules/base-frontend.css";
+@import "./modules/layout.css";
 @import "./modules/misc.css";

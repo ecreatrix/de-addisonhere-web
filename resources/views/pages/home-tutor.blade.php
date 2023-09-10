@@ -19,29 +19,29 @@
 
     <div class="py-36"><div class="container">
     	<div class="flex justify-between">
-	        <h2 class="w-full md:w-2/5 text-pink">You don’t need a specialized technical degree, just a familiarity with devices like smartphones, tablets, and laptops.</h2>
+	        <h2 class="w-full md:w-2/5 text-pink mb-9 md:mb-0">You don’t need a specialized technical degree, just a familiarity with devices like smartphones, tablets, and laptops.</h2>
 
 	        <div class="w-full md:w-2/5">
                 <p>Introducing AddisonHere, the online platform that matches technology tutors (a.k.a. a millennial or Gen-Zer like yourself) with older adults to provide basic technology support. Best of all, you don’t need a specialized technical degree, just a familiarity with devices like smartphones, tablets, and laptops. Responsibilities of a tutor include: Assisting older adults with common technology issues (i.e., smartphone problems, configuring email/login information, printer set-up, navigating social media). Helping bridge the digital divide between older adults and technology.</p>
 
-                <div class="btns">
+                <div class="btns mt-4 md:mt-0">
                     <a class="btn-outline-pink" href="{{route('register')}}">Let's Begin</a>
                 </div>
 		    </div>
 		</div>
     </div></div>
 
-    <div class="h-[500px] md:h-[750px] bg-fixed" style="background-image:url({{Vite::asset('resources/images/content/woman-raised-hand.jpg')}});">
+    <div class="h-[220px] md:h-[750px] bg-cover md:bg-fixed" style="background-image:url({{Vite::asset('resources/images/content/woman-raised-hand.jpg')}});">
     </div>
 
     <div class="py-36"><div class="container">
         <div class="flex justify-between">
-            <h2 class="w-100 md:w-2/5 text-pink">You create your own hours with no minimum. And sessions with clients are primarily done remotely.</h2>
+            <h2 class="w-100 md:w-2/5 text-pink mb-9 md:mb-0">You create your own hours with no minimum. And sessions with clients are primarily done remotely.</h2>
 
             <div class="w-100 md:w-2/5">
                 <p>Why be a tutor at AddisonHere? We offer a flexible schedule for our tutors, meaning you create your own hours with no minimum. Sessions with clients are primarily done remotely. You will discuss your client’s technology needs and build a plan to provide ongoing support. Do you have what it takes to be an AddisonHere tutor?</p>
 
-                <div class="btns">
+                <div class="btns mt-4 md:mt-0">
                     <a class="btn-outline-pink" href="{{route('register')}}">Register Now</a>
                 </div>
             </div>

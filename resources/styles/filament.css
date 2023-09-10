@@ -1,6 +1,0 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
-
-@import "./modules/base-dashboard.css";
-@import "./modules/misc.css";

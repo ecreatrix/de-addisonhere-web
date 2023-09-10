@@ -18,19 +18,31 @@ import 'tw-elements/dist/js/tw-elements.es.min.js'
 
 // Initialization for ES Users
 import {
-//  Tab,
-  Collapse,
-  initTE,
-//  Ripple,
-//  Dropdown,
-//  Sidenav,
+	Input,
+	//  Tab,
+	Collapse,
+	initTE,
+	//  Ripple,
+	Dropdown,
+	//  Sidenav,
 } from "tw-elements";
 
-//initTE({ Ripple, Tab, Collapse, Dropdown, Sidenav, });
-initTE({ Collapse });
+//initTE({ Ripple, Tab, Collapse, Sidenav, });
+initTE({ Input, Collapse, Dropdown });
 
+var navbarToggler = document.getElementById('navbarToggler');
+navbarToggler.addEventListener('click', function() {
+	var menu_open = ! navbarToggler.hasAttribute('data-te-collapse-collapsed')
+	console.log(menu_open)
+
+	if( menu_open ) {
+		document.documentElement.classList.add('menu-open');
+	} else {
+		document.documentElement.classList.remove('menu-open');
+	}
+});
 
 import.meta.glob([
-  '../images/**',
-  '../fonts/**',
+	'../images/**',
+	'../fonts/**',
 ]);

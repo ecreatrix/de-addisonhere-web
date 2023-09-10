@@ -18,14 +18,14 @@
         </div>
     </div></div>
 
-    <div class="py-24"><div class="container">
+    <div class="py-36"><div class="container">
         <div class="flex justify-between">
-            <h2 class="w-full md:w-2/5 text-blue">The technology tutors at AddisonHere are here to help with any problems you have on your device or laptop.</h2>
+            <h2 class="w-full md:w-2/5 text-blue mb-9 md:mb-0">The technology tutors at AddisonHere are here to help with any problems you have on your device or laptop.</h2>
 
             <div class="w-full md:w-2/5">
                 <p>AddisonHere is an online personalized IT service that connects local technology experts with older adults struggling to navigate the digital world. Learning how to use computers, tablets and smartphones without guidance can be overwhelming, but with the help of our tutors you can say toodaloo to all your tech problems. Contact AddisonHere today and receive personalized technology assistance from one of our tutors over the phone or in-person. Your tutor will build a plan to guide you through your technology needs.</p>
 
-                <div class="btns">
+                <div class="btns mt-4 md:mt-0">
                     <a class="btn-outline-blue" href="{{route('contact')}}">Contact us</a>
                 </div>
             </div>
@@ -33,17 +33,17 @@
     </div></div>
     </div></div>
 
-    <div class="h-[500px] md:h-[750px] bg-fixed" style="background-image:url({{Vite::asset('resources/images/content/couple-laptop-patio.jpg')}});">
+    <div class="h-[220px] md:h-[750px] md:bg-fixed" style="background-image:url({{Vite::asset('resources/images/content/couple-laptop-patio.jpg')}});">
     </div>
 
-    <div class="py-24"><div class="container">
+    <div class="py-36"><div class="container">
         <div class="flex justify-between">
-            <h2 class="w-100 md:w-2/5 text-pink">Get the expert technology help you need and make the most of your devices today.</h2>
+            <h2 class="w-100 md:w-2/5 text-pink mb-9 md:mb-0">Get the expert technology help you need and make the most of your devices today.</h2>
 
             <div class="w-100 md:w-2/5">
                 <p>Assisting older Canadians to improve their digital literacy skills and increase their user confidence is our goal. Our digital age society is constantly evolving, and it can be challenging to keep up with trends. Get the expert technology help you need and make the most of your devices today.</p>
 
-                <div class="btns">
+                <div class="btns mt-4 md:mt-0">
                     <a class="btn-outline-pink" href="{{route('register')}}">Let's begin</a>
                 </div>
             </div>

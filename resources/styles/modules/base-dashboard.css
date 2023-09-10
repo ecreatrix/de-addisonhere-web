@@ -1,14 +1,35 @@
 @layer base {
 	h1 {
 		@apply text-2xl text-green;
-		font-size: 3rem;
+		font-size: calc(1.425rem + 2.1vw);
 		font-weight: 900;
 		line-height: 1.5;
 	}
 
 	h2 {
 		@apply text-xl;
-		font-size: 1.6rem;
+		font-size: calc(1.285rem + 0.42vw);
+		font-weight: 900;
+		line-height: 1.5;
+	}
+
+	h3 {
+		@apply text-green;
+		font-size: calc(1.3rem + 0.6vw);
+		font-weight: 900;
+		line-height: 1.5;
+	}
+
+	h4 {
+		@apply text-green;
+		font-size: calc(1.275rem + 0.3vw);
+		font-weight: 900;
+		line-height: 1.5;
+	}
+
+	h6 {
+		@apply text-green;
+		font-size: 1rem;
 		font-weight: 900;
 		line-height: 1.5;
 	}

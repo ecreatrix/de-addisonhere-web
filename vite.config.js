@@ -3,9 +3,9 @@ import laravel, { refreshPaths } from 'laravel-vite-plugin';
 import purge from '@erbelion/vite-plugin-laravel-purgecss'
 
 let assets = [
-    'resources/styles/filament.css','resources/scripts/filament.js',
+    'resources/styles/dashboard.css','resources/scripts/dashboard.js',
     'resources/styles/app.css','resources/scripts/app.js'
-    ];
+];
 
 export default defineConfig(({ command, mode, ssrBuild }) => {
     if (command === 'serve') {
@@ -17,9 +17,7 @@ export default defineConfig(({ command, mode, ssrBuild }) => {
                     refresh: [
                         ...refreshPaths,
                         'app/Providers/**',
-                        'app/Filament/**',
                         'app/Livewire/**',
-                        'app/Filament/*',
                         'app/Models/*',
                         'resources/**',
                         'resources/vendors/**',
