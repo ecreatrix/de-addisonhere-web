@@ -1,0 +1,194 @@
+{
+  "resources/images/content/couple-laptop-patio.jpg": {
+    "file": "assets/couple-laptop-patio-c3975e23.jpg",
+    "src": "resources/images/content/couple-laptop-patio.jpg"
+  },
+  "resources/images/content/man-glasses-phone.jpg": {
+    "file": "assets/man-glasses-phone-4111218d.jpg",
+    "src": "resources/images/content/man-glasses-phone.jpg"
+  },
+  "resources/images/content/man-tablet-transparent.png": {
+    "file": "assets/man-tablet-transparent-d75f8ab6.png",
+    "src": "resources/images/content/man-tablet-transparent.png"
+  },
+  "resources/images/content/woman-blue.jpg": {
+    "file": "assets/woman-blue-1231af6e.jpg",
+    "src": "resources/images/content/woman-blue.jpg"
+  },
+  "resources/images/content/woman-laptop-pillow.jpg": {
+    "file": "assets/woman-laptop-pillow-7887cdc2.jpg",
+    "src": "resources/images/content/woman-laptop-pillow.jpg"
+  },
+  "resources/images/content/woman-laptop-transparent.png": {
+    "file": "assets/woman-laptop-transparent-9e02a84b.png",
+    "src": "resources/images/content/woman-laptop-transparent.png"
+  },
+  "resources/images/content/woman-need-tech-help.jpg": {
+    "file": "assets/woman-need-tech-help-008aada1.jpg",
+    "src": "resources/images/content/woman-need-tech-help.jpg"
+  },
+  "resources/images/content/woman-on-couch.jpg": {
+    "file": "assets/woman-on-couch-40f14d5f.jpg",
+    "src": "resources/images/content/woman-on-couch.jpg"
+  },
+  "resources/images/content/woman-on-phone.jpg": {
+    "file": "assets/woman-on-phone-52fcc52e.jpg",
+    "src": "resources/images/content/woman-on-phone.jpg"
+  },
+  "resources/images/content/woman-raised-hand.jpg": {
+    "file": "assets/woman-raised-hand-786cd9de.jpg",
+    "src": "resources/images/content/woman-raised-hand.jpg"
+  },
+  "resources/images/favicon-180.png": {
+    "file": "assets/favicon-180-60898f90.png",
+    "src": "resources/images/favicon-180.png"
+  },
+  "resources/images/favicon-512.png": {
+    "file": "assets/favicon-512-e9f96c28.png",
+    "src": "resources/images/favicon-512.png"
+  },
+  "resources/images/favicon-admin-180.png": {
+    "file": "assets/favicon-admin-180-da6dcf84.png",
+    "src": "resources/images/favicon-admin-180.png"
+  },
+  "resources/images/favicon-admin-512.png": {
+    "file": "assets/favicon-admin-512-db86950d.png",
+    "src": "resources/images/favicon-admin-512.png"
+  },
+  "resources/images/favicon-admin.png": {
+    "file": "assets/favicon-admin-ecb5280b.png",
+    "src": "resources/images/favicon-admin.png"
+  },
+  "resources/images/favicon-admin.svg": {
+    "file": "assets/favicon-admin-22661199.svg",
+    "src": "resources/images/favicon-admin.svg"
+  },
+  "resources/images/favicon.png": {
+    "file": "assets/favicon-94740f9d.png",
+    "src": "resources/images/favicon.png"
+  },
+  "resources/images/favicon.svg": {
+    "file": "assets/favicon-8e4befa9.svg",
+    "src": "resources/images/favicon.svg"
+  },
+  "resources/images/logos/favicon.svg": {
+    "file": "assets/favicon-3f302cee.svg",
+    "src": "resources/images/logos/favicon.svg"
+  },
+  "resources/images/logos/logo-horizontal.svg": {
+    "file": "assets/logo-horizontal-00471ebc.svg",
+    "src": "resources/images/logos/logo-horizontal.svg"
+  },
+  "resources/images/logos/logo-icon.svg": {
+    "file": "assets/logo-icon-9a3c6645.svg",
+    "src": "resources/images/logos/logo-icon.svg"
+  },
+  "resources/images/logos/logo-letters.svg": {
+    "file": "assets/logo-letters-2a2d297f.svg",
+    "src": "resources/images/logos/logo-letters.svg"
+  },
+  "resources/images/logos/logo-lockup.svg": {
+    "file": "assets/logo-lockup-7d6e3a4a.svg",
+    "src": "resources/images/logos/logo-lockup.svg"
+  },
+  "resources/images/logos/original/AddisonHere-horizontal-primary.png": {
+    "file": "assets/AddisonHere-horizontal-primary-e274f6a4.png",
+    "src": "resources/images/logos/original/AddisonHere-horizontal-primary.png"
+  },
+  "resources/images/logos/original/AddisonHere-horizontal-primary.svg": {
+    "file": "assets/AddisonHere-horizontal-primary-2c4090d4.svg",
+    "src": "resources/images/logos/original/AddisonHere-horizontal-primary.svg"
+  },
+  "resources/images/logos/original/AddisonHere-horizontal-reversed-black.png": {
+    "file": "assets/AddisonHere-horizontal-reversed-black-3d81b28f.png",
+    "src": "resources/images/logos/original/AddisonHere-horizontal-reversed-black.png"
+  },
+  "resources/images/logos/original/AddisonHere-horizontal-reversed-black.svg": {
+    "file": "assets/AddisonHere-horizontal-reversed-black-36b062cd.svg",
+    "src": "resources/images/logos/original/AddisonHere-horizontal-reversed-black.svg"
+  },
+  "resources/images/logos/original/AddisonHere-horizontal-reversed-green.png": {
+    "file": "assets/AddisonHere-horizontal-reversed-green-58644dbb.png",
+    "src": "resources/images/logos/original/AddisonHere-horizontal-reversed-green.png"
+  },
+  "resources/images/logos/original/AddisonHere-horizontal-reversed-green.svg": {
+    "file": "assets/AddisonHere-horizontal-reversed-green-274257af.svg",
+    "src": "resources/images/logos/original/AddisonHere-horizontal-reversed-green.svg"
+  },
+  "resources/images/logos/original/AddisonHere-horizontal-white.png": {
+    "file": "assets/AddisonHere-horizontal-white-56c06e6b.png",
+    "src": "resources/images/logos/original/AddisonHere-horizontal-white.png"
+  },
+  "resources/images/logos/original/AddisonHere-horizontal-white.svg": {
+    "file": "assets/AddisonHere-horizontal-white-f9db1b81.svg",
+    "src": "resources/images/logos/original/AddisonHere-horizontal-white.svg"
+  },
+  "resources/images/logos/original/AddisonHere-lockup-primary.png": {
+    "file": "assets/AddisonHere-lockup-primary-b866a747.png",
+    "src": "resources/images/logos/original/AddisonHere-lockup-primary.png"
+  },
+  "resources/images/logos/original/AddisonHere-lockup-primary.svg": {
+    "file": "assets/AddisonHere-lockup-primary-7ae0ce4e.svg",
+    "src": "resources/images/logos/original/AddisonHere-lockup-primary.svg"
+  },
+  "resources/images/logos/original/AddisonHere-lockup-reversed-black.png": {
+    "file": "assets/AddisonHere-lockup-reversed-black-c73b8705.png",
+    "src": "resources/images/logos/original/AddisonHere-lockup-reversed-black.png"
+  },
+  "resources/images/logos/original/AddisonHere-lockup-reversed-black.svg": {
+    "file": "assets/AddisonHere-lockup-reversed-black-17806531.svg",
+    "src": "resources/images/logos/original/AddisonHere-lockup-reversed-black.svg"
+  },
+  "resources/images/logos/original/AddisonHere-lockup-reversed-green.png": {
+    "file": "assets/AddisonHere-lockup-reversed-green-417ea100.png",
+    "src": "resources/images/logos/original/AddisonHere-lockup-reversed-green.png"
+  },
+  "resources/images/logos/original/AddisonHere-lockup-reversed-green.svg": {
+    "file": "assets/AddisonHere-lockup-reversed-green-5eb59380.svg",
+    "src": "resources/images/logos/original/AddisonHere-lockup-reversed-green.svg"
+  },
+  "resources/images/logos/original/AddisonHere-lockup-white.png": {
+    "file": "assets/AddisonHere-lockup-white-d7dff4fb.png",
+    "src": "resources/images/logos/original/AddisonHere-lockup-white.png"
+  },
+  "resources/images/logos/original/AddisonHere-lockup-white.svg": {
+    "file": "assets/AddisonHere-lockup-white-4cf8dc27.svg",
+    "src": "resources/images/logos/original/AddisonHere-lockup-white.svg"
+  },
+  "resources/images/logos/original/AddisonHere-symbol-green.png": {
+    "file": "assets/AddisonHere-symbol-green-f7d4aa5b.png",
+    "src": "resources/images/logos/original/AddisonHere-symbol-green.png"
+  },
+  "resources/images/logos/original/AddisonHere-symbol-green.svg": {
+    "file": "assets/AddisonHere-symbol-green-d0b19eb5.svg",
+    "src": "resources/images/logos/original/AddisonHere-symbol-green.svg"
+  },
+  "resources/images/logos/original/AddisonHere-symbol-white.png": {
+    "file": "assets/AddisonHere-symbol-white-d49802a9.png",
+    "src": "resources/images/logos/original/AddisonHere-symbol-white.png"
+  },
+  "resources/images/logos/original/AddisonHere-symbol-white.svg": {
+    "file": "assets/AddisonHere-symbol-white-32756337.svg",
+    "src": "resources/images/logos/original/AddisonHere-symbol-white.svg"
+  },
+  "resources/scripts/app.js": {
+    "file": "assets/app-9537a858.js",
+    "isEntry": true,
+    "src": "resources/scripts/app.js"
+  },
+  "resources/scripts/dashboard.js": {
+    "file": "assets/dashboard-6e0eadfb.js",
+    "isEntry": true,
+    "src": "resources/scripts/dashboard.js"
+  },
+  "resources/styles/app.css": {
+    "file": "assets/filament-39c4551b.css",
+    "isEntry": true,
+    "src": "resources/styles/app.css"
+  },
+  "resources/styles/filament.css": {
+    "file": "assets/filament-39c4551b.css",
+    "isEntry": true,
+    "src": "resources/styles/app.css"
+  }
+}
