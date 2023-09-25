@@ -1,10 +1,15 @@
 @layer components {
 	.btn {
-		@apply mt-3 md:mt-12 py-2.5 px-4 text-white rounded-lg focus:outline-none inline-block;
+		@apply mt-3 md:mt-12 py-2.5 px-4 text-white rounded-lg focus:outline-none inline-block max-w-45/100;
 		font-size: 0.7rem;
-		min-width: 150px;
 		text-align: center;
 		text-transform: uppercase;
+	}
+
+	@media (min-width: 769px) {
+		.btn, [class*="btn-"] {
+			min-width: 150px;
+		}
 	}
 
 	.btn-white {
@@ -44,14 +49,17 @@
 	}
 	
 	.container {
-		@apply md:max-w-7xl mx-auto py-6 lg:py-14 max-w-full
+		@apply md:max-w-7xl mx-auto py-6 lg:py-14 max-w-full;
+		padding-left: 20px;
+		padding-right: 20px;
 	}
 
-	@media (max-width: 768px) {
-		.container {
-			padding-left: 20px;
-			padding-right: 20px;
-		}
+	input[data-te-select-input-ref] {
+		@apply h-14;
+	}
+
+	div[data-te-select-form-outline-ref] .right-3 {
+		top: 18px;
 	}
 }
 

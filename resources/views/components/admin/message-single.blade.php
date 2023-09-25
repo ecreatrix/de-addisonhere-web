@@ -5,13 +5,13 @@
 
 @if( $info != null )
     <div class="{{ App\Livewire\Dashboard\Messages::get_classes( $top_id, $info['message_id'] ) }}" wire:loading.class="updating">
-        <div class="message-processing"><div class="spinner-grow" role="status">
+        <div class="message-processing"><div class="spinner-gflex" role="status">
           <span class="visually-hidden">Loading...</span>
         </div></div>
 
         <div class="block">
             <div class="intro">
-                <div class="from row col-12 col-md-4 @if( in_array( 'archived', $info['tags'] ) ) collapsed @endif" data-bs-toggle="collapse" data-bs-target="#body-{{ $info['message_id'] }}" aria-expanded="true" aria-controls="body-{{ $info['message_id'] }}" wire:ignore.self>
+                <div class="from flex col-12 col-md-4 @if( in_array( 'archived', $info['tags'] ) ) collapsed @endif" data-bs-toggle="collapse" data-bs-target="#body-{{ $info['message_id'] }}" aria-expanded="true" aria-controls="body-{{ $info['message_id'] }}" wire:ignore.self>
                     <div class="sender-name">From: {{ $info['sender_name'] }}</div>
                     <div class="recipients">To: {{ $info['recipients_names'] }}</div>
                     <div class="date">{{ $info['date_time'] }}</div>
@@ -22,7 +22,7 @@
                 <div class="actions col dropdown">
                     <div class="options">
                         <div class="col" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-custom-class="custom-tooltip" data-bs-title="Reply to this message">
-                            <i class="fa-light fa-2x fa-flip-vertical fa-arrow-turn-down-left" data-bs-toggle="collapse" data-bs-target="#compose-message-reply" aria-expanded="true" aria-controls="compose-message-reply" wire:click="actions_set_parent( {{ $top_id }} )"></i>
+                            <i class="fa-light fa-2x fa-flip-vertical fa-arflex-turn-down-left" data-bs-toggle="collapse" data-bs-target="#compose-message-reply" aria-expanded="true" aria-controls="compose-message-reply" wire:click="actions_set_parent( {{ $top_id }} )"></i>
                         </div>
 
                         <div class="col Xdropdown-toggle" href="#actions-{{ $info['message_id'] }}" data-bs-toggle="dropdown" aria-expanded="false">

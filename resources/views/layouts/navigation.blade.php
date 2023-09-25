@@ -1,6 +1,6 @@
 <nav class="fixed top-0 w-full bg-white py-2 text-black md:py-2" data-te-navbar-ref><div class="container my-0 py-0 overflow-visible">
     <div class="relative flex w-full flex-wrap items-center justify-between max-w-7xl mx-auto overflow-visible">
-        <div class="ml-2 h-[40px] bg-red my-2 max-w-2/3">
+        <div class="h-[40px] bg-red my-2 max-w-2/3">
             <a class="text-xl text-black block h-full max-w-[300px]" href="{{ route('home') }}">
                 <x-logos.logo-horizontal-green-black class="block h-9 w-auto fill-current h-full w-full" />
             </a>
@@ -53,7 +53,7 @@
                             {{ __('Log In') }}
                         </x-nav-link>
 
-                        <x-nav-link class="text-green" Xhref="route('register')" Xactive="request()->routeIs('register')">
+                        <x-nav-link class="text-green" :href="route('register')" :active="request()->routeIs('register')">
                             {{ __('+ SIGN UP') }}
                         </x-nav-link>
                     @endauth

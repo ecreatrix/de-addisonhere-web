@@ -16,6 +16,9 @@ export default {
             fontFamily: {
                 sans: ['Montserrat', ...defaultTheme.fontFamily.sans],
             },
+            lineHeight: {
+                '14': '3.5rem',
+            },
             colors: {
                 current: 'currentColor',
                 green: '#8AC75A',
@@ -26,8 +29,15 @@ export default {
                 '1/2': '50%',
                 full: '100%',
             },
+            width: {
+                '1/3': '33%',
+                '45/100': '45%',
+                '1/2': '50%',
+                '2/3': '66%',
+            },
             maxWidth: {
                 '1/3': '33%',
+                '45/100': '45%',
                 '1/2': '50%',
                 '2/3': '66%',
             }

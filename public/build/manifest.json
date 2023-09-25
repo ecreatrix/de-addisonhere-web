@@ -1,4 +1,7 @@
 {
+  "_tw-elements.es.min-ebdfa8d9.js": {
+    "file": "assets/tw-elements.es.min-ebdfa8d9.js"
+  },
   "resources/images/content/couple-laptop-patio.jpg": {
     "file": "assets/couple-laptop-patio-c3975e23.jpg",
     "src": "resources/images/content/couple-laptop-patio.jpg"
@@ -172,23 +175,29 @@
     "src": "resources/images/logos/original/AddisonHere-symbol-white.svg"
   },
   "resources/scripts/app.js": {
-    "file": "assets/app-9537a858.js",
+    "file": "assets/app-2923473b.js",
+    "imports": [
+      "_tw-elements.es.min-ebdfa8d9.js"
+    ],
     "isEntry": true,
     "src": "resources/scripts/app.js"
   },
   "resources/scripts/dashboard.js": {
-    "file": "assets/dashboard-6e0eadfb.js",
+    "file": "assets/dashboard-0a340166.js",
+    "imports": [
+      "_tw-elements.es.min-ebdfa8d9.js"
+    ],
     "isEntry": true,
     "src": "resources/scripts/dashboard.js"
   },
   "resources/styles/app.css": {
-    "file": "assets/filament-39c4551b.css",
+    "file": "assets/app-0f38b255.css",
     "isEntry": true,
     "src": "resources/styles/app.css"
   },
-  "resources/styles/filament.css": {
-    "file": "assets/filament-39c4551b.css",
+  "resources/styles/dashboard.css": {
+    "file": "assets/dashboard-08a4d9ce.css",
     "isEntry": true,
-    "src": "resources/styles/app.css"
+    "src": "resources/styles/dashboard.css"
   }
 }

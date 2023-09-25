@@ -1,0 +1,36 @@
+@props([
+    'wrapperClass' => 'w-full',
+    'inputClass' => '',
+    'labelClass' => '',
+    'label' => false,
+    'type' => 'text',
+    'wireModel' => false,
+    'errors' => (object)[],
+    'placeholder' => false,
+])
+
+@php
+    $id = Str::random(9);
+
+    $inputClass = trim($inputClass . " w-full rounded-md h-14 border-0 bg-white peer block min-h-[auto] px-3 py-[0.32rem] outline-none transition-all duration-200 ease-linear focus:placeholder:opacity-100 peer-focus:text-primary data-[te-input-state-active]:placeholder:opacity-100 motion-reduce:transition-none focus:border-transparent focus:ring-0 [&:not([data-te-input-placeholder-active])]:placeholder:opacity-0" );
+
+    $labelClass = trim($labelClass . " pointer-events-none absolute left-3 top-0 mb-0 max-w-[90%] origin-[0_0] truncate leading-14 text-neutral-500 transition-all duration-200 ease-out peer-focus:-translate-y-[1.15rem] peer-focus:scale-[0.8] peer-focus:text-primary peer-data-[te-input-state-active]:-translate-y-[1.15rem] peer-data-[te-input-state-active]:scale-[0.8] motion-reduce:transition-none" );
+@endphp
+
+<div class="{{ $wrapperClass }}">
+    <div class="relative w-full" data-te-input-wrapper-init>
+        <input {{ $attributes }} id="{{ $id }}" type="{{ $type }}" class="{{ $inputClass }}" @if($placeholder) placeholder="{{ $placeholder }}" @endif @if($wireModel) wire:model.defer="{{ $wireModel }}" @endif />
+
+        @if($label)<label for="{{ $id }}" class="{{ $labelClass }}">{{ $label }}</label>@endif
+    </div>
+
+    @if(false && $errors)
+        <div class="invalid-feedback mb-4">
+            @if ( $errors->has($params['id']) )
+                {{ $errors->first($params['id']) }}
+            @elseif( $errors->has($params['actualname'] ) )
+                {{ $errors->first($params['actualname']) }}
+            @endif
+        </div>
+    @endif
+</div>

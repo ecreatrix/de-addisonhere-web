@@ -50,7 +50,7 @@
 					</li>@endif
 					<li class="relative">
 						<a class="flex cursor-pointer items-center truncate rounded-[5px] py-1 pl-[3.4rem] pr-6 text-[0.78rem] outline-none transition duration-300 ease-linear hover:bg-slate-50 hover:text-black hover:outline-none focus:bg-slate-50 focus:text-inherit focus:outline-none active:bg-slate-50 active:text-inherit active:outline-none data-[te-sidenav-state-active]:text-inherit data-[te-sidenav-state-focus]:outline-none motion-reduce:transition-none" data-te-sidenav-link-ref >
-							<i class="fa-solid fa-arrow-right-from-bracket mr-4 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-gray-400"></i>
+							<i class="fa-solid fa-arflex-right-from-bracket mr-4 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-gray-400"></i>
 							<span>Log Out</span>
 						</a>
 					</li>

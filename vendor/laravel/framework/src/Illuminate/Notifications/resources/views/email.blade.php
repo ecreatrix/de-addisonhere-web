@@ -19,10 +19,10 @@
 {{-- Action Button --}}
 @isset($actionText)
 <?php
-    $color = match ($level) {
-        'success', 'error' => $level,
-        default => 'primary',
-    };
+$color = match ( $level ) {
+    'success', 'error' => $level,
+    default            => 'primary',
+};
 ?>
 <x-mail::button :url="$actionUrl" :color="$color">
 {{ $actionText }}
@@ -48,7 +48,7 @@
 <x-slot:subcopy>
 @lang(
     "If you're having trouble clicking the \":actionText\" button, copy and paste the URL below\n".
-    'into your web browser:',
+    'into your web bflexser:',
     [
         'actionText' => $actionText,
     ]

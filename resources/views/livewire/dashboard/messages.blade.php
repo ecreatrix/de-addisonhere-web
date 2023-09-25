@@ -5,11 +5,11 @@
             <div class="ms-4 compose-button compose-message-button collapsed" data-bs-toggle="collapse" data-bs-target="#compose-message" aria-expanded="true" aria-controls="compose-message" wire:click="actions_set_parent( null )"><i class="fa-solid fa-pencil"></i></div>
         </div>
 
-        <div class="row">
+        <div class="flex">
             <div class="col-4 all-messages">
                 @foreach($all_messages as $info)
                     <div id="button-{{ $info['parent']['message_id'] }}" class="button collapsed" data-bs-toggle="collapse" data-bs-target="#detailed-{{ $info['parent']['message_id'] }}" aria-expanded="true" aria-controls="detailed-{{ $info['parent']['message_id']}}" wire:ignore.self><div class="{{ App\Livewire\Dashboard\Messages::get_classes( $info['parent']['parent_id'], $info['parent']['message_id'], true ) }}" wire:click="actions_read({{$info['parent']['message_id'] }}, {{ $info['parent']['message_id'] }}, true)">
-                        <div class="row intro">
+                        <div class="flex intro">
                             <div class="sender-name col">{{ $info['parent']['sender_name'] }}</div>
                             <div class="date col">{{ $info['parent']['date'] }}</div>
                         </div>

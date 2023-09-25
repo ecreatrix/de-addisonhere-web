@@ -12,7 +12,7 @@
 
     <input type="text" error_object="{{ $errors->__toString() }}" id="composeSubject-{{ $id }}" name="composeSubject" container_classes="col-12 required mt-4" label="Subject" wire:model.defer="composeSubject" />
 
-    <input type="textarea" error_object="{{ $errors->__toString() }}" id="composeBody-{{ $id }}" name="composeBody" container_classes="col-12 required mt-4" label="Message" wire:model.defer="composeBody" rows="4" />
+    <input type="textarea" error_object="{{ $errors->__toString() }}" id="composeBody-{{ $id }}" name="composeBody" container_classes="col-12 required mt-4" label="Message" wire:model.defer="composeBody" flexs="4" />
 
     <div class="mt-4">
         <button type="submit" class="btn btn-lg btn-outline-secondary">Send Message</button>

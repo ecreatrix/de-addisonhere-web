@@ -24,11 +24,12 @@ import {
 	initTE,
 	//  Ripple,
 	Dropdown,
+	Select,
 	//  Sidenav,
 } from "tw-elements";
 
 //initTE({ Ripple, Tab, Collapse, Sidenav, });
-initTE({ Input, Collapse, Dropdown });
+initTE({ Select, Input, Collapse, Dropdown });
 
 var navbarToggler = document.getElementById('navbarToggler');
 navbarToggler.addEventListener('click', function() {

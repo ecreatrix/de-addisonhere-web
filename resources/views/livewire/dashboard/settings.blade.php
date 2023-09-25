@@ -5,7 +5,7 @@
         <form wire:submit.prevent="settings" wire:loading.class="loading" enctype="multipart/form-data">
             @csrf
             <x-form.loading />
-            <div class="mt-4 mb-3 row">
+            <div class="mt-4 mb-3 flex">
                 <h6 class="col-3">Calendar</h6>
 
                 <div class="col-12 col-md-9">

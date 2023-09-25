@@ -17,7 +17,7 @@
     @if ( $__env->yieldContent( 'admin' ) )
         @vite(['resources/styles/dashboard.css', 'resources/scripts/dashboard.js'])
 
-        <link rel="shortcut icon" href="{{ Vite::asset('resources/images/favicon-admin.png', 'favicon-admin') }}">
+        <link rel="shortcut icon" href="{{ Vite::asset('resources/images/favicon-admin.png') }}">
 
         <script src="https://kit.fontawesome.com/5ef88b4d32.js" type="text/javascript"></script>
 
@@ -26,7 +26,7 @@
     @else
         @vite(['resources/styles/app.css', 'resources/scripts/app.js'])
 
-        <link rel="shortcut icon" href="{{ Vite::asset('resources/images/favicon.png', 'favicon') }}">
+        <link rel="shortcut icon" href="{{ Vite::asset('resources/images/favicon.png') }}">
     @endif
 
     <meta name="csrf_token" value="{{ csrf_token() }}"/>

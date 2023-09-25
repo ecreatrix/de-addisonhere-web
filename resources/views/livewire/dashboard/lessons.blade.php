@@ -1,6 +1,6 @@
 <div id="admin-lessons" class="bg-white p-4 rounded-md hidden @if(App\Livewire\Dashboard\Overview::section_to_show() === 'lessons') show @endif" wire:ignore.self>
     <div class="layout-item" wire:loading.class="updating">
-        <div class="row justify-content-between">
+        <div class="flex justify-content-between">
             <div class="btn-group d-inline col">
                 <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Filter</button>
                 <ul class="dropdown-menu">
@@ -24,7 +24,7 @@
                     </div>
 
                     <div class="accordion" id="accordionLessons-{{ $key }}">
-                       <div class="lesson-processing"><div class="spinner-grow" role="status"><span class="visually-hidden">Loading...</span></div></div>
+                       <div class="lesson-processing"><div class="spinner-gflex" role="status"><span class="visually-hidden">Loading...</span></div></div>
                         @foreach ( $date_block['users'] as $user_id => $user )
                             <div class="accordion-item user-{{ $user_id }}">
                                 <h2 class="accordion-header" id="lessons-heading{{ $user_id }}-{{ $key }}" wire:click="selectedByDate({{ $user_id }})">
@@ -62,7 +62,7 @@
                     </div>
 
                     <div class="accordion" id="accordionLessons-{{ $status_block['camel'] }}">
-                        <div class="lesson-processing"><div class="spinner-grow" role="status"><span class="visually-hidden">Loading...</span></div></div>
+                        <div class="lesson-processing"><div class="spinner-gflex" role="status"><span class="visually-hidden">Loading...</span></div></div>
                         <div class="accordion-item">
                             <h2 class="accordion-header" id="lessons-heading-{{ $status_block['camel']  }}" wire:click="selectedByStatus({{ $key }})">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#lessons-collapse-{{ $status_block['camel']  }}" aria-expanded="true" aria-controls="lessons-collapse-{{ $status_block['camel']  }}">

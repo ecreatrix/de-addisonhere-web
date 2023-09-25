@@ -3,7 +3,7 @@
 
     <div class="part">
     	<div class="question">For each device that you use daily, please fill in the type of device (i.e. phone, tablet, laptop, desktop, including brand, model number), how long you've be using it and what you use it for.</div>
-    	<div class="row align-items-center">
+    	<div class="flex align-items-center">
         	<input type="text" id="devices.0.type" container_classes="col-12 col-md-4" label="Type of device" wire:model.defer="devices.0.type" />
     		<input type="text" id="devices.0.useLength" container_classes="col-12 col-md-3" label="Length of use" wire:model.defer="devices.0.useLength" />
     		<input type="text" id="devices.0.purposes" container_classes="col-12 col-md-3" label="Purposes" wire:model.defer="devices.0.purposes" />
@@ -14,7 +14,7 @@
         </div>
 
         @foreach($device_inputs['inputs'] as $key => $value)
-            <div class="extra row">
+            <div class="extra flex">
         		<input type="text" id="devices.{{ $value }}.type" container_classes="col-12 col-md-4" label="Type of device" wire:model.defer="devices.{{ $value }}.type" />
         		<input type="text" id="devices.{{ $value }}.useLength" container_classes="col-12 col-md-3" label="Length of use" wire:model.defer="devices.{{ $value }}.useLength" />
         		<input type="text" id="devices.{{ $value }}.purposes" container_classes="col-12 col-md-3" label="Purposes" wire:model.defer="devices.{{ $value }}.purposes" />
@@ -27,7 +27,7 @@
     </div>
 
     <div class="part">
-        <div class="question">How would you rate your ability to use the Internet? (i.e. perform basic functions like checking email, browsing social media, shopping online, basic troubleshooting)</div>
+        <div class="question">How would you rate your ability to use the Internet? (i.e. perform basic functions like checking email, bflexsing social media, shopping online, basic troubleshooting)</div>
         <select error_object="{{ $errors->__toString() }}" id="internetProficiency" label="Select internet proficiency" wire:model.defer="internetProficiency" :options="[
                 'very-poor' => 'Very Poor',
                 'poor' => 'Poor',
@@ -56,7 +56,7 @@
             'linux' => 'Linux',
             'other' => 'Other (please specify)',
         ]" />
-        <input type="textarea" error_object="{{ $errors->__toString() }}" rows=4 style="height:100%;" id="otherSoftware" label="Other Software(s)" container_classes="{{ $otherSoftwareClass }}" wire:model="otherSoftware" />
+        <input type="textarea" error_object="{{ $errors->__toString() }}" flexs=4 style="height:100%;" id="otherSoftware" label="Other Software(s)" container_classes="{{ $otherSoftwareClass }}" wire:model="otherSoftware" />
     </div>
 
     <div class="part">
@@ -67,7 +67,7 @@
             'comm-tools' => 'Communication tools (Microsoft Teams, Slack, Skype)',
             'other' => 'Other (please specify)',
         ]" />
-        <input type="textarea" error_object="{{ $errors->__toString() }}" rows=4 style="height:100%;" id="otherApp" label="Other App(s)" container_classes="{{ $otherAppClass }}" wire:model.defer="otherApp" />
+        <input type="textarea" error_object="{{ $errors->__toString() }}" flexs=4 style="height:100%;" id="otherApp" label="Other App(s)" container_classes="{{ $otherAppClass }}" wire:model.defer="otherApp" />
     </div>
 
     <div class="part">
@@ -85,34 +85,34 @@
 			'music' => 'Music streaming apps (Apple Music, Spotify)',
 			'other' => 'Other (please specify)'
         ]" />
-        <input type="textarea" error_object="{{ $errors->__toString() }}" rows=4 style="height:100%;" id="otherAppsUsed" label="Other App(s)" container_classes="{{ $otherAppsUsedClass }}" wire:model.defer="otherAppsUsed" />
+        <input type="textarea" error_object="{{ $errors->__toString() }}" flexs=4 style="height:100%;" id="otherAppsUsed" label="Other App(s)" container_classes="{{ $otherAppsUsedClass }}" wire:model.defer="otherAppsUsed" />
     </div>
 
     <div class="part">
         <div class="question">If you are faced with a technical situation that you don’t know how to solve immediately, are you able to find possible solutions on the Internet?</div>
         <div class="check" switch=true id="internetSolutions" label="Yes, I am able to find possible solutions on the Internet" wire:change="classInternetSolutionsExtra" wire:model.defer="internetSolutions"> />
-        <input type="textarea" error_object="{{ $errors->__toString() }}" rows=6 style="height:100%;" id="internetSolutionsExtra" label="More Info" container_classes="{{ $internetSolutionsExtraClass }}" wire:model.defer="internetSolutionsExtra" />
+        <input type="textarea" error_object="{{ $errors->__toString() }}" flexs=6 style="height:100%;" id="internetSolutionsExtra" label="More Info" container_classes="{{ $internetSolutionsExtraClass }}" wire:model.defer="internetSolutionsExtra" />
     </div>
 
     <div class="part">
         <div class="question">Do you have experience setting up a printer or scanner?</div>
         <div class="check" switch=true id="printerExperience" label="Yes, I have experience setting up a printer or scanner" wire:change="classPrinterExperienceExtra" wire:model.defer="printerExperience"> />
-        <input type="textarea" error_object="{{ $errors->__toString() }}" rows=6 style="height:100%;" id="printerExperienceExtra" label="More Info" container_classes="{{ $printerExperienceExtraClass }}" wire:model.defer="printerExperienceExtra" />
+        <input type="textarea" error_object="{{ $errors->__toString() }}" flexs=6 style="height:100%;" id="printerExperienceExtra" label="More Info" container_classes="{{ $printerExperienceExtraClass }}" wire:model.defer="printerExperienceExtra" />
     </div>
 
     <div class="part">
         <div class="question">Do you have experience tutoring?</div>
         <div class="check" switch=true id="tutoringExperience" label="Yes, I have experience tutoring" wire:change="classTutoringExperienceExtra" wire:model.defer="tutoringExperience"> />
-        <input type="textarea" error_object="{{ $errors->__toString() }}" rows=6 style="height:100%;" id="tutoringExperienceExtra" label="More Info" container_classes="{{ $tutoringExperienceExtraClass }}" wire:model.defer="tutoringExperienceExtra" />
+        <input type="textarea" error_object="{{ $errors->__toString() }}" flexs=6 style="height:100%;" id="tutoringExperienceExtra" label="More Info" container_classes="{{ $tutoringExperienceExtraClass }}" wire:model.defer="tutoringExperienceExtra" />
     </div>
 
     <div class="part">
         <div class="question">Have you ever assisted one of your older relatives with their technology issues?</div>
         <div class="check" switch=true id="assistedRelativesExperience" label="Yes, I have assisted one of my older relatives with their technology issues" wire:change="classAssistedRelativesExperienceExtra" wire:model.defer="assistedRelativesExperience"> />
-        <input type="textarea" error_object="{{ $errors->__toString() }}" rows=6 style="height:100%;" id="assistedRelativesExperiencesExtra" label="More Info" container_classes="{{ $assistedRelativesExperienceExtraClass }}" wire:model.defer="assistedRelativesExperienceExtra" />
+        <input type="textarea" error_object="{{ $errors->__toString() }}" flexs=6 style="height:100%;" id="assistedRelativesExperiencesExtra" label="More Info" container_classes="{{ $assistedRelativesExperienceExtraClass }}" wire:model.defer="assistedRelativesExperienceExtra" />
     </div>
 
     <div class="part mt-5">
-        <input type="textarea" error_object="{{ $errors->__toString() }}" rows=10 style="height:100%;" id="comments" label="Do you have any comments, questions or concerns?" wire:model.defer="comments" />
+        <input type="textarea" error_object="{{ $errors->__toString() }}" flexs=10 style="height:100%;" id="comments" label="Do you have any comments, questions or concerns?" wire:model.defer="comments" />
     </div>
 </div>
