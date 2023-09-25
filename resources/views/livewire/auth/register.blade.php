@@ -22,7 +22,7 @@
             </div>
 
             <div class="justify-between mb-6 flex md:-mx-3">
-                <x-form.select-province wrapperClass="md:w-45/100 md:mx-3" :errors="$errors" />
+                <x-form.select provinces="true" wrapperClass="md:w-45/100 md:mx-3" label="Select your province" :errors="$errors" />
                 <x-form.input wrapperClass="w-full md:w-45/100 md:mx-3" :errors="$errors" id="postalCode" label="Postal Code" wire-model="postalCode" />
             </div>
 

@@ -2,6 +2,7 @@ import 'tw-elements/dist/js/tw-elements.es.min.js'
 
 // Initialization for ES Users
 import {
+	Tab,
 	Select,
   	Collapse,
   	initTE,
@@ -10,4 +11,4 @@ import {
 	Sidenav,
 } from "tw-elements";
 
-initTE({ Sidenav, Datepicker, Input, Select, Collapse });
+initTE({ Tab, Sidenav, Datepicker, Input, Select, Collapse });

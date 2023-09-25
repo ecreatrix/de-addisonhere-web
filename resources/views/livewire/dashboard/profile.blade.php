@@ -1,5 +1,4 @@
-<div id="admin-profile" class="bg-white p-4 rounded-md hidden @if(App\Livewire\Dashboard\Overview::section_to_show() === 'profile') show @endif" wire:ignore.self>
-
+<div id="admin-profile" class="bg-white p-4 rounded-md hidden">
     <div class="layout-item">
         <h4 class="pb-4">Profile</h4>
 

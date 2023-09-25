@@ -1,4 +1,4 @@
-<div id="admin-lessons" class="bg-white p-4 rounded-md hidden @if(App\Livewire\Dashboard\Overview::section_to_show() === 'lessons') show @endif" wire:ignore.self>
+<div id="admin-lessons" class="bg-white p-4 rounded-md hidden @if(App\Livewire\Dashboard\Sidebar::checkActiveSection('lessons')) show @endif">
     <div class="layout-item" wire:loading.class="updating">
         <div class="flex justify-content-between">
             <div class="btn-group d-inline col">

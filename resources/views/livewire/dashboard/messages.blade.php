@@ -1,4 +1,4 @@
-<div id="admin-messages" class="bg-white p-4 rounded-md hidden @if(App\Livewire\Dashboard\Overview::section_to_show() === 'messages') show @endif" wire:ignore.self>
+<div id="admin-messages" class="bg-white p-4 rounded-md hidden @if(App\Livewire\Dashboard\Sidebar::checkActiveSection('messages')) show @endif">
     <div class="layout-item">
         <div class="mb-4 heading">
             <h4 class="pb-4">Messages</h4>

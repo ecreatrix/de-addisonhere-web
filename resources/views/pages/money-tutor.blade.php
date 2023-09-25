@@ -11,7 +11,7 @@
             <div class="col-6">
                 <p>Thank you for your interest in becoming an AddisonHere Technology Tutor. Once you have a Tutor account, you will be able to fill out an assessment so we can get to know you better and gauge your technical skillset.</p>
 
-                <div class="btns">
+                <div class="btn-group w-full">
                     <a class="btn-outline-pink" href="{{route('register')}}">Sign Up</a>
                     <a class="btn-outline-blue" href="{{route('admin/login')}}">Login</a>
                 </div>

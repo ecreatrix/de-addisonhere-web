@@ -1,4 +1,4 @@
-<div id="admin-settings" class="bg-white p-4 rounded-md hidden @if(App\Livewire\Dashboard\Overview::section_to_show() === 'settings') show @endif">
+<div id="admin-settings" class="bg-white p-4 rounded-md @if(App\Livewire\Dashboard\Sidebar::checkActiveSection('settings')) show @else hidden @endif">
     <div class="layout-item">
         <h4 class="pb-4">Settings</h4>
 
@@ -9,16 +9,16 @@
                 <h6 class="col-3">Calendar</h6>
 
                 <div class="col-12 col-md-9">
-                        <select error_object="{{ $errors->__toString() }}" container_classes="col-12 col-md-6" id="weekStart" label="Start of Week" wire:model.defer="weekStart" :options="[
-                        'MONDAY' => 'Monday',
-                        'TUESDAY' => 'Tuesday',
-                        'WEDNESDAY' => 'Wednesday',
-                        'THURSDAY' => 'Thursday',
-                        'FRIDAY' => 'Friday',
-                        'SATURDAY' => 'Saturday',
-                        'SUNDAY' => 'Sunday',
-                        ]">
-                    </select>
+                    <x-form.select provinces="true" wrapperClass="md:w-45/100 md:mx-3" :errors="$errors" :options="[
+                        'Monday' => 'Monday',
+                        'Tuesday' => 'Tuesday',
+                        'Wednesday' => 'Wednesday',
+                        'Thursday' => 'Thursday',
+                        'Friday' => 'Friday',
+                        'Saturday' => 'Saturday',
+                        'Sunday' => 'Sunday',
+                        ]"
+                    />
                 </div>
             </div>
             <div class="d-grid">
@@ -26,6 +26,6 @@
             </div>
         </form>
         <x-form.alert tag="h6" alert="dashboard-alert-settings" />
-        <x-form.message tag="h6" message="dashboard-message-settings" />
+        <x-form.message tag="h6" message="dashboard-settings-message" />
     </div>
 </div>

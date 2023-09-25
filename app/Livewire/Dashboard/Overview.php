@@ -29,29 +29,6 @@ class Overview extends Component
         }
     }
 
-    public static function section_to_show()
-    {
-        //clock( session()->all() );
-        if ( session()->has( 'dashboard-updated-profile' ) || session()->has( 'dashboard-message-profile' ) || session()->has( 'dashboard-alert-profile' ) ||
-            session()->has( 'dashboard-updated-password' ) || session()->has( 'dashboard-message-password' ) || session()->has( 'dashboard-alert-password' ) ) {
-            return 'profile';
-        } else if ( session()->has( 'dashboard-updated-settings' ) || session()->has( 'dashboard-message-settings' ) || session()->has( 'dashboard-alert-settings' ) ) {
-            return 'settings';
-        } else if ( session()->has( 'dashboard-updated-lessons' ) || session()->has( 'dashboard-message-lessons' ) || session()->has( 'dashboard-alert-lessons' ) ) {
-            return 'lessons';
-        } else if ( session()->has( 'dashboard-updated-messages' ) || session()->has( 'dashboard-message-messages' ) || session()->has( 'dashboard-alert-messages' ) ) {
-            return 'messages';
-        } else if ( session()->has( 'assessment-updated' ) || session()->has( 'assessment-message' ) || session()->has( 'assessment-alert' ) || session()->has( 'dashboard-updated-assessment' ) || session()->has( 'dashboard-message-assessment' ) || session()->has( 'dashboard-alert-assessment' ) ) {
-            return 'assessment';
-        } else if ( session()->has( 'message-calendar' ) || session()->has( 'alert-calendar' ) || session()->has( 'dashboard-updated-calendar' ) || session()->has( 'dashboard-message-calendar' ) || session()->has( 'dashboard-alert-calendar' ) ) {
-            //else if ( session()->has( 'dashboard-updated-calendar' ) || session()->has( 'dashboard-message-calendar' ) || session()->has( 'dashboard-alert-calendar' ) ) {
-            return 'calendar';
-        } else {
-            //return 'lessons';
-            return 'overview';
-        }
-    }
-
     public function tutor_menu_items()
     {
         return [

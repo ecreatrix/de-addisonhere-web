@@ -1,4 +1,4 @@
-<div class="profile section">
+<div class="profile section hidden">
     <h4 class="section-heading">Profile</h4>
     <div class="part flex">
         <input type="text" error_object="{{ $errors->__toString() }}" container_classes="col-6 required" id="firstName" label="First Name" wire:model.defer="firstName" />

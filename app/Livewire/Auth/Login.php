@@ -31,7 +31,6 @@ class Login extends Component
 
     public function store( Request $request )
     {
-        clock( $request );
         $credentials = $this->validate( [
             'username' => 'required',
             'password' => 'required',

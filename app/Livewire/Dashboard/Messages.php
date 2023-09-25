@@ -29,7 +29,7 @@ class Messages extends Component
 
         //clock( 'chain: ' . $this->active_chain . ', activate: ' . $this->active_message );
 
-        //return session()->flash( 'dashboard-updated-messages', true );
+        //return session()->flash( 'dashboard-messages-updated', true );
     }
 
     public function actions_delete( $id )
@@ -198,7 +198,7 @@ class Messages extends Component
         $meta = $message->metas( $this->user );
         $tags = $message->tags()->pluck( 'name' )->all();
 
-        $classes = ['single', 'message-' . $message_id];
+        $classes = ['single', 'dashboard-message-' . $message_id];
 
         $classes[] = $parent ? 'has-parent parent-' . $parent->id : 'no-parent';
 

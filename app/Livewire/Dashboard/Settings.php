@@ -52,6 +52,6 @@ class Settings extends Component
             return session()->flash( 'dashboard-alert-settings', 'Settings update unsuccessful, please get in touch for help' );
         }
 
-        return session()->flash( 'dashboard-message-settings', 'Settings updated' );
+        return session()->flash( 'dashboard-settings-message', 'Settings updated' );
     }
 }

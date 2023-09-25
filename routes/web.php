@@ -79,7 +79,11 @@ Route::middleware( 'web' )->group( function () {
     } )->name( 'register' );
 
     Route::get( 'login', function () {
-        return view( 'auth/login' );
+        if ( Auth::check() ) {
+            return view( 'pages/dashboard' );
+        } else {
+            return view( 'auth/login' );
+        }
     } )->name( 'login' );
 
     Route::get( 'forgot-password', function () {

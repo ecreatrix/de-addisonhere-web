@@ -2,13 +2,14 @@
 	.btn {
 		@apply mt-3 md:mt-12 py-2.5 px-4 text-white rounded-lg focus:outline-none inline-block max-w-45/100;
 		font-size: 0.7rem;
+		min-width: 150px;
 		text-align: center;
 		text-transform: uppercase;
 	}
 
-	@media (min-width: 769px) {
-		.btn, [class*="btn-"] {
-			min-width: 150px;
+	@media (max-width: 640px) {
+		.btn {
+			@apply max-w-full w-full;
 		}
 	}
 

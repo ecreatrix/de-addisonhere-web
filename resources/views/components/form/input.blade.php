@@ -4,6 +4,7 @@
     'labelClass' => '',
     'label' => false,
     'type' => 'text',
+    'value' => false,
     'wireModel' => false,
     'errors' => (object)[],
     'placeholder' => false,
@@ -19,9 +20,9 @@
 
 <div class="{{ $wrapperClass }}">
     <div class="relative w-full" data-te-input-wrapper-init>
-        <input {{ $attributes }} id="{{ $id }}" type="{{ $type }}" class="{{ $inputClass }}" @if($placeholder) placeholder="{{ $placeholder }}" @endif @if($wireModel) wire:model.defer="{{ $wireModel }}" @endif />
+        <input {{ $attributes }} id="{{ $id }}" type="{{ $type }}" class="{{ $inputClass }}" @if($placeholder) placeholder="{{ $placeholder }}" @endif @if($wireModel) wire:model.defer="{{ $wireModel }}" @endif @if($value) value="{{ $value }}" @endif/>
 
-        @if($label)<label for="{{ $id }}" class="{{ $labelClass }}">{{ $label }}</label>@endif
+        @if($label && $label != 'false')<label for="{{ $id }}" class="{{ $labelClass }}">{{ $label }}</label>@endif
     </div>
 
     @if(false && $errors)

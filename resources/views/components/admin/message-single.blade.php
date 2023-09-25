@@ -22,7 +22,7 @@
                 <div class="actions col dropdown">
                     <div class="options">
                         <div class="col" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-custom-class="custom-tooltip" data-bs-title="Reply to this message">
-                            <i class="fa-light fa-2x fa-flip-vertical fa-arflex-turn-down-left" data-bs-toggle="collapse" data-bs-target="#compose-message-reply" aria-expanded="true" aria-controls="compose-message-reply" wire:click="actions_set_parent( {{ $top_id }} )"></i>
+                            <i class="fa-light fa-2x fa-flip-vertical fa-arrow-right-from-bracket" data-bs-toggle="collapse" data-bs-target="#compose-message-reply" aria-expanded="true" aria-controls="compose-message-reply" wire:click="actions_set_parent( {{ $top_id }} )"></i>
                         </div>
 
                         <div class="col Xdropdown-toggle" href="#actions-{{ $info['message_id'] }}" data-bs-toggle="dropdown" aria-expanded="false">

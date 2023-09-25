@@ -1,9 +1,9 @@
-<div class="technical section">
+<div class="technical section hidden">
     <h4 class="section-heading">Technical Questions</h4>
 
     <div class="part">
     	<div class="question">For each device that you use daily, please fill in the type of device (i.e. phone, tablet, laptop, desktop, including brand, model number), how long you've be using it and what you use it for.</div>
-    	<div class="flex align-items-center">
+    	<div class="flex items-center">
         	<input type="text" id="devices.0.type" container_classes="col-12 col-md-4" label="Type of device" wire:model.defer="devices.0.type" />
     		<input type="text" id="devices.0.useLength" container_classes="col-12 col-md-3" label="Length of use" wire:model.defer="devices.0.useLength" />
     		<input type="text" id="devices.0.purposes" container_classes="col-12 col-md-3" label="Purposes" wire:model.defer="devices.0.purposes" />

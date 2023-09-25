@@ -35,12 +35,11 @@
 
     @livewireStyles
 </head>
-<body class="font-sans text-black antialiased leading-5 selection:bg-green selection:text-white mt-[72px] min-h-screen flex flex-col @yield('page-class' ) @yield('slug', \Illuminate\Support\Str::slug( $__env->yieldContent( 'title' ) ) )@if( $__env->yieldContent( 'admin' ) ) admin @endif">
-    <div class="md:flex flex-col justify-between bg-center">
+<body class="font-sans text-black antialiased leading-5 selection:bg-green selection:text-white @if ( ! $__env->yieldContent( 'admin' ) ) mt-[72px] @endif min-h-screen flex flex-col @yield('page-class' ) @yield('slug', \Illuminate\Support\Str::slug( $__env->yieldContent( 'title' ) ) )@if( $__env->yieldContent( 'admin' ) ) admin @endif">
+    <div class="md:flex flex-col justify-between bg-center min-h-screen">
         @if ( ! $__env->yieldContent( 'admin' ) )
             @include('layouts.navigation')
         @endif
-
 
         <!-- Page Content -->
         <main class="mb-auto mb-auto">
@@ -55,7 +54,9 @@
             @yield('content')
         </main>
 
-        @include('layouts.footer')
+        @if ( ! $__env->yieldContent( 'admin' ) )
+            @include('layouts.footer')
+        @endif
     </div>
 
     @livewireScripts
