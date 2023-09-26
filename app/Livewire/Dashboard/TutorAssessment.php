@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Livewire;
+namespace App\Livewire\Dashboard;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -258,7 +258,7 @@ class TutorAssessment extends Component
             session()->flash( 'assessment-alert', 'Submission unsuccessful, look for errors in the form above.' );
         }
 
-        return view( 'livewire.tutor-assessment' );
+        return view( 'livewire.dashboard.tutor-assessment' );
     }
 
     public function set_default_message()

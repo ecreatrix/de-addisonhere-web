@@ -4,5 +4,5 @@
 ])
 
 @if(session()->has($alert))
-    <{{ $tag }} class="alert alert-blue mt-4">{!! session($alert) !!}</{{ $tag }}>
+    <{{ $tag }} class="alert text-pink mt-4">{!! session($alert) !!}</{{ $tag }}>
 @endif

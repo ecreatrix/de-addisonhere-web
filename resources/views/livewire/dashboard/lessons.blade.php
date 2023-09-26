@@ -1,4 +1,4 @@
-<div id="admin-lessons" class="bg-white p-4 rounded-md hidden @if(App\Livewire\Dashboard\Sidebar::checkActiveSection('lessons')) show @endif">
+<div id="admin-lessons" class="bg-white p-4 rounded-md hidden opacity-100 transition-opacity duration-150 ease-linear data-[te-tab-active]:block" @if(App\Livewire\Dashboard\Sidebar::checkActiveSection('lessons')) data-te-tab-active @endif role="tabpanel" aria-labelledby="admin-lessons-tab">
     <div class="layout-item" wire:loading.class="updating">
         <div class="flex justify-content-between">
             <div class="btn-group d-inline col">

@@ -25,7 +25,7 @@
             //clock($option)
         @endphp
 
-        <div class="mb-[0.125rem] block min-h-[1.5rem] pl-[1.5rem]">
+        <div class="mb-[0.125rem] block min-h-[1.5rem] pl-[1.5rem]" wire:ignore>
             <input class="{{ $inputClass }}" type="checkbox" value="" id="checkbox_{{ $key }}_{{ $id }}" />
             <label class="{{ $labelClass }}" for="checkbox_{{ $key }}_{{ $id }}">
                 {{ $option }}
@@ -35,7 +35,7 @@
     @endforeach @endif
 
     @if(false && $errors)
-        <div class="invalid-feedback mb-4">
+        <div class="invalid-feedback mt-2 text-pink">
             @if ( $errors->has($params['id']) )
                 {{ $errors->first($params['id']) }}
             @elseif( $errors->has($params['actualname'] ) )

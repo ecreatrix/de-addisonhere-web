@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Dashboard;
 
+use App\Helpers\Misc;
+use App\Livewire\Dashboard\Sidebar;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
@@ -14,6 +16,12 @@ class Settings extends Component
     protected $messages = [
         'weekStart.required' => 'Please select a day.',
     ];
+
+    public function clearSuccessMessage()
+    {
+        Sidebar::setSection( 'settings' );
+        session()->forget( 'dashboard-message-settings' );
+    }
 
     public function mount()
     {
@@ -28,6 +36,7 @@ class Settings extends Component
 
     public function settings()
     {
+        Sidebar::setSection( 'settings' );
         $user      = Auth::user();
         $validator = Validator::make( [
             'weekStart' => $this->weekStart,

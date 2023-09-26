@@ -11,4 +11,13 @@ import {
 	Sidenav,
 } from "tw-elements";
 
-initTE({ Tab, Sidenav, Datepicker, Input, Select, Collapse });
+document.addEventListener('livewire:init', () => {
+    // Runs after Livewire is loaded but before it's initialized
+    initTE({ Tab, Sidenav, Datepicker, Input, Select, Collapse });
+})
+
+
+document.addEventListener('livewire:update', function () {
+	console.log('update ')
+	initTE({ Tab, Sidenav, Datepicker, Input, Select, Collapse });
+});

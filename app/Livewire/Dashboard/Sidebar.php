@@ -8,7 +8,8 @@ class Sidebar extends Component
 {
     public static function checkActiveSection( $section )
     {
-        clock( $section );
+        //clock( $section );
+        //clock( session()->get( 'dashboard-active' ) == $section );
         return session()->get( 'dashboard-active' ) == $section;
 
         if (
@@ -33,13 +34,17 @@ class Sidebar extends Component
         }
     }
 
+    public function mount()
+    {
+    }
+
     public function render()
     {
         //clock( session()->get( 'dashboard-active' ) );
         return view( 'livewire.dashboard.sidebar' );
     }
 
-    public function setSection( $active = 'overview' )
+    public static function setSection( $active = 'overview' )
     {
         //clock( $active );
         session()->flash( 'dashboard-active', $active );

@@ -1,4 +1,4 @@
-<div id="admin-messages" class="bg-white p-4 rounded-md hidden @if(App\Livewire\Dashboard\Sidebar::checkActiveSection('messages')) show @endif">
+<div id="admin-messages" class="bg-white p-4 rounded-md hidden opacity-100 transition-opacity duration-150 ease-linear data-[te-tab-active]:block" @if(App\Livewire\Dashboard\Sidebar::checkActiveSection('messages')) data-te-tab-active @endif role="tabpanel" aria-labelledby="admin-messages-tab">
     <div class="layout-item">
         <div class="mb-4 heading">
             <h4 class="pb-4">Messages</h4>

@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Dashboard;
 
+use App\Helpers\Misc;
+use App\Livewire\Dashboard\Sidebar;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules as Rules;
@@ -10,32 +12,20 @@ use Livewire\Component;
 
 class Profile extends Component
 {
-    public $firstName, $lastName, $phone, $email, $address, $city, $province, $postalCode, $currentPassword, $newPassword, $confirmPassword;
+    public $firstName, $lastName, $phone, $email, $address, $city, $province, $postalCode;
 
-    protected $messages = [
-        'firstName.required'       => 'Please enter your first name.',
-        'lastName.required'        => 'Please enter your last name.',
+    public function clearSuccessMessage()
+    {
+        Sidebar::setSection( 'profile' );
+        session()->forget( 'dashboard-message-profile' );
+    }
 
-        'email.required'           => 'Please enter your email.',
-        'email.unique'             => 'This email is in use.',
+    public function formatPhoneNumber()
+    {
+        Sidebar::setSection( 'profile' );
 
-        'phone.required'           => 'Please enter your phone number.',
-        'phone.digits'             => 'Please enter a valid phone number.',
-
-        'address.required'         => 'Please enter your street address.',
-        'city.required'            => 'Please enter your city/town.',
-        'province.required'        => 'Please enter your province.',
-        'postalCode.required'      => 'Please enter your postal code.',
-
-        'currentPassword.required' => 'Please enter a password.',
-        'newPassword.required'     => 'Please enter a password.',
-        'confirmPassword.required' => 'Please confirm your password.',
-        'confirmPassword.same'     => 'Your new password and the password confirmation fields must match.',
-    ];
-
-    protected $rules = [
-        'firstName' => 'required',
-    ];
+        $this->phone = Misc::formatPhone( $this->phone );
+    }
 
     public function mount()
     {
@@ -43,7 +33,7 @@ class Profile extends Component
         $this->firstName = $user->firstName;
         $this->lastName  = $user->lastName;
 
-        $this->phone = $user->phone;
+        $this->phone = Misc::formatPhone( $user->phone );
         $this->email = $user->email;
 
         $this->address    = $user->address;
@@ -52,75 +42,53 @@ class Profile extends Component
         $this->postalCode = $user->postalCode;
     }
 
-    public function password()
-    {
-        $user = Auth::user();
-
-        $validator = Validator::make( [
-            'currentPassword' => $this->currentPassword,
-            'newPassword'     => $this->newPassword,
-            'confirmPassword' => $this->confirmPassword,
-        ], [
-            'currentPassword' => ['required', function ( $attribute, $value, $fail ) use ( $user ) {
-                if (  ! \Hash::check( $value, $user->password ) ) {
-                    return $fail( __( 'The current password is incorrect.' ) );
-                }
-            }],
-            'newPassword'     => ['required', Rules\Password::defaults()],
-            'confirmPassword' => 'required|same:newPassword',
-        ] );
-        if ( $validator->fails() ) {
-            session()->flash( 'dashboard-alert-password', 'Please fix above errors and try again' );
-            throw new ValidationException( $validator );
-        }
-        $this->resetErrorBag();
-
-        $data = $validator->validate();
-
-        $user->password = \Hash::make( $data['newPassword'] );
-
-        $saved = $user->save();
-
-        if (  ! $saved ) {
-            // TODO send automatic email to admin with errors
-            return session()->flash( 'dashboard-alert-password', 'Password update unsuccessful, please get in touch for help' );
-        }
-
-        return session()->flash( 'dashboard-message-password', 'Password updated' );
-    }
-
     public function profile()
     {
-        $user        = Auth::user();
-        $credentials = $this->validate();
-        clock( $credentials );
-        return;
+        Sidebar::setSection( 'profile' );
+
+        $user = Auth::user();
+
         $validator = Validator::make( [
             'firstName'  => $this->firstName,
             'lastName'   => $this->lastName,
 
-            'phone'      => $this->phone,
+            'phone'      => Misc::formatPhone( $this->phone, false ),
             'email'      => $this->email,
 
             'address'    => $this->address,
             'city'       => $this->city,
-            'province'   => $this->province,
+            'province'   => Misc::provinceValue( $this->province ),
             'postalCode' => $this->postalCode,
         ], [
             'firstName'  => 'required|string',
             'lastName'   => 'required|string',
 
-            'phone'      => 'required|digits_between:10,11',
+            'phone'      => 'required|digits:10',
             'email'      => 'required|email|unique:users,email,' . $user->id . ',id',
 
             'address'    => 'required',
             'city'       => 'required',
             'province'   => 'required',
             'postalCode' => 'required',
-        ] );
+        ], [
+            'required' => [
+                'firstName'  => 'Please enter your first name.',
+                'lastName'   => 'Please enter your last name.',
+                'email'      => 'Please enter your email.',
+                'phone'      => 'Please enter your phone number.',
+                'address'    => 'Please enter your street address.',
+                'city'       => 'Please enter your city/town.',
+                'province'   => 'Please enter your province.',
+                'postalCode' => 'Please enter your postal code.',
+            ], 'unique' => [
+                'email' => 'This email is in use.',
+            ], 'digits' => [
+                'phone' => 'Please enter a valid phone number.',
+            ],
 
-        clock( $validator->errors() );
-        clock( $this->messages );
+        ] );
+        clock( $validator );
+
         if ( $validator->fails() ) {
             session()->flash( 'dashboard-alert-profile', 'Please fix above errors and try again.' );
             throw new ValidationException( $validator );
@@ -142,17 +110,21 @@ class Profile extends Component
             'province'   => $data['province'],
             'postalCode' => $data['postalCode'],
         ];
+        //clock( $user_info );
 
-        $user->firstName  = $user_info['firstName'];
-        $user->lastName   = $user_info['lastName'];
-        $user->phone      = $user_info['phone'];
-        $user->email      = $user_info['email'];
-        $user->address    = $user_info['address'];
-        $user->city       = $user_info['city'];
-        $user->province   = $user_info['province'];
-        $user->postalCode = $user_info['postalCode'];
+        $user->firstName  = $data['firstName'];
+        $user->lastName   = $data['lastName'];
+        $user->phone      = $data['phone'];
+        $user->email      = $data['email'];
+        $user->address    = $data['address'];
+        $user->city       = $data['city'];
+        $user->province   = $data['province'];
+        $user->postalCode = $data['postalCode'];
+        //clock( $user );
 
         $saved = $user->save();
+
+        //clock( $saved );
 
         if (  ! $saved ) {
             // TODO send automatic email to admin with errors
