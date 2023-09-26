@@ -1,1 +1,0 @@
-import{G as t,V as o,Z as a,D as l}from"./tw-elements.es.min-ebdfa8d9.js";t({Input:o,Collapse:a,Dropdown:l});var n=document.getElementById("navbarToggler");n.addEventListener("click",function(){var e=!n.hasAttribute("data-te-collapse-collapsed");console.log(e),e?document.documentElement.classList.add("menu-open"):document.documentElement.classList.remove("menu-open")});

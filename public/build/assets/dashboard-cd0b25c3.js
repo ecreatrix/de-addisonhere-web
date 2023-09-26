@@ -1,0 +1,1 @@
+import{G as e,P as a,g as t,$ as i,V as n,h as s,Z as d}from"./tw-elements.es.min-42ad218e.js";document.addEventListener("livewire:init",()=>{e({Tab:a,Sidenav:t,Datepicker:i,Input:n,Select:s,Collapse:d})});document.addEventListener("livewire:update",function(){console.log("update "),e({Tab:a,Sidenav:t,Datepicker:i,Input:n,Select:s,Collapse:d})});
