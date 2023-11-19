@@ -4,6 +4,9 @@ namespace App\Livewire\Dashboard;
 
 use App\Helpers\Misc;
 use App\Livewire\Dashboard\Sidebar;
+use App\Models\Tutor;
+use App\Models\User;
+use App\Models\UserMeta;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
@@ -25,8 +28,10 @@ class Settings extends Component
 
     public function mount()
     {
-        $user            = Auth::user();
-        $this->weekStart = $user->opt_calendar_start;
+        $user  = Auth::user();
+        $metas = UserMeta::where( 'user_id', $user->id )->get()->keyBy( 'key' )->all();
+
+        $this->weekStart = array_key_exists( 'weekStart', $metas ) ? $metas['weekStart']->value : false;
     }
 
     public function render()
@@ -52,9 +57,9 @@ class Settings extends Component
 
         $data = $validator->validate();
 
-        $user->opt_calendar_start = $data['weekStart'];
+        $params = ['user_id' => $user->id];
 
-        $saved = $user->save();
+        $saved = UserMeta::updateOrCreate( array_merge( $params, ['key' => 'weekStart'] ), ['key' => 'weekStart', 'value' => $this->weekStart] );
 
         if (  ! $saved ) {
             // TODO send automatic email to admin with errors

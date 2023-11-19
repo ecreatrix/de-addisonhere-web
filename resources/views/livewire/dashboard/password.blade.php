@@ -7,13 +7,13 @@
             <x-form.loading />
 
             <div class="justify-between items-start mb-6 flex md:-mx-3">
-                <x-form.input type="password" wrapperClass="w-full md:mx-3" :errors="$errors" id="currentPassword" label="Current Password" wire-model="currentPassword" value="{{$currentPassword}}" autocomplete="off" />
+                <x-form.password type="password" wrapperClass="w-full md:mx-3" :errors="$errors" id="currentPassword" label="Current Password" wire-model="currentPassword" value="{{$currentPassword}}" autocomplete="off" showPassword="{{$showPassword}}" />
             </div>
 
             <div class="justify-between items-start mb-6 flex md:-mx-3">
-                <x-form.input type="password" wrapperClass="w-full md:w-45/100 md:mx-3" :errors="$errors" id="newPassword" label="New Password" wire-model="newPassword" value="{{ $newPassword }}" autocomplete="off" />
+                <x-form.password wireModelDefer=false type="password" wrapperClass="w-full md:w-45/100 md:mx-3" :errors="$errors" id="newPassword" label="New Password" wire-model="newPassword" value="{{ $newPassword }}" autocomplete="off" showPassword="{{$showPassword}}" />
 
-                <x-form.input type="password" wrapperClass="w-full md:w-45/100 md:mx-3" :errors="$errors" id="confirmPassword" label="Confirm New Password" wire-model="confirmPassword" value="{{ $confirmPassword }}" autocomplete="off" />
+                <x-form.password type="password" wrapperClass="w-full md:w-45/100 md:mx-3" :errors="$errors" id="confirmPassword" label="Confirm New Password" wire-model="confirmPassword" value="{{ $confirmPassword }}" autocomplete="off" showPassword="{{$showPassword}}" />
             </div>
 
             <div class="d-grid">

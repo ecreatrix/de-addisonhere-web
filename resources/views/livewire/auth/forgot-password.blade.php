@@ -1,4 +1,4 @@
-<div class="mt-5" @if(session()->has('message')) class="d-none" @endif>
+<div class="mt-5" @if(session()->has('message')) class="hidden" @endif>
     <h5 class="text-blue mb-4">
         No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.
     </h5>
@@ -12,7 +12,7 @@
         </div>
 
         <div class="">
-            <button type="submit" class="btn btn-lg btn-outline-secondary">Email Password Reset Link</button>
+            <button type="submit" class="btn btn btn-lg btn btn-outline-secondary">Email Password Reset Link</button>
         </div>
 
         <x-form.alert tag="h6" />

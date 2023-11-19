@@ -8,7 +8,7 @@
 
 	h2 {
 		@apply text-xl;
-		font-size: calc(1.285rem + 0.42vw);
+		font-size: calc(1.425rem + 1.1vw);
 		font-weight: 900;
 		line-height: 1.5;
 	}

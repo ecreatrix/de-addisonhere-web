@@ -11,7 +11,7 @@ use Livewire\Component;
 
 class ResetPassword extends Component
 {
-    public $token, $email, $password, $confirmPassword;
+    public $token, $email, $password, $confirmPassword, $showPassword = false;
 
     protected $messages = [
         'email.required'           => 'Please enter your email.',

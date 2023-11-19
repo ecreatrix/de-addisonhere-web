@@ -50,7 +50,6 @@ class Lessons extends Component
 
             $this->previous_by_date = $this->set_by_date - 1;
             $this->next_by_date     = $this->set_by_date + 1;
-
         }
         $this->lessonUpdateStatus   = [];
         $this->lessonUpdateDateUser = [];
@@ -99,6 +98,8 @@ class Lessons extends Component
 
     public function render()
     {
+        //clock( $this->total_sets_by_date );
+        //clock( $this->set_by_date );
         return view( 'livewire.dashboard.lessons' );
     }
 
@@ -161,15 +162,13 @@ class Lessons extends Component
             $user_id     = $lesson_user->id;
             $user_name   = $lesson_user->full_name();
 
-            if ( $previous_date !== $current_month ) {
+            $month_key = (int) date( 'Ym', strtotime( $date ) );
+            if (  ! array_key_exists( $month_key, $this->lessons_by_date ) ) {
                 //New month
                 $set_no_by_date++;
-                $month_key = (int) date( 'Ym', strtotime( $date ) );
-
-                $previous_date = $current_month;
-
-                $this->lessons_by_date[$month_key]['timeslot'] = date( 'F, Y', strtotime( $date ) );
+                //clock( $month_key );
             }
+            $this->lessons_by_date[$month_key]['timeslot'] = date( 'F, Y', strtotime( $date ) );
 
             if ( $previous_status !== $status_key ) {
                 //New status
@@ -199,8 +198,10 @@ class Lessons extends Component
         //clock( $this->lessons_by_status );
         //clock( $this->lessons );
 
-        $this->total_sets_by_date   = $set_no_by_date;
-        $this->total_sets_by_status = $set_no_by_status;}
+        $this->total_sets_by_date = $set_no_by_date - 1;
+        //clock( $this->total_sets_by_date );
+        $this->total_sets_by_status = $set_no_by_status;
+    }
 
     public function statusAcceptLesson( $lesson_id )
     {

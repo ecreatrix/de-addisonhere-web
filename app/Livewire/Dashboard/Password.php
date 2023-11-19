@@ -12,7 +12,7 @@ use Livewire\Component;
 
 class Password extends Component
 {
-    public $firstName, $lastName, $phone, $email, $address, $city, $province, $postalCode, $currentPassword, $newPassword, $confirmPassword;
+    public $firstName, $lastName, $phone, $email, $address, $city, $province, $postalCode, $currentPassword, $newPassword, $confirmPassword, $showPassword = false;
 
     public function clearSuccessMessage()
     {
@@ -24,38 +24,36 @@ class Password extends Component
     {
         Sidebar::setSection( 'password' );
         $user = Auth::user();
+        clock( $this->currentPassword );
+        clock( $this->newPassword );
 
         $validator = Validator::make( [
             'currentPassword' => $this->currentPassword,
             'newPassword'     => $this->newPassword,
             'confirmPassword' => $this->confirmPassword,
         ], [
-            'currentPassword' => ['required', function ( $attribute, $value, $fail ) use ( $user ) {
-                if (  ! \Hash::check( $value, $user->password ) ) {
-                    return $fail( __( 'The current password is incorrect.' ) );
-                }
-            }],
-            'newPassword'     => ['required', Rules\Password::defaults()],
+            'currentPassword' => 'required',
+            'newPassword'     => 'required',
             'confirmPassword' => 'required|same:newPassword',
         ], [
-            'required' => [
-                'currentPassword' => 'Please enter your current password.',
-                'newPassword'     => 'Please enter a new password.',
-                'confirmPassword' => 'Please confirm your password.',
-            ],
+            'required' => 'The :attribute field is required.',
             'same'     => [
-                'confirmPassword' => 'Your new password and the password confirmation fields must match.',
+                'confirmPassword' => 'The new password and the confirmation fields do not match.',
             ],
         ] );
+
+        clock( $validator );
+
         if ( $validator->fails() ) {
             session()->flash( 'dashboard-alert-password', 'Please fix above errors and try again' );
             throw new ValidationException( $validator );
         }
+
         $this->resetErrorBag();
 
-        $data = $validator->validate();
+        $validated = $validator->validate();
 
-        $user->password = \Hash::make( $data['newPassword'] );
+        $user->password = \Hash::make( $this->newPassword );
 
         $saved = $user->save();
 

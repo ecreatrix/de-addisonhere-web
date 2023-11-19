@@ -85,9 +85,8 @@ class Profile extends Component
             ], 'digits' => [
                 'phone' => 'Please enter a valid phone number.',
             ],
-
         ] );
-        clock( $validator );
+        //clock( $validator );
 
         if ( $validator->fails() ) {
             session()->flash( 'dashboard-alert-profile', 'Please fix above errors and try again.' );

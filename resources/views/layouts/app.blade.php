@@ -31,7 +31,7 @@
 
     <meta name="csrf_token" value="{{ csrf_token() }}"/>
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;900&amp;display=swap" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;900&amp;display=swap" crossorigin="anonymous">
 
     @livewireStyles
 </head>

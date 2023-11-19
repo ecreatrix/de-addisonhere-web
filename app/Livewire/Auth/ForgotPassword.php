@@ -12,7 +12,7 @@ use Livewire\Component;
 
 class ForgotPassword extends Component
 {
-    public $email;
+    public $email, $showPassword = false;
 
     protected $messages = [
         'email.required' => 'Please enter your email.',

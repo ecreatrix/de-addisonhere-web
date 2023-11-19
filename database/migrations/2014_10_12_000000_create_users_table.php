@@ -4,13 +4,15 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateUsersTable extends Migration {
+class CreateUsersTable extends Migration
+{
     /**
      * Reverse the migrations.
      *
      * @return void
      */
-    public function down() {
+    public function down()
+    {
         Schema::dropIfExists( 'users' );
     }
 
@@ -19,26 +21,19 @@ class CreateUsersTable extends Migration {
      *
      * @return void
      */
-    public function up() {
+    public function up()
+    {
         Schema::create( 'users', function ( Blueprint $table ) {
             $table->id();
 
             $table->string( 'username' )->unique();
             $table->string( 'firstName' );
             $table->string( 'lastName' );
-            $table->string( 'phone' );
 
             $table->string( 'email' )->unique();
             $table->timestamp( 'email_verified_at' )->nullable();
 
-            $table->string( 'address' );
-            $table->string( 'city' );
-            $table->string( 'province' );
-            $table->string( 'postalCode' );
-
             $table->string( 'password' );
-
-            $table->string( 'opt_calendar_start' );
 
             $table->rememberToken();
             $table->timestamps();

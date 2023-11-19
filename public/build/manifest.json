@@ -175,7 +175,7 @@
     "src": "resources/images/logos/original/AddisonHere-symbol-white.svg"
   },
   "resources/scripts/app.js": {
-    "file": "assets/app-cdbc64e7.js",
+    "file": "assets/app-66ffc07b.js",
     "imports": [
       "_tw-elements.es.min-42ad218e.js"
     ],
@@ -191,12 +191,12 @@
     "src": "resources/scripts/dashboard.js"
   },
   "resources/styles/app.css": {
-    "file": "assets/app-d2da2e2c.css",
+    "file": "assets/app-b8bae2ef.css",
     "isEntry": true,
     "src": "resources/styles/app.css"
   },
   "resources/styles/dashboard.css": {
-    "file": "assets/dashboard-5ef0ba4e.css",
+    "file": "assets/dashboard-f2a7981c.css",
     "isEntry": true,
     "src": "resources/styles/dashboard.css"
   }

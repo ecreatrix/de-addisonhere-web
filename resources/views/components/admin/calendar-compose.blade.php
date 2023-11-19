@@ -1,6 +1,6 @@
 @props([
-'tutees' => [],
-'tutors' => [],
+    'tutees' => [],
+    'tutors' => [],
 ])
 
 <div class="modal fade compose" id="create-lesson" tabindex="-1" aria-labelledby="createLessonLabel" aria-hidden="true" wire:ignore.self>
@@ -14,7 +14,7 @@
             <div class="modal-body mt-0 pt-0">
                 <div class="my-3">Status: <span class="event-status status-{{ $this->calendarEventStatus }}">{{ Str::replace( '-', ' ', Str::title( $this->calendarEventStatus ) ) }}</span></div>
 
-                <form wire:submit.prevent="createLesson" class="@if(session()->has('dashboard-message-calendar-create')) d-none @endif needs-validation" wire:loading.class="loading">
+                <form wire:submit.prevent="createLesson" class="@if(session()->has('dashboard-message-calendar-create')) hidden @endif needs-validation" wire:loading.class="loading">
                     @csrf
                     <x-form.loading />
 
@@ -45,15 +45,15 @@
                     </div>
 
                     <div class="buttons mt-4">
-                        <button type="button" class="col-4 btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="button" class="col-3 btn btn-tertiary fade @if( !$this->calendarEventNew && $this->calendarEventStatus === 'booked' ) show @endif" data-bs-dismiss="modal">
+                        <button type="button" class="col-4 btn btn-red" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="col-3 btn btn-blue fade @if( !$this->calendarEventNew && $this->calendarEventStatus === 'booked' ) show @endif" data-bs-dismiss="modal">
                             @if( $this->calendarEventApproved )
                                 <span wire:click="statusRejectLesson()">Decline</span>
                             @else
                                 <span wire:click="statusAcceptLesson()">Accept</span>
                             @endif
                         </button>
-                        <button type="submit" class="col-4 btn btn-primary">@if( $this->calendarEventNew ) Create @else Update @endif Lesson</button>
+                        <button type="submit" class="col-4 btn btn-green">@if( $this->calendarEventNew ) Create @else Update @endif Lesson</button>
                     </div>
                 </form>
 

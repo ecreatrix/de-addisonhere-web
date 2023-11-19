@@ -1,18 +1,18 @@
 @props([
-'slug',
+'classes',
 'id',
 'item' => [],
 ])
 
-<div class="single flex {{ $slug }}">
-    <div class="date col-5 col-md-3">{{ date( 'd/m/Y', strtotime( $item['timeslot'] ) ) }}</div>
-    <div class="cost col-5 col-md-2">${{ $item['cost'] }}</div>
-    <div class="cost col-2 col-md-3 btn approval
-        @if( $item['approved'] ) decline btn-secondary" wire:click="statusRejectLesson({{ $id }})">
+<div class="single flex {{ $classes }} justify-between items-center my-3" wire:ignore.self>
+    <div class="date w-1/4">{{ date( 'd/m/Y', strtotime( $item['timeslot'] ) ) }}</div>
+    <div class="cost w-1/4">${{ $item['cost'] }}</div>
+    <button class="cost approval mt-0
+        @if( $item['approved'] ) decline btn btn-pink" wire:click="statusRejectLesson({{ $id }})">
             <span>Decline</span>
-        @else accept btn-primary" wire:click="statusAcceptLesson({{ $id }})">
+        @else accept btn btn-green" wire:click="statusAcceptLesson({{ $id }})">
             <span>Accept</span>
         @endif
-    </div>
-    <div class="d-none icon col-1"><i class="fa-solid fa-ellipsis-vertical"></i></div>
+    </button>
+    <div class="hidden icon col-1"><i class="fa-solid fa-ellipsis-vertical"></i></div>
 </div class="single">

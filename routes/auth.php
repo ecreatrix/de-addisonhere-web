@@ -7,6 +7,10 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware( 'auth' )->group( function () {
+    Route::get( 'scheme', function () {
+        return view( 'pages.scheme' );
+    } )->name( 'scheme' );
+
     Route::get( 'verify-email', function () {
         return view( 'auth/verify-email' );
     } )->name( 'verification.notice' );

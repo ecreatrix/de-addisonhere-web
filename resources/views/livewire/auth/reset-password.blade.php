@@ -1,5 +1,5 @@
 <div>
-    <form wire:submit.prevent="store" @if(session()->has('message')) class="d-none" @endif wire:loading.class="loading">
+    <form wire:submit.prevent="store" @if(session()->has('message')) class="hidden" @endif wire:loading.class="loading">
         @csrf
         <x-form.loading />
 
@@ -11,15 +11,15 @@
         </div>
 
         <div class="mb-3">
-            <input type="password" error_object="{{ $errors->__toString() }}" type="password" classes="" id="password" label="New Password" wire:model.defer="password" />
+            <x-form.password :errors="$errors" id="password" label="Password" wire-model="password" showPassword="{{$showPassword}}" />
         </div>
 
         <div class="mb-3">
-            <input type="password" error_object="{{ $errors->__toString() }}" type="password" classes="" id="confirmPassword" label="Confirm Password" wire:model.defer="confirmPassword" />
+            <x-form.password :errors="$errors" id="confirmPassword" label="Confirm Password" wire-model="confirmPassword" showPassword="{{$showPassword}}" />
         </div>
 
         <div class="">
-            <button type="submit" class="btn btn-lg btn-outline-secondary">Reset Password</button>
+            <button type="submit" class="btn btn btn-lg btn btn-outline-secondary">Reset Password</button>
         </div>
 
         @if(session()->has('alert'))

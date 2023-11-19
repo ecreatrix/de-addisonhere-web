@@ -198,12 +198,18 @@ class Messages extends Component
         $meta = $message->metas( $this->user );
         $tags = $message->tags()->pluck( 'name' )->all();
 
-        $classes = ['single', 'dashboard-message-' . $message_id];
+        $classes = ['dashboard-message-' . $message_id, 'p-4', 'hover:bg-neutral-100'];
 
         $classes[] = $parent ? 'has-parent parent-' . $parent->id : 'no-parent';
 
         //clock( $message_id . ' ' . $meta->last_read_at );
-        $classes[] = null != $meta->last_read_at ? 'read' : 'unread';
+        $classes[] = null != $meta->last_read_at ? 'read' : 'unread border-l-4 border-blue';
+
+        if ( $button ) {
+            $classes[] = is_array( $tags ) && in_array( 'archived', $tags ) ? 'archived opacity-20 border-l-4 border-gray-600' : '';
+
+            $classes[] = is_array( $tags ) && in_array( 'reported', $tags ) ? 'reported border-l-4 border-pink' : '';
+        }
 
         $classes[] = $sender->id === $this->user->id ? 'sender' : 'recipient';
 
@@ -326,5 +332,7 @@ class Messages extends Component
             $this->all_messages[$key]['parent'] = $this->get_info( $message );
             //clock( $message->id . ' ' . $this->all_messages[$key]['parent']['meta']['last_read_at'] );
         }
+
+        clock( $this->all_messages );
     }
 }

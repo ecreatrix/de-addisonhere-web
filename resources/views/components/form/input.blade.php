@@ -6,6 +6,7 @@
     'type' => 'text',
     'value' => false,
     'wireModel' => false,
+    'wireModelDefer' => true,
     'errors' => (object)[],
     'placeholder' => false,
 ])
@@ -24,16 +25,22 @@
     <div class="relative w-full" data-te-input-wrapper-init wire:ignore>
         <input {{ $attributes }} id="{{ $id }}" class="{{ $inputClass }}"
             @if($placeholder) placeholder="{{ $placeholder }}" @endif
-            @if($wireModel) wire:model.defer="{{ $wireModel }}" @endif
+            @if($wireModel)
+                @if($wireModelDefer)
+                    wire:model.defer="{{ $wireModel }}"
+                @else
+                    wire:model="{{ $wireModel }}"
+                @endif
+            @endif
             @if($value) value="{{ $value }}" @endif
-            type="{{ $type }}"
+            type="{{ $type }}" {{ $attributes }}
         />
 
         @if($label && $label != 'false')<label for="{{ $id }}" class="{{ $labelClass }}">{{ $label }}</label>@endif
     </div>
 
     @if($errors && $errors->has($wireModel))
-        <div class="invalid-feedback mt-2 text-pink">
+        <div class="invalid-feedback mb-5 mt-2 text-pink">
             {{ $errors->first($wireModel) }}
         </div>
     @endif

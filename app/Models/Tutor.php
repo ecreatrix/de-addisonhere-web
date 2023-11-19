@@ -10,18 +10,27 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Tutor extends Model {
+class Tutor extends Model
+{
     use HasFactory;
 
     protected $fillable = [
         'user_id',
     ];
 
-    public function lessons() {
+    public function lessons()
+    {
         return $this->hasMany( Lesson::class, 'tutor_user_id', 'id' );
     }
 
-    public function user() {
-        return $this->belongsTo( User::class, 'user_id', 'id' );
+    public function user( $first = false )
+    {
+        $user = $this->belongsTo( User::class, 'user_id', 'id' );
+
+        if ( $first ) {
+            return $user->first();
+        }
+
+        return $user;
     }
 }

@@ -5,6 +5,9 @@
 		min-width: 150px;
 		text-align: center;
 		text-transform: uppercase;
+		transition-property: color, background-color;
+		transition-duration: .2s;
+		transition-timing-function: linear;
 	}
 
 	@media (max-width: 640px) {
@@ -17,32 +20,64 @@
 		@apply btn bg-white text-black;
 	}
 
+	.btn-white:hover {
+		@apply bg-white/50;
+	}
+
 	.btn-outline-white {
 		@apply btn bg-transparent border border-white text-white;
+	}
+
+	.btn-outline-white:hover {
+		@apply bg-white text-black;
 	}
 
 	.btn-green {
 		@apply btn bg-green text-white;
 	}
 
+	.btn-green:hover {
+		@apply bg-green/50 text-green;
+	}
+
 	.btn-outline-green {
 		@apply btn bg-transparent border border-green text-green;
+	}
+
+	.btn-outline-green:hover {
+		@apply bg-green text-white;
 	}
 
 	.btn-pink {
 		@apply btn bg-pink text-white;
 	}
 
+	.btn-pink:hover {
+		@apply bg-pink/50 text-pink;
+	}
+
 	.btn-outline-pink {
 		@apply btn bg-transparent border border-pink text-pink;
+	}
+
+	.btn-outline-pink:hover {
+		@apply bg-pink text-white;
 	}
 
 	.btn-blue {
 		@apply btn bg-blue text-white;
 	}
 
+	.btn-blue:hover {
+		@apply bg-blue/50 text-blue;
+	}
+
 	.btn-outline-blue {
 		@apply btn bg-transparent border border-blue text-blue;
+	}
+
+	.btn-outline-blue:hover {
+		@apply bg-blue text-white;
 	}
 
 	.btn-lg { 

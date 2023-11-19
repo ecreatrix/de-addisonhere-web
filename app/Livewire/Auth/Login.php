@@ -8,7 +8,7 @@ use Livewire\Component;
 
 class Login extends Component
 {
-    public $password, $username, $remember, $referrer;
+    public $password, $username, $remember, $referrer, $showPassword = false;
 
     protected $messages = [
         'username.required' => 'Please enter your username.',
@@ -37,7 +37,7 @@ class Login extends Component
         ] );
 
         $attempt = Auth::attempt( $credentials, $this->remember );
-        clock( $attempt );
+        //clock( $attempt );
 
         if ( $attempt ) {
             $request->session()->regenerate();

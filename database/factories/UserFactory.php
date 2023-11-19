@@ -30,21 +30,15 @@ class UserFactory extends Factory
      */
     public function definition()
     {
-        $weekStart = ['Monday', 'Sunday', 'Friday', 'Saturday'];
         return [
-            'username'           => $this->faker->username(),
-            'firstName'          => $this->faker->firstName(),
-            'lastName'           => $this->faker->lastName(),
-            'email'              => $this->faker->unique()->safeEmail(),
-            'email_verified_at'  => now(),
-            'password'           => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', //password;
-            'phone' => $this->faker->areaCode() . $this->faker->unique()->numerify( '#######' ),
-            'address'            => $this->faker->streetAddress(),
-            'city'               => $this->faker->city(),
-            'province'           => $this->faker->province(),
-            'postalCode'         => $this->faker->postcode(),
-            'opt_calendar_start' => $weekStart[array_rand( $weekStart )],
-            'remember_token'     => Str::random( 10 ),
+            'username'          => $this->faker->username(),
+            'firstName'         => $this->faker->firstName(),
+            'lastName'          => $this->faker->lastName(),
+            'email'             => $this->faker->unique()->safeEmail(),
+            'email_verified_at' => now(),
+            'password'          => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', //password;
+
+            'remember_token' => Str::random( 10 ),
         ];
     }
 

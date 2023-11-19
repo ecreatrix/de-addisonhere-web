@@ -61,7 +61,7 @@ class LessonsHelpers extends LivewireCalendarHelpers
         } else if ( $user->is_admin() ) {
             $lesson_request->admin_status = $status;
         }
-        clock( $lesson_request );
+        //clock( $lesson_request );
 
         $lesson_request->save();
 

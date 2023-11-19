@@ -7,7 +7,7 @@
     </a>
     <ul class="relative m-0 list-none" role="tablist" data-te-nav-ref>
         <li class="relative">
-            <a class="flex cursor-pointer items-center truncate rounded-[5px] px-6 pt-4 text-[0.875rem] outline-none transition duration-300 ease-linear hover:bg-slate-50 hover:text-black hover:outline-none focus:bg-slate-50 focus:text-gray-700 focus:outline-none active:bg-slate-50 active:text-gray-700 active:outline-none">
+            <a class="flex cursor-pointer items-center truncate px-6 pt-4 text-[0.875rem] outline-none transition duration-300 ease-linear hover:bg-slate-50 hover:text-black hover:outline-none focus:bg-slate-50 focus:text-gray-700 focus:outline-none active:bg-slate-50 active:text-gray-700 active:outline-none">
                 <i class="fa-solid fa-grid-horizontal mr-4 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-gray-400"></i>
 
                 <span>Dashboard</span>
@@ -77,7 +77,7 @@
                 </li>
 
                 @if( Illuminate\Support\Facades\Auth::user()->is_tutor() )
-                    <li class="relative hidden">
+                    <li class="relative">
                         <a class="flex cursor-pointer items-center truncate py-1 pl-[3.4rem] pr-6 text-[0.78rem] outline-none transition ease-linear motion-reduce:transition-none px-[0.2rem]
                         hover:outline-none hover:bg-slate-50 hover:text-black
                         focus:bg-slate-50 focus:text-gray-700 focus:outline-none data-[te-nav-focus]:outline-none
@@ -106,7 +106,7 @@
             </ul>
         </li>
 
-        <li class="relative hidden">
+        <li class="relative">
             <a class="flex cursor-pointer items-center truncate rounded-[5px] px-6 py-2 text-[0.875rem] outline-none transition duration-300 ease-linear hover:bg-slate-50 hover:text-black hover:outline-none focus:bg-slate-50 focus:text-gray-700 focus:outline-none active:bg-slate-50 active:text-gray-700 active:outline-none data-[te-nav-active]:text-gray-700 data-[te-nav-focus]:outline-none motion-reduce:transition-none relative overflow-hidden inline-block align-bottom"
                 data-te-toggle="pill" role="tab" aria-selected="false"
                 href="#admin-lessons" data-te-target="#admin-lessons" aria-controls="admin-lessons"
@@ -115,7 +115,7 @@
                 <span>Lessons</span>
             </a>
         </li>
-        <li class="relative hidden">
+        <li class="relative">
             <a class="flex cursor-pointer items-center truncate rounded-[5px] px-6 py-2 text-[0.875rem] outline-none transition duration-300 ease-linear hover:bg-slate-50 hover:text-black hover:outline-none focus:bg-slate-50 focus:text-gray-700 focus:outline-none active:bg-slate-50 active:text-gray-700 active:outline-none data-[te-nav-active]:text-gray-700 data-[te-nav-focus]:outline-none motion-reduce:transition-none relative overflow-hidden inline-block align-bottom"
                 data-te-toggle="pill" role="tab" aria-selected="false"
                 href="#admin-calendar" data-te-target="#admin-calendar" aria-controls="admin-calendar"
@@ -123,7 +123,7 @@
                 <i class="fa-solid fa-calendar mr-4 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-gray-400"></i>
                 <span>Calendar</span></a>
         </li>
-        <li class="relative hidden">
+        <li class="relative">
             <a class="flex cursor-pointer items-center truncate rounded-[5px] px-6 py-2 text-[0.875rem] outline-none transition duration-300 ease-linear hover:bg-slate-50 hover:text-black hover:outline-none focus:bg-slate-50 focus:text-gray-700 focus:outline-none active:bg-slate-50 active:text-gray-700 active:outline-none data-[te-nav-active]:text-gray-700 data-[te-nav-focus]:outline-none motion-reduce:transition-none relative overflow-hidden inline-block align-bottom"
                 data-te-toggle="pill" role="tab" aria-selected="false"
                 href="#admin-messages" data-te-target="#admin-messages" aria-controls="admin-messages"

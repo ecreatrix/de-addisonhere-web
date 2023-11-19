@@ -2,94 +2,78 @@
 
 namespace App\Livewire\Dashboard;
 
+use App\Helpers\Misc;
+use App\Models\Tutor;
+use App\Models\User;
+use App\Models\UserMeta;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Livewire\Component;
-use \App\Models\Tutor as AssessmentModel;
 
 class TutorAssessment extends Component
 {
-    public $firstName, $lastName, $phone, $email, $address, $city, $province, $postalCode, $gender, $age, $education, $availability, $travel, $nativeLanguage, $internetProficiency, $techTime, $software, $otherSoftware, $app, $otherApp, $appsUsed, $otherAppsUsed, $internetSolutions, $internetSolutionsExtra, $printerExperience, $printerExperienceExtra, $tutoringExperience, $tutoringExperienceExtra, $assistedRelativesExperience, $assistedRelativesExperienceExtra, $comments, $languages = [], $devices = [];
+    public $firstName, $lastName, $phone, $email, $address, $city, $province, $postalCode, $gender, $genderExtra, $age, $education, $availability, $travel, $nativeLanguage, $internetProficiency, $techTime, $software, $otherSoftware, $appExperience, $otherAppExperience, $appsUsed, $otherAppsUsed, $internetSolutions, $internetSolutionsExtra, $printerExperience, $printerExperienceExtra, $tutoringExperience, $tutoringExperienceExtra, $assistedRelativesExperience, $assistedRelativesExperienceExtra, $comments, $languages = [], $devices = [];
 
-    public $internetSolutionsExtraClass = 'd-none', $printerExperienceExtraClass = 'd-none', $tutoringExperienceExtraClass = 'd-none', $assistedRelativesExperienceExtraClass = 'd-none';
-
-    public $language_inputs = [
-        'i'      => 1,
-        'inputs' => [],
-    ], $device_inputs = [
-        'i'      => 1,
-        'inputs' => [],
-    ];
-
-    public $otherSoftwareClass = 'd-none', $otherAppClass = 'd-none', $otherAppsUsedClass = 'd-none';
+    public $genderClass = 'hidden', $internetSolutionsExtraClass = 'hidden', $printerExperienceExtraClass = 'hidden', $tutoringExperienceExtraClass = 'hidden', $assistedRelativesExperienceExtraClass = 'hidden', $otherSoftwareClass = 'hidden', $otherAppExperienceClass = 'hidden', $otherAppsUsedClass = 'hidden';
 
     public $user;
 
-    protected $messages = [
-        'firstName.required'                             => 'Please enter your first name.',
-        'lastName.required'                              => 'Please enter your last name.',
-
-        'email.required'                                 => 'Please enter your email.',
-        //'email.unique'             => 'This email is in use.',
-
-        'phone.required'                                 => 'Please enter your phone number.',
-
-        'address.required'                               => 'Please enter your street address.',
-        'city.required'                                  => 'Please enter your city/town.',
-        'province.required'                              => 'Please enter your province.',
-        'postalCode.required'                            => 'Please enter your postal code.',
-
-        'gender.required'                                => 'This field is required',
-        'age.required'                                   => 'This field is required',
-        'education.required'                             => 'This field is required',
-        'availability.required'                          => 'This field is required',
-        'travel.required'                                => 'This field is required',
-        'nativeLanguage.required'                        => 'This field is required',
-
-        //'languageName.0.required'                   => 'This field is required',
-        //'languageProficiency.0.required'            => 'This field is required',
-        //'languageName.*.required'                   => 'This field is required',
-        //'languageProficiency.*.required'            => 'This field is required',
-        'deviceName.0.required'                          => 'This field is required',
-        'deviceProficiency.0.required'                   => 'This field is required',
-        'deviceName.*.required'                          => 'This field is required',
-        'deviceProficiency.*.required'                   => 'This field is required',
-
-        'internetProficiency.required'                   => 'This field is required',
-        'techTime.required'                              => 'This field is required',
-        'software.required'                              => 'This field is required',
-        'otherSoftware.required_if'                      => 'This field is required',
-        'app.required'                                   => 'This field is required',
-        'otherApp.required_if'                           => 'This field is required',
-        'appsUsed.required'                              => 'This field is required',
-        'otherAppsUsed.required_if'                      => 'This field is required',
-
-        'internetSolutions.required'                     => 'This field is required',
-        'internetSolutionsExtra.required_with'           => 'This field is required',
-        'printerExperience.required'                     => 'This field is required',
-        'printerExperienceExtra.required_with'           => 'This field is required',
-        'tutoringExperience.required'                    => 'This field is required',
-        'tutoringExperienceExtra.required_with'          => 'This field is required',
-        'assistedRelativesExperience.required'           => 'This field is required',
-        'assistedRelativesExperienceExtra.required_with' => 'This field is required',
-
-    ];
-
-    public function classAssistedRelativesExperienceExtra()
+    public function changeAppExperienceClass()
     {
-        $this->assistedRelativesExperienceExtraClass = $this->classChangeField( true, $this->assistedRelativesExperience );
+        $this->otherAppExperienceClass = $this->classChangeField( 'other', $this->appExperience );
+
+        $this->skipRender();
     }
 
-    public function classChangeApp()
-    {
-        $this->otherAppClass = $this->classChangeField( 'other', $this->app );
-    }
-
-    public function classChangeAppsUsed()
+    public function changeAppsUsedClass()
     {
         $this->otherAppsUsedClass = $this->classChangeField( 'other', $this->appsUsed );
+
+        $this->skipRender();
+    }
+
+    public function changeAssistedRelativesExperienceExtraClass()
+    {
+        $this->assistedRelativesExperienceExtraClass = $this->classChangeField( true, boolval( $this->assistedRelativesExperience ) );
+
+        $this->skipRender();
+    }
+
+    public function changeGenderClass()
+    {
+        $this->genderClass = $this->classChangeField( 'other', $this->gender );
+
+        $this->skipRender();
+    }
+
+    public function changeInternetSolutionsExtraClass()
+    {
+        $this->internetSolutionsExtraClass = $this->classChangeField( true, boolval( $this->internetSolutions ) );
+
+        $this->skipRender();
+    }
+
+    public function changePrinterExperienceExtraClass()
+    {
+        $this->printerExperienceExtraClass = $this->classChangeField( true, boolval( $this->printerExperience ) );
+
+        $this->skipRender();
+    }
+
+    public function changeSoftwareClass()
+    {
+        $this->otherSoftwareClass = $this->classChangeField( 'other', $this->software );
+
+        $this->skipRender();
+    }
+
+    public function changeTutoringExperienceExtraClass()
+    {
+        $this->tutoringExperienceExtraClass = $this->classChangeField( true, boolval( $this->tutoringExperience ) );
+
+        $this->skipRender();
     }
 
     public function classChangeField( $other_field_key, $field )
@@ -100,155 +84,125 @@ class TutorAssessment extends Component
             $class = '';
         } else if ( is_string( $field ) && $field === $other_field_key ) {
             $class = '';
+        } else if ( is_string( $field ) && $field === $other_field_key ) {
+            $class = '';
         } else {
-            $class = 'd-none';
+            $class = 'hidden';
         }
 
         return $class;
     }
 
-    public function classChangeSoftware()
+    public function deviceAdd()
     {
-        $this->otherSoftwareClass = $this->classChangeField( 'other', $this->software );
-    }
+        $this->devices[] = [
+            'type'        => '',
+            'useLength'   => '',
+            'purposes'    => '',
+            'proficiency' => '',
+        ];
 
-    public function classInternetSolutionsExtra()
-    {
-        $this->internetSolutionsExtraClass = $this->classChangeField( true, $this->internetSolutions );
-    }
-
-    public function classPrinterExperienceExtra()
-    {
-        $this->printerExperienceExtraClass = $this->classChangeField( true, $this->printerExperience );
-    }
-
-    public function classTutoringExperienceExtra()
-    {
-        $this->tutoringExperienceExtraClass = $this->classChangeField( true, $this->tutoringExperience );
-    }
-
-    public function deviceAdd( $device_i )
-    {
-        $device_i                 = $device_i + 1;
-        $this->device_inputs['i'] = $device_i;
-        array_push( $this->device_inputs['inputs'], $device_i );
+        $this->skipRender();
     }
 
     public function deviceRemove( $device_i )
     {
-        unset( $this->device_inputs['inputs'][$device_i] );
+        unset( $this->devices[$device_i] );
+        $this->devices = array_values( $this->devices );
+
+        $this->skipRender();
     }
 
-    public function languageAdd( $language_i )
+    public function languageAdd()
     {
-        $language_i                 = $language_i + 1;
-        $this->language_inputs['i'] = $language_i;
-        array_push( $this->language_inputs['inputs'], $language_i );
+        $this->languages[] = ['name' => '', 'proficiency' => ''];
+
+        $this->skipRender();
     }
 
     public function languageRemove( $language_i )
     {
-        unset( $this->language_inputs['inputs'][$language_i] );
+        unset( $this->languages[$language_i] );
+        $this->languages = array_values( $this->languages );
+
+        $this->skipRender();
     }
 
     public function mount()
     {
+        //$user = User::all()->random();
+        //$user_is_admin = $user->is_admin();
+        //$admin_model   = Admin::where( 'user_id', $user->id )->exists();
+
+        //clock( 'User ID is ' . $user->id . ' is a ' . $user->get_type() . '.' );
         //$this->messages = array_merge( $this->set_default_message(), $this->messages );
-        $user            = auth()->user();
-        $this->firstName = $user->firstName;
-        $this->lastName  = $user->lastName;
+        $user = auth()->user();
+        if ( $user ) {
+            $metas = UserMeta::where( 'user_id', $user->id )->get()->keyBy( 'key' )->all();
+            //clock( $metas );
+            $this->gender         = array_key_exists( 'gender', $metas ) ? $metas['gender']->value : false;
+            $this->genderExtra    = array_key_exists( 'genderExtra', $metas ) ? $metas['genderExtra']->value : false;
+            $this->age            = array_key_exists( 'age', $metas ) ? $metas['age']->value : false;
+            $this->education      = array_key_exists( 'education', $metas ) ? $metas['education']->value : false;
+            $this->availability   = array_key_exists( 'availability', $metas ) ? $metas['availability']->value : false;
+            $this->travel         = array_key_exists( 'travel', $metas ) ? $metas['travel']->value : false;
+            $this->nativeLanguage = array_key_exists( 'nativeLanguage', $metas ) ? $metas['nativeLanguage']->value : false;
 
-        $this->phone = $user->phone;
-        $this->email = $user->email;
-
-        $this->address    = $user->address;
-        $this->city       = $user->city;
-        $this->province   = $user->province;
-        $this->postalCode = $user->postalCode;
-
-        $assessment = AssessmentModel::where( 'user_id', $user->id )->first();
-        if ( $assessment ) {
-            $this->gender         = $assessment->gender;
-            $this->age            = $assessment->age;
-            $this->education      = $assessment->education;
-            $this->availability   = $assessment->availability;
-            $this->travel         = $assessment->travel;
-            $this->nativeLanguage = $assessment->nativeLanguage;
-
-            if (  ! is_null( $assessment->languages ) && "null" !== $assessment->languages ) {
-                $i = 0;
-                foreach ( json_decode( $assessment->languages ) as $language ) {
-                    $this->languageAdd( $i );
+            $languages = array_key_exists( 'languages', $metas ) ? json_decode( $metas['languages']->value ) : false;
+            if (  ! is_null( $languages ) && is_array( $languages ) ) {
+                foreach ( $languages as $language ) {
                     $this->languages[] = [
                         'name'        => $language->name,
                         'proficiency' => $language->proficiency,
                     ];
-                    //$this->languages
-
-                    $i++;
                 }
             }
-            if (  ! is_null( $assessment->devices ) && "null" !== $assessment->devices ) {
-                $i = 0;
-                foreach ( json_decode( $assessment->devices ) as $device ) {
-                    $this->deviceAdd( $i );
+
+            $devices = array_key_exists( 'devices', $metas ) ? json_decode( $metas['devices']->value ) : false;
+            if (  ! is_null( $devices ) && is_array( $devices ) ) {
+                foreach ( $devices as $device ) {
                     $this->devices[] = [
-                        'type'      => $device->type,
-                        'useLength' => $device->useLength,
-                        'purposes'  => $device->purposes,
+                        'type'        => $device->type,
+                        'useLength'   => $device->useLength,
+                        'purposes'    => $device->purposes,
+                        'proficiency' => $device->proficiency,
                     ];
-                    //$this->devices
-
-                    $i++;
                 }
             }
 
-            $this->internetProficiency = $assessment->internetProficiency;
+            $this->internetProficiency = array_key_exists( 'internetProficiency', $metas ) ? $metas['internetProficiency']->value : false;
 
-            $this->techTime = $assessment->techTime;
+            $this->techTime      = array_key_exists( 'techTime', $metas ) ? $metas['techTime']->value : false;
+            $this->software      = array_key_exists( 'software', $metas ) ? json_decode( $metas['software']->value ) : false;
+            $this->otherSoftware = array_key_exists( 'otherSoftware', $metas ) ? $metas['otherSoftware']['value'] : '';
 
-            if (  ! is_null( $assessment->software ) && "null" !== $assessment->software ) {
-                foreach ( json_decode( $assessment->software ) as $software ) {
-                    $this->software[$software] = $software;
-                }
-            }
-            $this->otherSoftware = $assessment->otherSoftware;
+            $this->appExperience      = array_key_exists( 'appExperience', $metas ) ? json_decode( $metas['appExperience']->value ) : false;
+            $this->otherAppExperience = array_key_exists( 'otherAppExperience', $metas ) ? $metas['otherAppExperience']['value'] : '';
+            $this->appsUsed           = array_key_exists( 'appsUsed', $metas ) ? json_decode( $metas['appsUsed']->value ) : false;
+            $this->otherAppsUsed      = array_key_exists( 'otherAppsUsed', $metas ) ? $metas['otherAppsUsed']['value'] : '';
 
-            if (  ! is_null( $assessment->app ) && "null" !== $assessment->app ) {
-                foreach ( json_decode( $assessment->app ) as $app ) {
-                    $this->app[$app] = $app;
-                }
-            }
-            $this->otherApp = $assessment->otherApp;
+            $this->internetSolutions      = array_key_exists( 'internetSolutions', $metas ) ? json_decode( $metas['internetSolutions']->value ) : false;
+            $this->internetSolutionsExtra = array_key_exists( 'internetSolutionsExtra', $metas ) ? $metas['internetSolutionsExtra']['value'] : '';
 
-            if (  ! is_null( $assessment->appsUsed ) && "null" !== $assessment->appsUsed ) {
-                foreach ( json_decode( $assessment->appsUsed ) as $appsUsed ) {
-                    $this->appsUsed[$appsUsed] = $appsUsed;
-                }
-            }
-            $this->otherAppsUsed = $assessment->otherAppsUsed;
+            $this->printerExperience      = array_key_exists( 'printerExperience', $metas ) ? json_decode( $metas['printerExperience']->value ) : false;
+            $this->printerExperienceExtra = array_key_exists( 'printerExperienceExtra', $metas ) ? $metas['printerExperienceExtra']['value'] : '';
 
-            $this->internetSolutions      = true == $assessment->internetSolutions ? true : null;
-            $this->internetSolutionsExtra = $assessment->internetSolutionsExtra;
+            $this->tutoringExperience      = array_key_exists( 'tutoringExperience', $metas ) ? json_decode( $metas['tutoringExperience']->value ) : false;
+            $this->tutoringExperienceExtra = array_key_exists( 'tutoringExperienceExtra', $metas ) ? $metas['tutoringExperienceExtra']['value'] : '';
 
-            $this->printerExperience      = true == $assessment->printerExperience ? true : null;
-            $this->printerExperienceExtra = $assessment->printerExperienceExtra;
+            $this->assistedRelativesExperience      = array_key_exists( 'assistedRelativesExperience', $metas ) ? json_decode( $metas['assistedRelativesExperience']->value ) : false;
+            $this->assistedRelativesExperienceExtra = array_key_exists( 'assistedRelativesExperienceExtra', $metas ) ? $metas['assistedRelativesExperienceExtra']['value'] : '';
 
-            $this->tutoringExperience      = true == $assessment->tutoringExperience ? true : null;
-            $this->tutoringExperienceExtra = $assessment->tutoringExperienceExtra;
+            $this->comments = array_key_exists( 'comments', $metas ) ? $metas['comments']['value'] : '';
 
-            $this->assistedRelativesExperience      = true == $assessment->assistedRelativesExperience ? true : null;
-            $this->assistedRelativesExperienceExtra = $assessment->assistedRelativesExperienceExtra;
-
-            $this->comments = $assessment->comments;
-
-            $this->classInternetSolutionsExtra();
-            $this->classPrinterExperienceExtra();
-            $this->classTutoringExperienceExtra();
-            $this->classChangeApp();
-            $this->classChangeAppsUsed();
-            $this->classChangeSoftware();
-            $this->classAssistedRelativesExperienceExtra();
+            $this->changeInternetSolutionsExtraClass();
+            $this->changePrinterExperienceExtraClass();
+            $this->changeTutoringExperienceExtraClass();
+            $this->changeAppExperienceClass();
+            $this->changeAppsUsedClass();
+            $this->changeSoftwareClass();
+            $this->changeGenderClass();
+            $this->changeAssistedRelativesExperienceExtraClass();
         }
     }
 
@@ -258,39 +212,32 @@ class TutorAssessment extends Component
             session()->flash( 'assessment-alert', 'Submission unsuccessful, look for errors in the form above.' );
         }
 
+        //clock( $this->internetSolutions );
+
         return view( 'livewire.dashboard.tutor-assessment' );
     }
 
-    public function set_default_message()
+    /*public function set_default_message()
     {
-        $messages = [];
-        //clock( $this->validation );
-        foreach ( $this->validation as $key => $field ) {
-            $validate = explode( '|', $field );
-            if ( in_array( 'required', $validate ) ) {
-                $messages[$key . '.required'] = 'This field is required';
-            }
-        }
+    $messages = [];
 
-        return $messages;
+    foreach ( $this->validation as $key => $field ) {
+    $validate = explode( '|', $field );
+    if ( in_array( 'required', $validate ) ) {
+    $messages[$key . ''] = 'This field is required';
+    }
     }
 
-    public function store()
+    return $messages;
+    }*/
+
+    public function storeAssessment()
     {
-        $user      = auth()->user();
+        $user = auth()->user();
+
         $validator = Validator::make( [
-            'firstName'                        => $this->firstName,
-            'lastName'                         => $this->lastName,
-
-            'phone'                            => $this->phone,
-            'email'                            => $this->email,
-
-            'address'                          => $this->address,
-            'city'                             => $this->city,
-            'province'                         => $this->province,
-            'postalCode'                       => $this->postalCode,
-
             'gender'                           => $this->gender,
+            'genderExtra'                      => $this->genderExtra,
             'age'                              => $this->age,
             'education'                        => $this->education,
             'availability'                     => $this->availability,
@@ -308,8 +255,8 @@ class TutorAssessment extends Component
             'software'                         => $this->software,
             'otherSoftware'                    => $this->otherSoftware,
 
-            'app'                              => $this->app,
-            'otherApp'                         => $this->otherApp,
+            'appExperience'                    => $this->appExperience,
+            'otherAppExperience'               => $this->otherAppExperience,
 
             'appsUsed'                         => $this->appsUsed,
             'otherAppsUsed'                    => $this->otherAppsUsed,
@@ -328,64 +275,77 @@ class TutorAssessment extends Component
 
             'comments'                         => $this->comments,
         ], [
-            'firstName'                        => ['required', 'string'],
-            'lastName'                         => 'required|string',
-
-            'phone'                            => 'required|digits:10',
-            'email'                            => 'required|string|email|max:255|unique:users,email,' . $user->id,
-
-            'address'                          => 'required',
-            'city'                             => 'required|string',
-            'province'                         => 'required',
-            'postalCode'                       => 'required',
-
             'gender'                           => 'required|string',
+            'genderExtra'                      => 'required_if:gender,other',
             'age'                              => 'required|string',
             'education'                        => 'required|string',
             'availability'                     => 'required|string',
             'travel'                           => 'required|string',
             'nativeLanguage'                   => 'required|string',
-
-            //'languageName.0'                   => 'required',
-            //'languageProficiency.0'            => 'required',
-            //'languageName.*'                   => 'required',
-            //'languageProficiency.*'            => 'required',
-
-            //'deviceName.0'                     => 'required',
-            //'deviceProficiency.0'              => 'required',
-            //'deviceName.*'                     => 'required',
-            //'deviceProficiency.*'              => 'required',
+            'languages'                        => 'required',
+            'devices'                          => 'required',
 
             'internetProficiency'              => 'required|string',
 
             'techTime'                         => 'required|string',
 
-            //'software'                         => 'required|array',
+            'software'                         => 'required|array',
             'otherSoftware'                    => 'required_if:software.other,other',
 
-            //'app'                              => 'required|array',
-            'otherApp'                         => 'required_if:app.other,other',
+            'appExperience'                    => 'required|array',
+            'otherAppExperience'               => 'required_if:appExperience.other,other',
 
-            //'appsUsed'                         => 'required|array',
+            'appsUsed'                         => 'required|array',
             'otherAppsUsed'                    => 'required_if:appsUsed.other,other',
 
-            //'internetSolutions'                => '',
-            'internetSolutionsExtra'           => 'required_with:internetSolutions',
+            'internetSolutions'                => '',
+            'internetSolutionsExtra'           => 'required_if:internetSolutions,true',
 
             'printerExperience'                => '',
-            'printerExperienceExtra'           => 'required_with:printerExperience',
+            'printerExperienceExtra'           => 'required_if:printerExperience,true',
 
             'tutoringExperience'               => '',
-            'tutoringExperienceExtra'          => 'required_with:tutoringExperience',
+            'tutoringExperienceExtra'          => 'required_if:tutoringExperience,true',
 
             'assistedRelativesExperience'      => '',
-            'assistedRelativesExperienceExtra' => 'required_with:assistedRelativesExperience',
+            'assistedRelativesExperienceExtra' => 'required_if:assistedRelativesExperience,true',
 
             'comments'                         => '',
+        ], [
+            'required_if'   => [
+                'genderExtra'                      => 'This field is required',
+                'otherSoftware'                    => 'This field is required',
+                'otherAppExperience'               => 'This field is required',
+                'otherAppsUsed'                    => 'This field is required',
+                'internetSolutionsExtra'           => 'Please enter more information.',
+                'printerExperienceExtra'           => 'Please enter more information.',
+                'tutoringExperienceExtra'          => 'Please enter more information.',
+                'assistedRelativesExperienceExtra' => 'Please enter more information.',
+            ],
+            'required_with' => [
+            ],
+            'required'      => [
+                'gender'                      => 'This field is required',
+                'age'                         => 'This field is required',
+                'education'                   => 'This field is required',
+                'availability'                => 'This field is required',
+                'travel'                      => 'This field is required',
+                'nativeLanguage'              => 'This field is required',
+
+                'internetProficiency'         => 'This field is required',
+                'techTime'                    => 'This field is required',
+                'software'                    => 'This field is required',
+                'appsUsed'                    => 'This field is required',
+                'appExperience'               => 'This field is required',
+
+                'internetSolutions'           => 'This field is required',
+                'printerExperience'           => 'This field is required',
+                'tutoringExperience'          => 'This field is required',
+                'assistedRelativesExperience' => 'This field is required',
+            ],
         ] );
 
-        clock( $validator->errors()->all() );
-        clock( $this->messages );
+        //clock( $validator );
         if ( $validator->fails() ) {
             session()->flash( 'assessment-alert', 'Please fix above errors and try again.' );
             throw new ValidationException( $validator );
@@ -395,87 +355,60 @@ class TutorAssessment extends Component
 
         $validated = $validator->validate();
 
-        $user = auth()->user();
+        $params = ['user_id' => $user->id];
 
-        $assessment      = AssessmentModel::firstOrNew( ['user_id' => $user->id] );
-        $user->firstName = $this->firstName;
-        $user->lastName  = $this->lastName;
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'gender'] ), ['key' => 'gender', 'value' => $this->gender] );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'genderExtra'] ), ['key' => 'genderExtra', 'value' => $this->genderExtra] );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'age'] ), ['key' => 'age', 'value' => $this->age] );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'education'] ), ['key' => 'education', 'value' => $this->education] );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'availability'] ), ['key' => 'availability', 'value' => $this->availability] );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'travel'] ), ['key' => 'travel', 'value' => $this->travel] );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'nativeLanguage'] ), ['key' => 'nativeLanguage', 'value' => $this->nativeLanguage] );
 
-        $user->phone = $this->phone;
-        $user->email = $this->email;
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'languages'] ), ['key' => 'languages', 'value' => json_encode( $this->languages )] );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'devices'] ), ['key' => 'devices', 'value' => json_encode( $this->devices )] );
 
-        $user->address    = $this->address;
-        $user->city       = $this->city;
-        $user->province   = $this->province;
-        $user->postalCode = $this->postalCode;
-        $user->save();
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'internetProficiency'] ), ['key' => 'internetProficiency', 'value' => $this->internetProficiency] );
 
-        $assessment = AssessmentModel::firstOrNew( ['user_id' => $user->id] );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'techTime'] ), ['key' => 'techTime', 'value' => $this->techTime] );
 
-        $assessment->gender         = $this->gender;
-        $assessment->age            = $this->age;
-        $assessment->education      = $this->education;
-        $assessment->availability   = $this->availability;
-        $assessment->travel         = $this->travel;
-        $assessment->nativeLanguage = $this->nativeLanguage;
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'software'] ), ['key' => 'software', 'value' => json_encode( $this->software )] );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'otherSoftware'] ), ['key' => 'otherSoftware', 'value' => $this->otherSoftware] );
 
-        $assessment->languages = json_encode( $this->languages );
-        $assessment->devices   = json_encode( $this->devices );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'appExperience'] ), ['key' => 'appExperience', 'value' => json_encode( $this->appExperience )] );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'otherAppExperience'] ), ['key' => 'otherAppExperience', 'value' => $this->otherAppExperience] );
 
-        $assessment->internetProficiency = $this->internetProficiency;
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'appsUsed'] ), ['key' => 'appsUsed', 'value' => json_encode( $this->appsUsed )] );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'otherAppsUsed'] ), ['key' => 'otherAppsUsed', 'value' => $this->otherAppsUsed] );
 
-        $assessment->techTime = $this->techTime;
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'internetSolutions'] ), ['key' => 'internetSolutions', 'value' => true == $this->internetSolutions ? true : false] );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'internetSolutionsExtra'] ), ['key' => 'internetSolutionsExtra', 'value' => $this->internetSolutionsExtra] );
 
-        $assessment->software      = json_encode( $this->software );
-        $assessment->otherSoftware = $this->otherSoftware;
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'printerExperience'] ), ['key' => 'printerExperience', 'value' => true == $this->printerExperience ? true : false] );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'printerExperienceExtra'] ), ['key' => 'printerExperienceExtra', 'value' => $this->printerExperienceExtra] );
 
-        $assessment->app      = json_encode( $this->app );
-        $assessment->otherApp = $this->otherApp;
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'tutoringExperience'] ), ['key' => 'tutoringExperience', 'value' => true == $this->tutoringExperience ? true : false] );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'tutoringExperienceExtra'] ), ['key' => 'tutoringExperienceExtra', 'value' => $this->tutoringExperienceExtra] );
 
-        $assessment->appsUsed      = json_encode( $this->appsUsed );
-        $assessment->otherAppsUsed = $this->otherAppsUsed;
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'assistedRelativesExperience'] ), ['key' => 'assistedRelativesExperience', 'value' => true == $this->assistedRelativesExperience ? true : false] );
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'assistedRelativesExperienceExtra'] ), ['key' => 'assistedRelativesExperienceExtra', 'value' => $this->assistedRelativesExperienceExtra] );
 
-        $assessment->internetSolutions      = true == $this->internetSolutions ? true : false;
-        $assessment->internetSolutionsExtra = $this->internetSolutionsExtra;
-
-        $assessment->printerExperience      = true == $this->printerExperience ? true : false;
-        $assessment->printerExperienceExtra = $this->printerExperienceExtra;
-
-        $assessment->tutoringExperience      = true == $this->tutoringExperience ? true : false;
-        $assessment->tutoringExperienceExtra = $this->tutoringExperienceExtra;
-
-        $assessment->assistedRelativesExperience      = true == $this->assistedRelativesExperience ? true : false;
-        $assessment->assistedRelativesExperienceExtra = $this->assistedRelativesExperienceExtra;
-
-        $assessment->comments = $this->comments;
-
-        $assessment->save();
+        UserMeta::updateOrCreate( array_merge( $params, ['key' => 'comments'] ), ['key' => 'comments', 'value' => $this->comments] );
 
         session()->flash( 'assessment-message', 'Your assessment has been submitted successfully.' );
     }
 
     protected function rules()
     {
-        $user = auth()->user();
-
         return [
-            'firstName'                        => 'required|string',
-            'lastName'                         => 'required|string',
-
-            'phone'                            => 'required|digits:10',
-            'email'                            => 'required|string|email|max:255|unique:users,email,' . $user->id,
-
-            'address'                          => 'required',
-            'city'                             => 'required|string',
-            'province'                         => 'required',
-            'postalCode'                       => 'required',
-
             'gender'                           => 'required|string',
             'age'                              => 'required|string',
             'education'                        => 'required|string',
             'availability'                     => 'required|string',
             'travel'                           => 'required|string',
             'nativeLanguage'                   => 'required|string',
+            'languages'                        => 'required',
+            'devices'                          => 'required',
 
             //'languageName.0'                   => 'required',
             //'languageProficiency.0'            => 'required',
@@ -516,14 +449,11 @@ class TutorAssessment extends Component
         ];
     }
 
-    /**
-     * Write code on Method
-     *
-     * @return response()
-     */
     private function resetInputFields()
     {
         $this->name  = '';
         $this->phone = '';
+
+        $this->skipRender();
     }
 }

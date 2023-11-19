@@ -6,6 +6,7 @@ use App\Models\Admin;
 use App\Models\Lesson;
 use App\Models\Tutee;
 use App\Models\Tutor;
+use App\Models\UserMeta;
 use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -117,6 +118,17 @@ class User extends Authenticatable
         return $user->id;
     }
 
+    public function get_type()
+    {
+        if ( $this->is_admin() ) {
+            return 'admin';
+        } else if ( $this->is_tutor() ) {
+            return 'tutor';
+        } else if ( $this->is_tutee() ) {
+            return 'tutee';
+        }
+    }
+
     public function is_admin()
     {
         return $this->admin()->exists();
@@ -146,6 +158,11 @@ class User extends Authenticatable
         } else if ( $this->is_tutee() ) {
             return $this->hasMany( Lesson::class, 'tutee_user_id', 'id' )->get();
         }
+    }
+
+    public function meta()
+    {
+        return $this->hasMany( UserMeta::class );
     }
 
     public function received_messages()

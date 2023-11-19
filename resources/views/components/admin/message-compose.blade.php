@@ -1,21 +1,21 @@
 @props([
-'id' => false,
-'actionable' => [],
+    'id' => false,
+    'actionable' => [],
 ])
 
-<form wire:submit.prevent="compose" class="needs-validation @if(session()->has('dashboard-message-compose-messages')) d-none @endif" wire:loading.class="loading">
+<form wire:submit.prevent="compose" class="needs-validation @if(session()->has('dashboard-message-compose-messages')) hidden @endif" wire:loading.class="loading">
     @csrf
-    <x-form.loading />
 
-    <select error_object="{{ $errors->__toString() }}" container_classes="col-12 required" id="composeRecipient-{{ $id }}" name="composeRecipient" label="Recipients" wire:model.defer="composeRecipient" :options="$actionable">
-    </select>
+    <div class="flex justify-between items-center">
+        <x-form.select label="Recipients" :errors="$errors" id="composeRecipient-{{ $id }}" wireModel="composeRecipient" wrapperClass="w-full md:w-45/100" :options="$actionable" />
 
-    <input type="text" error_object="{{ $errors->__toString() }}" id="composeSubject-{{ $id }}" name="composeSubject" container_classes="col-12 required mt-4" label="Subject" wire:model.defer="composeSubject" />
+        <x-form.input wrapperClass="md:w-45/100" :errors="$errors" id="composeSubject-{{ $id }}" label="Subject" wireModel="composeSubject"  />
+    </div>
 
-    <input type="textarea" error_object="{{ $errors->__toString() }}" id="composeBody-{{ $id }}" name="composeBody" container_classes="col-12 required mt-4" label="Message" wire:model.defer="composeBody" flexs="4" />
+    <x-form.textarea wrapperClass="my-3" :errors="$errors" id="composeBody-{{ $id }}" label="Message" wire-model="composeBody" rows="6" style="height:100%;" />
 
     <div class="mt-4">
-        <button type="submit" class="btn btn-lg btn-outline-secondary">Send Message</button>
+        <button type="submit" class="btn btn-green btn-lg mt-0">Send Message</button>
     </div>
 </form>
 

@@ -27,6 +27,13 @@
 		line-height: 1.5;
 	}
 
+	h5 {
+		@apply text-green;
+		font-size: calc(1.175rem + 0.15vw);
+		font-weight: 900;
+		line-height: 1.5;
+	}
+
 	h6 {
 		@apply text-green;
 		font-size: 1rem;

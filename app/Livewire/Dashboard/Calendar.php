@@ -202,6 +202,9 @@ class Calendar extends LivewireCalendar
         $this->startsAt = Carbon::createFromDate( $initialYear, $initialMonth, 1 )->startOfDay();
         $this->endsAt   = $this->startsAt->clone()->endOfMonth()->startOfDay();
 
+        $this->gridStartsAt = $this->startsAt->clone()->startOfWeek( $this->weekStartsAt );
+        $this->gridEndsAt   = $this->endsAt->clone()->endOfWeek( $this->weekEndsAt );
+
         $this->calculateGridStartsEnds();
 
         $this->setupViews( $calendarView, $dayView, $eventView, $dayOfWeekView, $beforeCalendarView, $afterCalendarView );
@@ -248,6 +251,7 @@ class Calendar extends LivewireCalendar
 
             $this->tutors[$tutor->id] = $label;
         }
+        //clock( $this->weekStartsAt );
     }
 
     public function onEventClick( $lessonId )
@@ -310,27 +314,28 @@ class Calendar extends LivewireCalendar
 
     public function setCalendarStart( $weekStartsAt = null )
     {
-        $start_of_week = $this->user->opt_calendar_start;
+        $start_of_week     = $this->user->weekStart;
+        $start_of_week_num = 0;
 
-        if ( 'MONDAY' === $start_of_week ) {
+        if ( 'Monday' === $start_of_week ) {
             $start_of_week = Carbon::MONDAY;
-        } else if ( 'TUESDAY' === $start_of_week ) {
+        } else if ( 'Tuesday' === $start_of_week ) {
             $start_of_week = Carbon::TUESDAY;
-        } else if ( 'WEDNESDAY' === $start_of_week ) {
+        } else if ( 'Wednesday' === $start_of_week ) {
             $start_of_week = Carbon::WEDNESDAY;
-        } else if ( 'THURSDAY' === $start_of_week ) {
+        } else if ( 'Thursday' === $start_of_week ) {
             $start_of_week = Carbon::THURSDAY;
-        } else if ( 'FRIDAY' === $start_of_week ) {
+        } else if ( 'Friday' === $start_of_week ) {
             $start_of_week = Carbon::FRIDAY;
-        } else if ( 'SATURDAY' === $start_of_week ) {
+        } else if ( 'Saturday' === $start_of_week ) {
             $start_of_week = Carbon::SATURDAY;
-        } else if ( 'SUNDAY' === $start_of_week ) {
+        } else if ( 'Sunday' === $start_of_week ) {
             $start_of_week = Carbon::SUNDAY;
         }
-
         $this->weekStartsAt = $weekStartsAt ?? $start_of_week;
-        $this->weekEndsAt   = Carbon::SUNDAY == $this->weekStartsAt ? Carbon::SATURDAY
-        : collect( [0, 1, 2, 3, 4, 5, 6] )->get( $this->weekStartsAt + 6 - 7 );
+
+        $this->weekEndsAt = Carbon::SUNDAY == $this->weekStartsAt ? Carbon::SATURDAY
+        : collect( [0, 1, 2, 3, 4, 5, 6] )->get( $this->weekStartsAt - 1 );
     }
 
     public function setupViews( $calendarView = null,
