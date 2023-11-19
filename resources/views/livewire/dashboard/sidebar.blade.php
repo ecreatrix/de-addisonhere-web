@@ -1,6 +1,6 @@
 <!-- Sidenav -->
 <nav id="sidenav-1" class="sidenav-dashboard absolute py-4 left-0 top-0 z-[1035] h-full w-65 -translate-x-full overflow-hidden text-white bg-gray-700 shadow-[0_4px_12px_0_rgba(0,0,0,0.07),_0_2px_4px_rgba(0,0,0,0.05)] data-[te-Xsidenav-hidden='false']:translate-x-0" data-te-sidenav-init data-te-sidenav-hidden="false" data-te-sidenav-mode="side" data-te-sidenav-content="#admin-content">
-    <a class="px-6 block border-l-4 w-full" href="{{ route('home') }}">
+    <a class="px-6 block w-full" href="{{ route('home') }}">
         <x-logos.logo-horizontal-green-white class="block h-9 w-auto fill-current w-full max-w-[200px]" />
 
         <div class="h-px border-b-1 border-white my-2 w-full" style="background: linear-gradient(to right, rgba(255, 255, 255, 0), white, rgba(255, 255, 255, 0));"></div>
@@ -20,77 +20,21 @@
             </a>
 
             <ul class="!visible relative m-0 hidden list-none p-0 data-[te-collapse-show]:block " data-te-sidenav-collapse-ref data-te-collapse-show>
-                <li class="relative" role="presentation">
-                    <a class="flex cursor-pointer items-center truncate py-1 pl-[3.4rem] pr-6 text-[0.78rem] outline-none transition ease-linear motion-reduce:transition-none px-[0.2rem]
-                    hover:outline-none hover:bg-slate-50 hover:text-black
-                    focus:bg-slate-50 focus:text-gray-700 focus:outline-none data-[te-nav-focus]:outline-none
-                    active:bg-slate-50 active:text-gray-700 active:outline-none
-                    data-[te-nav-active]:bg-slate-50 data-[te-nav-active]:text-gray-700"
-                        data-te-toggle="pill" role="tab" aria-selected="true" data-te-nav-active
-                        href="#admin-overview" data-te-target="#admin-overview" aria-controls="admin-overview"
-                    >
-                        <i class="fa-solid fa-gauge mr-4 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-gray-400"></i>
-                        <span>Overview</span>
-                    </a>
-                </li>
-
-                <li class="relative" role="presentation">
-                    <a class="flex cursor-pointer items-center truncate py-1 pl-[3.4rem] pr-6 text-[0.78rem] outline-none transition ease-linear motion-reduce:transition-none px-[0.2rem]
-                    hover:outline-none hover:bg-slate-50 hover:text-black
-                    focus:bg-slate-50 focus:text-gray-700 focus:outline-none data-[te-nav-focus]:outline-none
-                    active:bg-slate-50 active:text-gray-700 active:outline-none
-                    data-[te-nav-active]:bg-slate-50 data-[te-nav-active]:text-gray-700"
-                        data-te-toggle="pill" role="tab" aria-selected="false"
-                        href="#admin-profile" data-te-target="#admin-profile" aria-controls="admin-profile"
-                    >
-                        <i class="fa-solid fa-circle-user mr-4 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-gray-400"></i>
-                        <span>Profile</span>
-                    </a>
-                </li>
-
-                <li class="relative" role="presentation">
-                    <a class="flex cursor-pointer items-center truncate py-1 pl-[3.4rem] pr-6 text-[0.78rem] outline-none transition ease-linear motion-reduce:transition-none px-[0.2rem]
-                    hover:outline-none hover:bg-slate-50 hover:text-black
-                    focus:bg-slate-50 focus:text-gray-700 focus:outline-none data-[te-nav-focus]:outline-none
-                    active:bg-slate-50 active:text-gray-700 active:outline-none
-                    data-[te-nav-active]:bg-slate-50 data-[te-nav-active]:text-gray-700"
-                        data-te-toggle="pill" role="tab" aria-selected="false"
-                        href="#admin-password" data-te-target="#admin-password" aria-controls="admin-password"
-                    >
-                        <i class="fa-solid fa-key mr-4 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-gray-400"></i>
-                        <span>Password</span>
-                    </a>
-                </li>
-
-                <li class="relative" role="presentation">
-                    <a class="flex cursor-pointer items-center truncate py-1 pl-[3.4rem] pr-6 text-[0.78rem] outline-none transition ease-linear motion-reduce:transition-none px-[0.2rem]
-                    hover:outline-none hover:bg-slate-50 hover:text-black
-                    focus:bg-slate-50 focus:text-gray-700 focus:outline-none data-[te-nav-focus]:outline-none
-                    active:bg-slate-50 active:text-gray-700 active:outline-none
-                    data-[te-nav-active]:bg-slate-50 data-[te-nav-active]:text-gray-700"
-                        data-te-toggle="pill" role="tab" aria-selected="false"
-                        href="#admin-settings" data-te-target="#admin-settings" aria-controls="admin-settings"
-                    >
-                        <i class="fa-solid fa-gear mr-4 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-gray-400"></i>
-                        <span>Settings</span>
-                    </a>
-                </li>
-
-                @if( Illuminate\Support\Facades\Auth::user()->is_tutor() )
-                    <li class="relative">
+                @foreach($sections_dashboard as $section => $fa)
+                    <li class="relative" role="presentation">
                         <a class="flex cursor-pointer items-center truncate py-1 pl-[3.4rem] pr-6 text-[0.78rem] outline-none transition ease-linear motion-reduce:transition-none px-[0.2rem]
                         hover:outline-none hover:bg-slate-50 hover:text-black
                         focus:bg-slate-50 focus:text-gray-700 focus:outline-none data-[te-nav-focus]:outline-none
                         active:bg-slate-50 active:text-gray-700 active:outline-none
                         data-[te-nav-active]:bg-slate-50 data-[te-nav-active]:text-gray-700"
-                            data-te-toggle="pill" role="tab" aria-selected="false"
-                            href="#admin-assessment" data-te-target="#admin-assessment" aria-controls="admin-assessment"
+                            data-te-toggle="pill" role="tab" aria-selected="true"
+                            data-te-target="#admin-{{ $section }}" aria-controls="admin-{{ $section }}" @if($section === $start)  data-te-nav-active @endif
                         >
-                            <i class="fa-solid fa-rectangle-list mr-4 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-gray-400" ></i>
-                            <span>Assessment</span>
+                            <i class="fa-solid fa-{{ $fa }} mr-4 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-gray-400"></i>
+                            <span>{{ Str::title( $section ) }}</span>
                         </a>
                     </li>
-                @endif
+                @endforeach
 
                 <li class="relative">
                     <a class="flex cursor-pointer items-center truncate py-1 pl-[3.4rem] pr-6 text-[0.78rem] outline-none transition ease-linear motion-reduce:transition-none px-[0.2rem]
@@ -106,31 +50,21 @@
             </ul>
         </li>
 
-        <li class="relative">
-            <a class="flex cursor-pointer items-center truncate rounded-[5px] px-6 py-2 text-[0.875rem] outline-none transition duration-300 ease-linear hover:bg-slate-50 hover:text-black hover:outline-none focus:bg-slate-50 focus:text-gray-700 focus:outline-none active:bg-slate-50 active:text-gray-700 active:outline-none data-[te-nav-active]:text-gray-700 data-[te-nav-focus]:outline-none motion-reduce:transition-none relative overflow-hidden inline-block align-bottom"
-                data-te-toggle="pill" role="tab" aria-selected="false"
-                href="#admin-lessons" data-te-target="#admin-lessons" aria-controls="admin-lessons"
-            >
-                <i class="fa-solid fa-receipt mr-4 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-gray-400"></i>
-                <span>Lessons</span>
-            </a>
-        </li>
-        <li class="relative">
-            <a class="flex cursor-pointer items-center truncate rounded-[5px] px-6 py-2 text-[0.875rem] outline-none transition duration-300 ease-linear hover:bg-slate-50 hover:text-black hover:outline-none focus:bg-slate-50 focus:text-gray-700 focus:outline-none active:bg-slate-50 active:text-gray-700 active:outline-none data-[te-nav-active]:text-gray-700 data-[te-nav-focus]:outline-none motion-reduce:transition-none relative overflow-hidden inline-block align-bottom"
-                data-te-toggle="pill" role="tab" aria-selected="false"
-                href="#admin-calendar" data-te-target="#admin-calendar" aria-controls="admin-calendar"
-            >
-                <i class="fa-solid fa-calendar mr-4 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-gray-400"></i>
-                <span>Calendar</span></a>
-        </li>
-        <li class="relative">
-            <a class="flex cursor-pointer items-center truncate rounded-[5px] px-6 py-2 text-[0.875rem] outline-none transition duration-300 ease-linear hover:bg-slate-50 hover:text-black hover:outline-none focus:bg-slate-50 focus:text-gray-700 focus:outline-none active:bg-slate-50 active:text-gray-700 active:outline-none data-[te-nav-active]:text-gray-700 data-[te-nav-focus]:outline-none motion-reduce:transition-none relative overflow-hidden inline-block align-bottom"
-                data-te-toggle="pill" role="tab" aria-selected="false"
-                href="#admin-messages" data-te-target="#admin-messages" aria-controls="admin-messages"
-            >
-                <i class="fa-solid fa-comment mr-4 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-gray-400"></i>
-                <span>Messages</span></a>
-        </li>
+        @foreach($sections_others as $section => $fa)
+            <li class="relative" role="presentation">
+                <a class="flex cursor-pointer items-center truncate px-6 py-2 text-[0.875rem] outline-none transition duration-300 ease-linear
+                    hover:outline-none hover:bg-slate-50 hover:text-black
+                    focus:bg-slate-50 focus:text-gray-700 focus:outline-none data-[te-nav-focus]:outline-none
+                    active:bg-slate-50 active:text-gray-700 active:outline-none
+                    data-[te-nav-active]:bg-slate-50 data-[te-nav-active]:text-gray-700"
+                    data-te-toggle="pill" role="tab" aria-selected="true"
+                    data-te-target="#admin-{{ $section }}" aria-controls="admin-{{ $section }}" @if($section === $start)  data-te-nav-active @endif
+                >
+                    <i class="fa-solid fa-{{ $fa }} mr-4 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-gray-400"></i>
+                    <span>{{ Str::title( $section ) }}</span>
+                </a>
+            </li>
+        @endforeach
     </ul>
 
     <!-- Toggler -->

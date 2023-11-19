@@ -20,60 +20,76 @@ class TutorAssessment extends Component
 
     public $user;
 
-    public function changeAppExperienceClass()
+    public function changeAppExperienceClass( $skip = true )
     {
         $this->otherAppExperienceClass = $this->classChangeField( 'other', $this->appExperience );
 
-        $this->skipRender();
+        if ( $skip ) {
+            $this->skipRender();
+        }
     }
 
-    public function changeAppsUsedClass()
+    public function changeAppsUsedClass( $skip = true )
     {
         $this->otherAppsUsedClass = $this->classChangeField( 'other', $this->appsUsed );
 
-        $this->skipRender();
+        if ( $skip ) {
+            $this->skipRender();
+        }
     }
 
-    public function changeAssistedRelativesExperienceExtraClass()
+    public function changeAssistedRelativesExperienceExtraClass( $skip = true )
     {
         $this->assistedRelativesExperienceExtraClass = $this->classChangeField( true, boolval( $this->assistedRelativesExperience ) );
 
-        $this->skipRender();
+        if ( $skip ) {
+            $this->skipRender();
+        }
     }
 
-    public function changeGenderClass()
+    public function changeGenderClass( $skip = true )
     {
         $this->genderClass = $this->classChangeField( 'other', $this->gender );
 
-        $this->skipRender();
+        if ( $skip ) {
+            $this->skipRender();
+        }
     }
 
-    public function changeInternetSolutionsExtraClass()
+    public function changeInternetSolutionsExtraClass( $skip = true )
     {
         $this->internetSolutionsExtraClass = $this->classChangeField( true, boolval( $this->internetSolutions ) );
 
-        $this->skipRender();
+        if ( $skip ) {
+            $this->skipRender();
+        }
     }
 
-    public function changePrinterExperienceExtraClass()
+    public function changePrinterExperienceExtraClass( $skip = true )
     {
         $this->printerExperienceExtraClass = $this->classChangeField( true, boolval( $this->printerExperience ) );
 
-        $this->skipRender();
+        if ( $skip ) {
+            $this->skipRender();
+        }
     }
 
-    public function changeSoftwareClass()
+    public function changeSoftwareClass( $skip = true )
     {
         $this->otherSoftwareClass = $this->classChangeField( 'other', $this->software );
 
-        $this->skipRender();
+        if ( $skip ) {
+            $this->skipRender();
+        }
     }
 
-    public function changeTutoringExperienceExtraClass()
+    public function changeTutoringExperienceExtraClass( $skip = true )
     {
         $this->tutoringExperienceExtraClass = $this->classChangeField( true, boolval( $this->tutoringExperience ) );
 
-        $this->skipRender();
+        if ( $skip ) {
+            $this->skipRender();
+        }
     }
 
     public function classChangeField( $other_field_key, $field )
@@ -195,14 +211,14 @@ class TutorAssessment extends Component
 
             $this->comments = array_key_exists( 'comments', $metas ) ? $metas['comments']['value'] : '';
 
-            $this->changeInternetSolutionsExtraClass();
-            $this->changePrinterExperienceExtraClass();
-            $this->changeTutoringExperienceExtraClass();
-            $this->changeAppExperienceClass();
-            $this->changeAppsUsedClass();
-            $this->changeSoftwareClass();
-            $this->changeGenderClass();
-            $this->changeAssistedRelativesExperienceExtraClass();
+            $this->changeInternetSolutionsExtraClass( false );
+            $this->changePrinterExperienceExtraClass( false );
+            $this->changeTutoringExperienceExtraClass( false );
+            $this->changeAppExperienceClass( false );
+            $this->changeAppsUsedClass( false );
+            $this->changeSoftwareClass( false );
+            $this->changeGenderClass( false );
+            $this->changeAssistedRelativesExperienceExtraClass( false );
         }
     }
 

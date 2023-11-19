@@ -2,10 +2,13 @@
 
 namespace App\Livewire\Dashboard;
 
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class Sidebar extends Component
 {
+    public $sections_dashboard = [], $sections_others = [], $start = 'overview';
+
     public static function checkActiveSection( $section )
     {
         //clock( $section );
@@ -36,6 +39,22 @@ class Sidebar extends Component
 
     public function mount()
     {
+        $this->sections_dashboard = [
+            'overview' => 'gauge',
+            'profile'  => 'circle-user',
+            'password' => 'key',
+            'settings' => 'gear',
+        ];
+
+        if ( Auth::user()->is_tutor() ) {
+            $this->sections_dashboard['assessment'] = 'rectangle-list';
+        }
+
+        $this->sections_others = [
+            //'calendar' => 'calendar',
+            'lessons'  => 'receipt',
+            'messages' => 'comment',
+        ];
     }
 
     public function render()

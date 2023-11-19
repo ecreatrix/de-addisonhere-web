@@ -13,13 +13,13 @@
 		@livewire('dashboard.profile')
 		@livewire('dashboard.password')
 		@livewire('dashboard.settings')
-		@livewire('dashboard.lessons')
-		livewire('dashboard.calendar')
-		@livewire('dashboard.messages')
 
 		@if( Illuminate\Support\Facades\Auth::user()->is_tutor() )
 			@livewire('dashboard.tutor-assessment')
 		@endif
+
+		@livewire('dashboard.lessons')
+		@livewire('dashboard.messages')
 	</div>
 
 	</div>

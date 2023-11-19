@@ -1,4 +1,4 @@
-<div id="admin-calendar" class="bg-white p-4 rounded-md hidden opacity-100 transition-opacity duration-150 ease-linear data-[te-tab-active]:block" @if(App\Livewire\Dashboard\Sidebar::checkActiveSection('calendar')) data-te-tab-active @endif role="tabpanel" aria-labelledby="admin-calendar-tab">
+<div id="admin-calendar" class="bg-white p-4 rounded-md hidden opacity-100 transition-opacity duration-150 ease-linear data-[te-tab-active]:block" @if(App\Livewire\Dashboard\Sidebar::checkActiveSection('calendar')) data-te-tab-active @endif role="tabpanel" aria-labelledby="admin-calendar-tab" data-te-tab-active>
     <div class="layout-item">
         <div class="mb-4 heading">
             <h4 class="pb-4">Calendar</h4>
