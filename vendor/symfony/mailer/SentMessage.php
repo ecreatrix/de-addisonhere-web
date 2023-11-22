@@ -19,52 +19,33 @@ use Symfony\Component\Mime\RawMessage;
  */
 class SentMessage
 {
-    private string $debug = '';
-
-    private Envelope $envelope;
-
-    private string $messageId;
-
     private RawMessage $original;
-
     private RawMessage $raw;
+    private Envelope $envelope;
+    private string $messageId;
+    private string $debug = '';
 
     /**
      * @internal
      */
-    public function __construct( RawMessage $message, Envelope $envelope )
+    public function __construct(RawMessage $message, Envelope $envelope)
     {
         $message->ensureValidity();
 
         $this->original = $message;
         $this->envelope = $envelope;
 
-        if ( $message instanceof Message ) {
+        if ($message instanceof Message) {
             $message = clone $message;
             $headers = $message->getHeaders();
-            if (  ! $headers->has( 'dashboard-message-ID' ) ) {
-                $headers->addIdHeader( 'dashboard-message-ID', $message->generateMessageId() );
+            if (!$headers->has('Message-ID')) {
+                $headers->addIdHeader('Message-ID', $message->generateMessageId());
             }
-            $this->messageId = $headers->get( 'dashboard-message-ID' )->getId();
-            $this->raw       = new RawMessage( $message->toIterable() );
+            $this->messageId = $headers->get('Message-ID')->getId();
+            $this->raw = new RawMessage($message->toIterable());
         } else {
             $this->raw = $message;
         }
-    }
-
-    public function appendDebug( string $debug ): void
-    {
-        $this->debug .= $debug;
-    }
-
-    public function getDebug(): string
-    {
-        return $this->debug;
-    }
-
-    public function getEnvelope(): Envelope
-    {
-        return $this->envelope;
     }
 
     public function getMessage(): RawMessage
@@ -72,28 +53,43 @@ class SentMessage
         return $this->raw;
     }
 
-    public function getMessageId(): string
-    {
-        return $this->messageId;
-    }
-
     public function getOriginalMessage(): RawMessage
     {
         return $this->original;
     }
 
-    public function setMessageId( string $id ): void
+    public function getEnvelope(): Envelope
+    {
+        return $this->envelope;
+    }
+
+    public function setMessageId(string $id): void
     {
         $this->messageId = $id;
     }
 
-    public function toIterable(): iterable
+    public function getMessageId(): string
     {
-        return $this->raw->toIterable();
+        return $this->messageId;
+    }
+
+    public function getDebug(): string
+    {
+        return $this->debug;
+    }
+
+    public function appendDebug(string $debug): void
+    {
+        $this->debug .= $debug;
     }
 
     public function toString(): string
     {
         return $this->raw->toString();
+    }
+
+    public function toIterable(): iterable
+    {
+        return $this->raw->toIterable();
     }
 }

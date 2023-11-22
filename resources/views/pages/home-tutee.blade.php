@@ -13,8 +13,8 @@
                 </div>
             </div>
 
-            <div class="w-100 md:w-1/2 items-center flex pt-4 pt-md-0 right-md">
-                <img class="w-100" src="{{Vite::asset('resources/images/content/man-tablet-transparent.png')}}" alt="man with tablet" height="1000" width="1000" />
+            <div class="w-full md:w-1/2 items-center flex pt-4 pt-md-0 right-md">
+                <img class="w-full" src="{{Vite::asset('resources/images/content/man-tablet-transparent.png')}}" alt="man with tablet" height="1000" width="1000" />
             </div>
         </div>
     </div></div>
@@ -39,9 +39,9 @@
 
     <div class="py-36"><div class="container">
         <div class="flex justify-between">
-            <h2 class="w-100 md:w-2/5 text-pink mb-9 md:mb-0">Get the expert technology help you need and make the most of your devices today.</h2>
+            <h2 class="w-full md:w-2/5 text-pink mb-9 md:mb-0">Get the expert technology help you need and make the most of your devices today.</h2>
 
-            <div class="w-100 md:w-2/5">
+            <div class="w-full md:w-2/5">
                 <p>Assisting older Canadians to improve their digital literacy skills and increase their user confidence is our goal. Our digital age society is constantly evolving, and it can be challenging to keep up with trends. Get the expert technology help you need and make the most of your devices today.</p>
 
                 <div class="btn-group w-full mt-4 md:mt-0 flex justify-center md:justify-start">

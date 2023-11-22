@@ -21,67 +21,50 @@ use Symfony\Component\Mime\Part\TextPart;
  */
 class Message extends RawMessage
 {
+    private Headers $headers;
     private ?AbstractPart $body;
 
-    private Headers $headers;
+    public function __construct(Headers $headers = null, AbstractPart $body = null)
+    {
+        $this->headers = $headers ? clone $headers : new Headers();
+        $this->body = $body;
+    }
 
     public function __clone()
     {
         $this->headers = clone $this->headers;
 
-        if ( null !== $this->body ) {
+        if (null !== $this->body) {
             $this->body = clone $this->body;
         }
     }
 
-    public function __construct( Headers $headers = null, AbstractPart $body = null )
-    {
-        $this->headers = $headers ? clone $headers : new Headers();
-        $this->body    = $body;
-    }
-
-    public function __serialize(): array
-    {
-        return [$this->headers, $this->body];
-    }
-
-    public function __unserialize( array $data ): void
-    {
-        [$this->headers, $this->body] = $data;
-    }
-
     /**
-     * @return void
+     * @return $this
      */
-    public function ensureValidity()
+    public function setBody(AbstractPart $body = null): static
     {
-        if (  ! $this->headers->has( 'To' ) && ! $this->headers->has( 'Cc' ) && ! $this->headers->has( 'Bcc' ) ) {
-            throw new LogicException( 'An email must have a "To", "Cc", or "Bcc" header.' );
+        if (1 > \func_num_args()) {
+            trigger_deprecation('symfony/mime', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__);
         }
+        $this->body = $body;
 
-        if (  ! $this->headers->has( 'From' ) && ! $this->headers->has( 'Sender' ) ) {
-            throw new LogicException( 'An email must have a "From" or a "Sender" header.' );
-        }
-
-        parent::ensureValidity();
-    }
-
-    public function generateMessageId(): string
-    {
-        if ( $this->headers->has( 'Sender' ) ) {
-            $sender = $this->headers->get( 'Sender' )->getAddress();
-        } elseif ( $this->headers->has( 'From' ) ) {
-            $sender = $this->headers->get( 'From' )->getAddresses()[0];
-        } else {
-            throw new LogicException( 'An email must have a "From" or a "Sender" header.' );
-        }
-
-        return bin2hex( random_bytes( 16 ) ) . strstr( $sender->getAddress(), '@' );
+        return $this;
     }
 
     public function getBody(): ?AbstractPart
     {
         return $this->body;
+    }
+
+    /**
+     * @return $this
+     */
+    public function setHeaders(Headers $headers): static
+    {
+        $this->headers = $headers;
+
+        return $this;
     }
 
     public function getHeaders(): Headers
@@ -93,75 +76,91 @@ class Message extends RawMessage
     {
         $headers = clone $this->headers;
 
-        if (  ! $headers->has( 'From' ) ) {
-            if (  ! $headers->has( 'Sender' ) ) {
-                throw new LogicException( 'An email must have a "From" or a "Sender" header.' );
+        if (!$headers->has('From')) {
+            if (!$headers->has('Sender')) {
+                throw new LogicException('An email must have a "From" or a "Sender" header.');
             }
-            $headers->addMailboxListHeader( 'From', [$headers->get( 'Sender' )->getAddress()] );
+            $headers->addMailboxListHeader('From', [$headers->get('Sender')->getAddress()]);
         }
 
-        if (  ! $headers->has( 'MIME-Version' ) ) {
-            $headers->addTextHeader( 'MIME-Version', '1.0' );
+        if (!$headers->has('MIME-Version')) {
+            $headers->addTextHeader('MIME-Version', '1.0');
         }
 
-        if (  ! $headers->has( 'Date' ) ) {
-            $headers->addDateHeader( 'Date', new \DateTimeImmutable() );
+        if (!$headers->has('Date')) {
+            $headers->addDateHeader('Date', new \DateTimeImmutable());
         }
 
         // determine the "real" sender
-        if (  ! $headers->has( 'Sender' ) && \count( $froms = $headers->get( 'From' )->getAddresses() ) > 1 ) {
-            $headers->addMailboxHeader( 'Sender', $froms[0] );
+        if (!$headers->has('Sender') && \count($froms = $headers->get('From')->getAddresses()) > 1) {
+            $headers->addMailboxHeader('Sender', $froms[0]);
         }
 
-        if (  ! $headers->has( 'dashboard-message-ID' ) ) {
-            $headers->addIdHeader( 'dashboard-message-ID', $this->generateMessageId() );
+        if (!$headers->has('Message-ID')) {
+            $headers->addIdHeader('Message-ID', $this->generateMessageId());
         }
 
         // remove the Bcc field which should NOT be part of the sent message
-        $headers->remove( 'Bcc' );
+        $headers->remove('Bcc');
 
         return $headers;
     }
 
-    /**
-     * @return $this
-     */
-    public function setBody( AbstractPart $body = null ): static
+    public function toString(): string
     {
-        if ( 1 > \func_num_args() ) {
-            trigger_deprecation( 'symfony/mime', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__ );
+        if (null === $body = $this->getBody()) {
+            $body = new TextPart('');
         }
-        $this->body = $body;
 
-        return $this;
-    }
-
-    /**
-     * @return $this
-     */
-    public function setHeaders( Headers $headers ): static
-    {
-        $this->headers = $headers;
-
-        return $this;
+        return $this->getPreparedHeaders()->toString().$body->toString();
     }
 
     public function toIterable(): iterable
     {
-        if ( null === $body = $this->getBody() ) {
-            $body = new TextPart( '' );
+        if (null === $body = $this->getBody()) {
+            $body = new TextPart('');
         }
 
         yield $this->getPreparedHeaders()->toString();
-        yield from$body->toIterable();
+        yield from $body->toIterable();
     }
 
-    public function toString(): string
+    /**
+     * @return void
+     */
+    public function ensureValidity()
     {
-        if ( null === $body = $this->getBody() ) {
-            $body = new TextPart( '' );
+        if (!$this->headers->has('To') && !$this->headers->has('Cc') && !$this->headers->has('Bcc')) {
+            throw new LogicException('An email must have a "To", "Cc", or "Bcc" header.');
         }
 
-        return $this->getPreparedHeaders()->toString() . $body->toString();
+        if (!$this->headers->has('From') && !$this->headers->has('Sender')) {
+            throw new LogicException('An email must have a "From" or a "Sender" header.');
+        }
+
+        parent::ensureValidity();
+    }
+
+    public function generateMessageId(): string
+    {
+        if ($this->headers->has('Sender')) {
+            $sender = $this->headers->get('Sender')->getAddress();
+        } elseif ($this->headers->has('From')) {
+            $sender = $this->headers->get('From')->getAddresses()[0];
+        } else {
+            throw new LogicException('An email must have a "From" or a "Sender" header.');
+        }
+
+        return bin2hex(random_bytes(16)).strstr($sender->getAddress(), '@');
+    }
+
+    public function __serialize(): array
+    {
+        return [$this->headers, $this->body];
+    }
+
+    public function __unserialize(array $data): void
+    {
+        [$this->headers, $this->body] = $data;
     }
 }

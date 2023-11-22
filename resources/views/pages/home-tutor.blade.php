@@ -11,8 +11,8 @@
                     <a class="btn-outline-white" href="{{route('register')}}">Let's Begin</a>
                 </div>
             </div>
-            <div class="w-100 md:w-1/2 items-center flex pt-4 pt-md-0 right-md">
-                <img class="w-100" src="{{Vite::asset('resources/images/content/woman-laptop-transparent.png')}}" alt="woman with laptop" height="1000" width="1000" />
+            <div class="w-full md:w-1/2 items-center flex pt-4 pt-md-0 right-md">
+                <img class="w-full" src="{{Vite::asset('resources/images/content/woman-laptop-transparent.png')}}" alt="woman with laptop" height="1000" width="1000" />
             </div>
         </div>
     </div></div>
@@ -36,9 +36,9 @@
 
     <div class="py-36"><div class="container">
         <div class="flex justify-between">
-            <h2 class="w-100 md:w-2/5 text-pink mb-9 md:mb-0">You create your own hours with no minimum. And sessions with clients are primarily done remotely.</h2>
+            <h2 class="w-full md:w-2/5 text-pink mb-9 md:mb-0">You create your own hours with no minimum. And sessions with clients are primarily done remotely.</h2>
 
-            <div class="w-100 md:w-2/5">
+            <div class="w-full md:w-2/5">
                 <p>Why be a tutor at AddisonHere? We offer a flexible schedule for our tutors, meaning you create your own hours with no minimum. Sessions with clients are primarily done remotely. You will discuss your client’s technology needs and build a plan to provide ongoing support. Do you have what it takes to be an AddisonHere tutor?</p>
 
                 <div class="btn-group w-full mt-4 md:mt-0 flex justify-center md:justify-start">

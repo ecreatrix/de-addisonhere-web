@@ -8,7 +8,7 @@
 @if ( !Auth::check() )
     <div class="text-flex-block"><div class="container">
         <div class="flex">
-            <div class="col-6">
+            <div class="w-1/2">
                 <p>Thank you for your interest in becoming an AddisonHere Technology Tutor. Once you have a Tutor account, you will be able to fill out an assessment so we can get to know you better and gauge your technical skillset.</p>
 
                 <div class="btn-group w-full">
@@ -16,7 +16,7 @@
                     <a class="btn-outline-blue" href="{{route('admin/login')}}">Login</a>
                 </div>
             </div>
-            <div class="col-4 offset-2">
+            <div class="w-1/3 offset-2">
                 <h2 class="text-pink">You don’t need a<br/>specialized technical<br/>degree, just a familiarity<br/>with devices like<br/>smartphones, tablets,<br/>and laptops.</h2>
             </div>
         </div>

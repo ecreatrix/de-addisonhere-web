@@ -19,7 +19,7 @@
         </div>
 
         <div class="">
-            <button type="submit" class="btn btn btn-lg btn btn-outline-secondary">Reset Password</button>
+            <button type="submit" class="btn btn btn-lg btn btn-outline-pink">Reset Password</button>
         </div>
 
         @if(session()->has('alert'))
@@ -28,6 +28,6 @@
     </form>
 
     @if (session()->has('message'))
-        <h6 class="alert alert-primary mt-4">{!! session('message') !!}</h6>
+        <h6 class="alert alert-green mt-4">{!! session('message') !!}</h6>
     @endif
 </div>

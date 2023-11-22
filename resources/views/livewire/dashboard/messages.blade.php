@@ -16,7 +16,7 @@
                     <div class="border-x-0 border-b-2 border-t-0 border-transparent text-neutral-500 cursor-pointer button-{{ $info['parent']['message_id'] }}
                     hover:isolate hover:border-transparent
                     focus:isolate focus:border-transparent
-                    data-[te-nav-active]:bg-blue/10 data-[te-nav-active]:text-primary" data-te-toggle="pill" role="tab" aria-selected="true" wire:ignore.self
+                    data-[te-nav-active]:bg-blue/10 data-[te-nav-active]:text-green" data-te-toggle="pill" role="tab" aria-selected="true" wire:ignore.self
                         aria-controls="tabs-{{ $info['parent']['message_id'] }}" data-te-target="#tabs-{{ $info['parent']['message_id'] }}"
                     >
                         <div class="p-4 hover:bg-neutral-100 {{ App\Livewire\Dashboard\Messages::get_classes( $info['parent']['parent_id'], $info['parent']['message_id'], true ) }}" wire:click="actions_read({{$info['parent']['message_id'] }}, {{ $info['parent']['message_id'] }}, true)">
