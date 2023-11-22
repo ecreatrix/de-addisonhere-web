@@ -333,6 +333,6 @@ class Messages extends Component
             //clock( $message->id . ' ' . $this->all_messages[$key]['parent']['meta']['last_read_at'] );
         }
 
-        clock( $this->all_messages );
+        //clock( $this->all_messages );
     }
 }
