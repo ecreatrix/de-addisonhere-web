@@ -11,13 +11,13 @@
             </button>
         </div>
 
-        <x-form.alert tag="h6" alert="dashboard-alert-calendar" />
-        <x-form.message tag="h6" message="dashboard-message-calendar" />
+        x-form.alert tag="h6" alert="dashboard-alert-calendar" />
+        x-form.message tag="h6" message="dashboard-message-calendar" />
 
-        <livewire:calendar2 />
+        livewire:dashboard.calendar />
 
-        <x-toast id="calendarToast" items="{{ json_encode( $toasts ) }}" />
+        x-toast id="calendarToast" items="{ json_encode( $toasts ) }}" />
 
-        <x-admin.calendar-compose :tutors="$tutors" :tutees="$tutees" />
+        x-admin.calendar-compose :tutors="$tutors" :tutees="$tutees" />
     </div>
 </div>

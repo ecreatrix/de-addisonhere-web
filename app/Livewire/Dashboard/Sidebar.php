@@ -51,7 +51,7 @@ class Sidebar extends Component
         }
 
         $this->sections_others = [
-            'calendar' => 'calendar',
+            //'calendar' => 'calendar',
             'lessons'  => 'receipt',
             'messages' => 'comment',
         ];

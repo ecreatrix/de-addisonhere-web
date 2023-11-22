@@ -637,7 +637,6 @@ class ComposerStaticInit6e2f49e651945127b96711e28e83e53e
         'App\\Livewire\\Auth\\Login' => __DIR__ . '/../..' . '/app/Livewire/Auth/Login.php',
         'App\\Livewire\\Auth\\Register' => __DIR__ . '/../..' . '/app/Livewire/Auth/Register.php',
         'App\\Livewire\\Auth\\ResetPassword' => __DIR__ . '/../..' . '/app/Livewire/Auth/ResetPassword.php',
-        'App\\Livewire\\Dashboard\\Calendar' => __DIR__ . '/../..' . '/app/Livewire/Dashboard/Calendar.php',
         'App\\Livewire\\Dashboard\\CalendarHelpers' => __DIR__ . '/../..' . '/app/Livewire/Dashboard/CalendarHelpers.php',
         'App\\Livewire\\Dashboard\\Lessons' => __DIR__ . '/../..' . '/app/Livewire/Dashboard/Lessons.php',
         'App\\Livewire\\Dashboard\\LessonsHelpers' => __DIR__ . '/../..' . '/app/Livewire/Dashboard/LessonsHelpers.php',

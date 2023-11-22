@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Livewire\Dashboard;
+namespace App\Livewire;
 
 use App\Models\Lesson;
 use App\Models\LessonRequest;
@@ -299,15 +299,15 @@ class CalendarOld extends LivewireCalendar
     public function render()
     {
         $events = $this->events();
-        return view( 'livewire.dashboard.calendar' )
-            ->with( [
-                'componentId'     => $this->id,
-                'monthGrid'       => $this->monthGrid(),
-                'events'          => $events,
-                'getEventsForDay' => function ( $day ) use ( $events ) {
-                    return $this->getEventsForDay( $day, $events );
-                },
-            ] );
+        /*return view( 'livewire.dashboard.calendar' )
+    ->with( [
+    'componentId'     => $this->id,
+    'monthGrid'       => $this->monthGrid(),
+    'events'          => $events,
+    'getEventsForDay' => function ( $day ) use ( $events ) {
+    return $this->getEventsForDay( $day, $events );
+    },
+    // ] );*/
     }
 
     public function setCalendarStart( $weekStartsAt = null )
