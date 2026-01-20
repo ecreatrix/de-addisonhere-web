@@ -1,0 +1,25 @@
+---
+- name: Install Composer dependencies
+  community.general.composer:
+    command: install
+    working_dir: "{{ ansistrano_release_path.stdout }}"
+    no_dev: yes
+    optimize_autoloader: yes
+
+- name: Run Database Migrations
+  community.general.php_artisan:
+    command: migrate
+    force: yes
+    working_dir: "{{ ansistrano_release_path.stdout }}"
+
+- name: Clear Cache
+  community.general.php_artisan:
+    command: "cache:clear"
+    working_dir: "{{ ansistrano_release_path.stdout }}"
+
+- name: Build WebAwesome Assets (Vite)
+  shell: |
+    npm install
+    npm run build
+  args:
+    chdir: "{{ ansistrano_release_path.stdout }}"

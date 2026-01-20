@@ -1,0 +1,25 @@
+---
+- name: Deploy Addison Here
+  hosts: production
+  vars:
+    ansistrano_deploy_via: "git"
+    ansistrano_deploy_from: "git@bitbucket.org/ecreatrix/de-addisonhere-web.git"
+    ansistrano_version: "main" # Git branch/tag for version tracking
+    ansistrano_deploy_to: "/srv/sites/addisonhere"
+    #ansistrano_after_update_code_tasks_file: "{{ playbook_dir }}/after-update-code.yml"
+    ansistrano_after_symlink_tasks_file: "{{ playbook_dir }}/after-symlink.yml"
+    ansistrano_keep_releases: 5
+    ansistrano_allow_anonymous_stats: false
+    ansistrano_git_ssh_opts: "-o StrictHostKeyChecking=no"
+    # Laravel specific paths to persist between versions
+    ansistrano_shared_paths:
+      - "storage"
+    ansistrano_shared_files:
+      - ".env"
+  roles:
+  - { role: ansistrano.deploy }
+
+  # Hook: Run Laravel commands after code is pulled but before it goes live
+  tasks:
+    - name: Laravel Post-Deploy Hooks
+      include_tasks: "hooks/after-symlink.yml"
