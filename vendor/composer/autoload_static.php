@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit6e2f49e651945127b96711e28e83e53e
+class ComposerStaticInitf1eba3c320804a5573f8363144ac4ff6
 {
     public static $files = array (
         '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
@@ -6520,6 +6520,7 @@ class ComposerStaticInit6e2f49e651945127b96711e28e83e53e
         'SebastianBergmann\\CodeUnit\\CodeUnitCollection' => __DIR__ . '/..' . '/sebastian/code-unit/src/CodeUnitCollection.php',
         'SebastianBergmann\\CodeUnit\\CodeUnitCollectionIterator' => __DIR__ . '/..' . '/sebastian/code-unit/src/CodeUnitCollectionIterator.php',
         'SebastianBergmann\\CodeUnit\\Exception' => __DIR__ . '/..' . '/sebastian/code-unit/src/exceptions/Exception.php',
+        'SebastianBergmann\\CodeUnit\\FileUnit' => __DIR__ . '/..' . '/sebastian/code-unit/src/FileUnit.php',
         'SebastianBergmann\\CodeUnit\\FunctionUnit' => __DIR__ . '/..' . '/sebastian/code-unit/src/FunctionUnit.php',
         'SebastianBergmann\\CodeUnit\\InterfaceMethodUnit' => __DIR__ . '/..' . '/sebastian/code-unit/src/InterfaceMethodUnit.php',
         'SebastianBergmann\\CodeUnit\\InterfaceUnit' => __DIR__ . '/..' . '/sebastian/code-unit/src/InterfaceUnit.php',
@@ -6572,6 +6573,7 @@ class ComposerStaticInit6e2f49e651945127b96711e28e83e53e
         'SebastianBergmann\\Environment\\Console' => __DIR__ . '/..' . '/sebastian/environment/src/Console.php',
         'SebastianBergmann\\Environment\\Runtime' => __DIR__ . '/..' . '/sebastian/environment/src/Runtime.php',
         'SebastianBergmann\\Exporter\\Exporter' => __DIR__ . '/..' . '/sebastian/exporter/src/Exporter.php',
+        'SebastianBergmann\\FileIterator\\ExcludeIterator' => __DIR__ . '/..' . '/phpunit/php-file-iterator/src/ExcludeIterator.php',
         'SebastianBergmann\\FileIterator\\Facade' => __DIR__ . '/..' . '/phpunit/php-file-iterator/src/Facade.php',
         'SebastianBergmann\\FileIterator\\Factory' => __DIR__ . '/..' . '/phpunit/php-file-iterator/src/Factory.php',
         'SebastianBergmann\\FileIterator\\Iterator' => __DIR__ . '/..' . '/phpunit/php-file-iterator/src/Iterator.php',
@@ -7924,9 +7926,9 @@ class ComposerStaticInit6e2f49e651945127b96711e28e83e53e
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit6e2f49e651945127b96711e28e83e53e::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit6e2f49e651945127b96711e28e83e53e::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit6e2f49e651945127b96711e28e83e53e::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitf1eba3c320804a5573f8363144ac4ff6::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitf1eba3c320804a5573f8363144ac4ff6::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitf1eba3c320804a5573f8363144ac4ff6::$classMap;
 
         }, null, ClassLoader::class);
     }
