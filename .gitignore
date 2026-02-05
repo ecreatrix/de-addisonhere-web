@@ -3,7 +3,6 @@
 /public/hot
 /public/storage
 /storage/*.key
-/vendor
 .env
 .env.example
 .env.backup
@@ -18,4 +17,10 @@ yarn-error.log
 /.idea
 /.vscode
 .phpintel
+<<<<<<< HEAD
 deploy.yml
+=======
+pint
+/vendor
+vendor2
+>>>>>>> 4612ede6bd483f5babe67c6ec3d9750faccc0b88
